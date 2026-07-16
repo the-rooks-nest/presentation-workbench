@@ -49,23 +49,31 @@ function applyBindings(slide, manifest) {
     const binding = element.getAttribute('data-bind') ?? '';
     const [mode, key] = binding.split(':');
     if (!mode || !key) return;
+    element.setAttribute('data-variable-key', key.trim());
+    element.setAttribute('data-variable-mode', mode.trim());
     bindValue(element, mode.trim(), key.trim(), { slide, manifest, magic });
   });
 
   document.querySelectorAll('[data-bind-src]').forEach((element) => {
     const key = element.getAttribute('data-bind-src');
     if (!key) return;
+    element.setAttribute('data-variable-key', key);
+    element.setAttribute('data-variable-mode', 'image-src');
     element.setAttribute('src', interpolateMagicTokens(variableValue(slide, key), magic));
   });
 
   document.querySelectorAll('[data-bind-alt]').forEach((element) => {
     const key = element.getAttribute('data-bind-alt');
     if (!key) return;
+    element.setAttribute('data-alt-variable-key', key);
     element.setAttribute('alt', interpolateMagicTokens(variableValue(slide, key), magic));
   });
+
+  return magic;
 }
 
-function installInspector(slideId) {
+function installInspector(slideId, slide, magic) {
+  const deckId = window.location.pathname.split('/')[2] ?? '';
   const style = document.createElement('style');
   style.textContent = `
     #pw-hover-frame {
@@ -100,7 +108,7 @@ function installInspector(slideId) {
       position: fixed;
       z-index: 2147483647;
       display: none;
-      width: 320px;
+      width: 360px;
       padding: 10px;
       border-radius: 12px;
       color: white;
@@ -114,24 +122,15 @@ function installInspector(slideId) {
       margin-bottom: 8px;
       overflow-wrap: anywhere;
     }
-    #pw-click-menu .pw-actions {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
+    #pw-click-menu label {
+      display: block;
       margin-top: 8px;
+      margin-bottom: 4px;
+      color: rgba(255,255,255,0.8);
     }
-    #pw-click-menu button {
-      background: #222;
-      color: #fff;
-      border: 1px solid rgba(255,255,255,0.16);
-      cursor: pointer;
-      padding: 6px 10px;
-      border-radius: 8px;
-      font: inherit;
-    }
+    #pw-click-menu input,
     #pw-click-menu textarea {
       width: 100%;
-      min-height: 90px;
       border-radius: 8px;
       border: 1px solid rgba(255,255,255,0.16);
       background: rgba(255,255,255,0.04);
@@ -140,7 +139,20 @@ function installInspector(slideId) {
       resize: vertical;
       font: inherit;
       box-sizing: border-box;
-      margin-top: 8px;
+    }
+    #pw-click-menu textarea {
+      min-height: 90px;
+    }
+    #pw-click-menu button {
+      background: #70d8ff;
+      color: #04111d;
+      border: 0;
+      cursor: pointer;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font: inherit;
+      font-weight: 700;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.28);
     }
   `;
   document.head.appendChild(style);
@@ -157,18 +169,25 @@ function installInspector(slideId) {
   clickMenu.id = 'pw-click-menu';
   clickMenu.innerHTML = `
     <div class="pw-title"></div>
-    <textarea placeholder="Write a message for this element..."></textarea>
-    <div class="pw-actions">
-      <button data-action="send-message">Add message to this element</button>
-      <button data-action="copy-id">Copy ID</button>
-      <button data-action="close">Close</button>
+    <label>Add annotation</label>
+    <input type="text" placeholder="Press Return to send annotation" />
+    <label>Modify content</label>
+    <textarea placeholder="Manifest-backed content appears here"></textarea>
+    <div class="pw-actions" style="margin-top:8px;">
+      <button data-action="submit">Submit</button>
     </div>
   `;
   document.body.appendChild(clickMenu);
 
-  const messageBox = clickMenu.querySelector('textarea');
+  const annotationInput = clickMenu.querySelector('input');
+  const contentInput = clickMenu.querySelector('textarea');
   let currentElement = null;
+  let currentBindingElement = null;
   let currentId = null;
+  let currentVariableKey = null;
+  let currentVariableMode = null;
+  let currentDebounce = null;
+  let pendingPersistValue = null;
 
   function cssPath(el) {
     const path = [];
@@ -213,6 +232,10 @@ function installInspector(slideId) {
     return null;
   }
 
+  function getEditableBinding(element) {
+    return element.closest('[data-variable-key]');
+  }
+
   function showFrameForElement(element, clientX, clientY) {
     const rect = element.getBoundingClientRect();
     hoverFrame.style.display = 'block';
@@ -227,10 +250,6 @@ function installInspector(slideId) {
     hoverLabel.style.top = `${Math.min(clientY + 16, window.innerHeight - 60)}px`;
   }
 
-  function hideMenu() {
-    clickMenu.style.display = 'none';
-  }
-
   function postSelection(elementId, note = '') {
     if (window.opener && !window.opener.closed) {
       if (note) {
@@ -241,7 +260,58 @@ function installInspector(slideId) {
     }
   }
 
+  async function persistVariable(value) {
+    if (!currentVariableKey) return;
+    const response = await fetch(`${window.location.origin}/api/update-slide-variable`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        deckId,
+        slideId,
+        variableKey: currentVariableKey,
+        value,
+      }),
+    });
+    if (!response.ok) {
+      throw new Error('Failed to update manifest variable');
+    }
+  }
+
   ensureVisualElementIds();
+
+  async function submitInspectorChanges() {
+    if (!currentId) return;
+
+    const note = annotationInput.value.trim();
+    if (note) {
+      postSelection(currentId, note);
+      annotationInput.value = '';
+      hoverLabel.textContent = `${currentId} — annotation sent to control panel`;
+    }
+
+    if (currentVariableKey) {
+      const value = contentInput.value;
+      try {
+        await persistVariable(value);
+        hoverLabel.textContent = `${currentId} — manifest updated; reloading`;
+        window.setTimeout(() => window.location.reload(), 120);
+      } catch {
+        hoverLabel.textContent = `${currentId} — failed to update manifest`;
+      }
+    }
+  }
+
+  annotationInput.addEventListener('keydown', (event) => {
+    if (event.key !== 'Enter') return;
+    event.preventDefault();
+    void submitInspectorChanges();
+  });
+
+  contentInput.addEventListener('keydown', (event) => {
+    if (event.key !== 'Enter') return;
+    event.preventDefault();
+    void submitInspectorChanges();
+  });
 
   document.addEventListener('mouseover', (event) => {
     const element = getInspectableElement(event.target);
@@ -265,32 +335,14 @@ function installInspector(slideId) {
     hoverLabel.style.display = 'none';
   }, true);
 
-  clickMenu.addEventListener('click', async (event) => {
-    const button = event.target instanceof Element ? event.target.closest('[data-action]') : null;
-    if (!button || !currentId) return;
-    const action = button.getAttribute('data-action');
-
-    if (action === 'send-message') {
-      const note = messageBox.value.trim();
-      postSelection(currentId, note);
-      hoverLabel.textContent = `${currentId} — message sent to control panel`;
-      hideMenu();
-    }
-    if (action === 'copy-id') {
-      await navigator.clipboard.writeText(currentId);
-      hoverLabel.textContent = `${currentId} — copied`;
-    }
-    if (action === 'close') {
-      hideMenu();
-    }
-    event.preventDefault();
-    event.stopPropagation();
-  }, true);
-
   document.addEventListener('click', (event) => {
+    if (event.target instanceof Element && clickMenu.contains(event.target)) {
+      return;
+    }
+
     const element = getInspectableElement(event.target);
     if (!element) {
-      hideMenu();
+      clickMenu.style.display = 'none';
       return;
     }
 
@@ -298,13 +350,40 @@ function installInspector(slideId) {
     event.stopPropagation();
     currentElement = element;
     currentId = element.getAttribute('id') ?? null;
+
+    const editable = getEditableBinding(element);
+    currentBindingElement = editable;
+    currentVariableKey = editable?.getAttribute('data-variable-key') ?? null;
+    currentVariableMode = editable?.getAttribute('data-variable-mode') ?? null;
+    pendingPersistValue = null;
+
     clickMenu.querySelector('.pw-title').textContent = currentId ?? '';
-    messageBox.value = '';
+    annotationInput.value = '';
+
+    if (currentVariableKey && slide.variables?.[currentVariableKey]) {
+      contentInput.disabled = false;
+      contentInput.value = slide.variables[currentVariableKey].value;
+    } else if (element.tagName === 'IMG') {
+      contentInput.disabled = true;
+      contentInput.value = element.getAttribute('src') ?? '';
+    } else {
+      contentInput.disabled = true;
+      contentInput.value = element.textContent?.trim() ?? '';
+    }
+
     clickMenu.style.display = 'block';
-    clickMenu.style.left = `${Math.min(event.clientX + 16, window.innerWidth - 340)}px`;
-    clickMenu.style.top = `${Math.min(event.clientY + 16, window.innerHeight - 220)}px`;
+    clickMenu.style.left = `${Math.min(event.clientX + 16, window.innerWidth - 380)}px`;
+    clickMenu.style.top = `${Math.min(event.clientY + 16, window.innerHeight - 260)}px`;
     postSelection(currentId ?? '');
-    window.setTimeout(() => messageBox.focus(), 0);
+    window.setTimeout(() => annotationInput.focus(), 0);
+  }, true);
+
+  clickMenu.addEventListener('click', (event) => {
+    const button = event.target instanceof Element ? event.target.closest('[data-action="submit"]') : null;
+    if (!button) return;
+    event.preventDefault();
+    event.stopPropagation();
+    void submitInspectorChanges();
   }, true);
 }
 
@@ -316,8 +395,8 @@ async function main() {
   const slide = (manifest.slides ?? []).find((entry) => entry.id === slideId);
   if (!slide) throw new Error(`Slide ${slideId} not found in manifest`);
 
-  applyBindings(slide, manifest);
-  installInspector(slideId);
+  const magic = applyBindings(slide, manifest);
+  installInspector(slideId, slide, magic);
 }
 
 void main();

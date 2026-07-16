@@ -37,6 +37,13 @@ const renderDeckBodySchema = z.object({
   deckId: z.string().min(1),
 });
 
+const updateSlideVariableBodySchema = z.object({
+  deckId: z.string().min(1),
+  slideId: z.string().regex(/^[0-9a-f]{10}$/),
+  variableKey: z.string().min(1),
+  value: z.string(),
+});
+
 const deckRegistry = new Map<string, string>();
 
 function registerDeck(deckPath: string): string {
@@ -225,6 +232,32 @@ app.get('/deck/:deckId/assets/:assetName', async (request, reply) => {
 app.get('/deck/:deckId/slides/:slideName', async (request, reply) => {
   const { deckId, slideName } = z.object({ deckId: z.string().min(1), slideName: z.string().min(1) }).parse(request.params);
   return sendDeckFile(deckId, `slides/${slideName}`, reply, request);
+});
+
+app.post('/api/update-slide-variable', async (request, reply) => {
+  const { deckId, slideId, variableKey, value } = updateSlideVariableBodySchema.parse(request.body);
+  const deckPath = deckPathFromId(deckId);
+
+  if (!deckPath) {
+    return reply.code(404).send({ error: 'Deck not found.' });
+  }
+
+  try {
+    const manifestPath = path.join(deckPath, 'manifest.json');
+    const manifest = JSON.parse(await fs.readFile(manifestPath, 'utf8'));
+    const slide = (manifest.slides ?? []).find((entry: { id: string; variables?: Record<string, { type: string; value: string }> }) => entry.id === slideId);
+
+    if (!slide || !slide.variables || !slide.variables[variableKey]) {
+      return reply.code(404).send({ error: 'Slide variable not found.' });
+    }
+
+    slide.variables[variableKey].value = value;
+    await fs.writeFile(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`, 'utf8');
+    return { ok: true };
+  } catch (error) {
+    request.log.error(error);
+    return reply.code(500).send({ error: 'Could not update slide variable.' });
+  }
 });
 
 app.post('/api/render-deck', async (request, reply) => {

@@ -7,3 +7,7 @@ coverage
 .playwright
 .presentation-workbench.log
 .presentation-workbench.pid
+
+slides.html
+slides.pdf
+slides.pptx

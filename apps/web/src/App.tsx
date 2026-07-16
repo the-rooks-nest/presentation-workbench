@@ -51,6 +51,28 @@ function App() {
   }, [deck, selectedSlideIndex]);
 
   useEffect(() => {
+    if (!deck) return;
+
+    function handleKeyDown(event: KeyboardEvent) {
+      const target = event.target as HTMLElement | null;
+      const tagName = target?.tagName?.toLowerCase();
+      if (tagName === 'input' || tagName === 'textarea') return;
+
+      if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        setSelectedSlideIndex((current) => Math.max(0, current - 1));
+      }
+      if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        setSelectedSlideIndex((current) => Math.min((deck?.manifest.slides.length ?? 1) - 1, current + 1));
+      }
+    }
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [deck]);
+
+  useEffect(() => {
     return () => {
       popupRef.current?.close();
     };
@@ -197,40 +219,35 @@ function App() {
 
   return (
     <div className="app-shell">
-      <header className="topbar">
-        <div>
-          <div className="eyebrow">Presentation Workbench</div>
-          <h1>Single-deck slide operator</h1>
-          <p className="muted">
-            Open one deck directory, then control that deck here while the actual slide opens in a separate browser tab.
-          </p>
-        </div>
-      </header>
+      {!deck ? (
+        <>
+          <header className="topbar">
+            <div>
+              <div className="eyebrow">Presentation Workbench</div>
+            </div>
+          </header>
 
-      <section className="open-panel">
-        <label className="field-label">Deck directory</label>
-        <div className="path-row">
-          <input value={deckPathInput} onChange={(e) => setDeckPathInput(e.target.value)} placeholder="/path/to/slide_deck" />
-          <button onClick={() => void openDeck(deckPathInput)} disabled={loadingDeck || !deckPathInput.trim()}>
-            {loadingDeck ? 'Opening…' : 'Open deck'}
-          </button>
-        </div>
-        <div className="quick-actions">
-          <button className="secondary" onClick={() => setDeckPathInput(exampleDeckPath)} disabled={!exampleDeckPath}>
-            Use example path
-          </button>
-          <button className="secondary" onClick={() => void openDeck(exampleDeckPath)} disabled={!exampleDeckPath || loadingDeck}>
-            Open example deck
-          </button>
-          <button className="secondary" onClick={() => openSelectedSlideInPopup()} disabled={!deck}>
-            Reopen slide tab
-          </button>
-        </div>
-        {popupBlocked ? <div className="warning-box">Your browser blocked the slide tab. Allow popups/new tabs for this app and try again.</div> : null}
-        {error ? <div className="error-box">{error}</div> : null}
-      </section>
-
-      {deck ? (
+          <section className="open-panel">
+            <label className="field-label">Deck directory</label>
+            <div className="path-row">
+              <input value={deckPathInput} onChange={(e) => setDeckPathInput(e.target.value)} placeholder="/path/to/slide_deck" />
+              <button onClick={() => void openDeck(deckPathInput)} disabled={loadingDeck || !deckPathInput.trim()}>
+                {loadingDeck ? 'Opening…' : 'Open deck'}
+              </button>
+            </div>
+            <div className="quick-actions">
+              <button className="secondary" onClick={() => setDeckPathInput(exampleDeckPath)} disabled={!exampleDeckPath}>
+                Use example path
+              </button>
+              <button className="secondary" onClick={() => void openDeck(exampleDeckPath)} disabled={!exampleDeckPath || loadingDeck}>
+                Open example deck
+              </button>
+            </div>
+            {popupBlocked ? <div className="warning-box">Your browser blocked the slide tab. Allow popups/new tabs for this app and try again.</div> : null}
+            {error ? <div className="error-box">{error}</div> : null}
+          </section>
+        </>
+      ) : (
         <main className="deck-shell">
           <section className="deck-summary card">
             <div className="eyebrow">Current deck</div>
@@ -265,11 +282,10 @@ function App() {
                 <button onClick={() => moveSlide(1)} disabled={selectedSlideIndex === deck.manifest.slides.length - 1}>
                   Next
                 </button>
+                <button className="secondary" onClick={() => openSelectedSlideInPopup()}>
+                  Reopen slide tab
+                </button>
               </div>
-            </div>
-            <div className="current-slide-box">
-              <div className="meta-label">Current file</div>
-              <code>{currentSlide ? `slides/${currentSlide.id}.html` : ''}</code>
             </div>
             <p className="muted inline-note">
               The active slide is shown in a separate browser tab, not in an iframe, so the slide keeps its own document and stylesheet context.
@@ -335,15 +351,6 @@ function App() {
             />
             {annotationStatus ? <div className="render-status">{annotationStatus}</div> : null}
           </section>
-        </main>
-      ) : (
-        <main className="empty-state">
-          <div className="card empty-card">
-            <h2>No deck loaded yet</h2>
-            <p>
-              Open the example deck and the app will launch the first slide in a separate browser window.
-            </p>
-          </div>
         </main>
       )}
     </div>
