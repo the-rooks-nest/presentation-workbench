@@ -44,6 +44,11 @@ const updateSlideVariableBodySchema = z.object({
   value: z.string(),
 });
 
+const sendAnnotationsToAgentBodySchema = z.object({
+  deckId: z.string().min(1),
+  annotations: z.string(),
+});
+
 const deckRegistry = new Map<string, string>();
 
 function registerDeck(deckPath: string): string {
@@ -257,6 +262,25 @@ app.post('/api/update-slide-variable', async (request, reply) => {
   } catch (error) {
     request.log.error(error);
     return reply.code(500).send({ error: 'Could not update slide variable.' });
+  }
+});
+
+app.post('/api/send-annotations-to-agent', async (request, reply) => {
+  const { deckId, annotations } = sendAnnotationsToAgentBodySchema.parse(request.body);
+  const deckPath = deckPathFromId(deckId);
+
+  if (!deckPath) {
+    return reply.code(404).send({ error: 'Deck not found.' });
+  }
+
+  try {
+    const outputPath = path.join(deckPath, 'annotationlog.txt');
+    const content = `${annotations}\n`;
+    await fs.appendFile(outputPath, content, 'utf8');
+    return { ok: true, outputPath };
+  } catch (error) {
+    request.log.error(error);
+    return reply.code(500).send({ error: 'Could not send annotations to agent.' });
   }
 });
 

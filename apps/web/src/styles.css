@@ -53,6 +53,7 @@ code { background: rgba(255,255,255,0.08); padding: 0.2rem 0.4rem; border-radius
 .annotation-input, .annotation-output { width: 100%; min-height: 120px; border-radius: 14px; border: 1px solid var(--line); background: rgba(255,255,255,0.04); color: var(--text); padding: 12px; resize: vertical; }
 .annotation-output { min-height: 180px; }
 .annotation-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+.annotation-actions-right { justify-content: flex-end; }
 .empty-state { min-height: 40vh; display: grid; place-items: center; }
 .empty-card { max-width: 540px; text-align: center; }
 
