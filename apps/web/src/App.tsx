@@ -1,0 +1,250 @@
+import { useEffect, useMemo, useRef, useState } from 'react';
+
+type SlideVariable = { type: 'text' | 'html'; value: string };
+type SlideEntry = { id: string; title?: string; variables?: Record<string, SlideVariable> };
+type DeckManifest = {
+  name: string;
+  deckDate?: string;
+  styles: string;
+  assetsDir: string;
+  slideSize: { width: number; height: number };
+  slides: SlideEntry[];
+};
+
+type DeckResponse = {
+  deckId: string;
+  deckPath: string;
+  manifestPath: string;
+  manifest: DeckManifest;
+};
+
+function App() {
+  const [deckPathInput, setDeckPathInput] = useState('');
+  const [exampleDeckPath, setExampleDeckPath] = useState('');
+  const [deck, setDeck] = useState<DeckResponse | null>(null);
+  const [selectedSlideIndex, setSelectedSlideIndex] = useState(0);
+  const [loadingDeck, setLoadingDeck] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [popupBlocked, setPopupBlocked] = useState(false);
+  const [renderStatus, setRenderStatus] = useState<string | null>(null);
+  const [rendering, setRendering] = useState(false);
+  const popupRef = useRef<Window | null>(null);
+
+  useEffect(() => {
+    void fetch('/api/defaults')
+      .then((res) => res.json())
+      .then((data: { exampleDeckPath: string }) => {
+        setExampleDeckPath(data.exampleDeckPath);
+        setDeckPathInput(data.exampleDeckPath);
+      })
+      .catch(() => setError('Could not load default paths.'));
+  }, []);
+
+  useEffect(() => {
+    if (!deck) return;
+    openSelectedSlideInPopup();
+  }, [deck, selectedSlideIndex]);
+
+  useEffect(() => {
+    return () => {
+      popupRef.current?.close();
+    };
+  }, []);
+
+  const currentSlide = deck?.manifest.slides[selectedSlideIndex] ?? null;
+  const currentSlideUrl = useMemo(() => {
+    if (!deck || !currentSlide) return null;
+    return `/deck/${deck.deckId}/slides/${currentSlide.id}.html`;
+  }, [deck, currentSlide]);
+
+  function ensurePopupWindow() {
+    if (popupRef.current && !popupRef.current.closed) return popupRef.current;
+
+    const popup = window.open('', 'presentation-workbench-slide');
+    if (!popup) {
+      setPopupBlocked(true);
+      return null;
+    }
+
+    popupRef.current = popup;
+    setPopupBlocked(false);
+    return popup;
+  }
+
+  function openSelectedSlideInPopup() {
+    if (!currentSlideUrl) return;
+    const popup = ensurePopupWindow();
+    if (!popup) return;
+    popup.location.replace(currentSlideUrl);
+  }
+
+  async function openDeck(deckPath: string) {
+    const popup = ensurePopupWindow();
+    setLoadingDeck(true);
+    setError(null);
+
+    try {
+      const response = await fetch('/api/open-deck', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ deckPath }),
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || 'Could not open deck.');
+
+      popupRef.current = popup;
+      setDeck(data);
+      setSelectedSlideIndex(0);
+      setDeckPathInput(deckPath);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Could not open deck.');
+    } finally {
+      setLoadingDeck(false);
+    }
+  }
+
+  async function renderDeck() {
+    if (!deck) return;
+    setRendering(true);
+    setRenderStatus(null);
+    setError(null);
+
+    try {
+      const response = await fetch('/api/render-deck', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ deckId: deck.deckId }),
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || 'Could not render deck.');
+      setRenderStatus(`Rendered slides.html, slides.pdf, and slides.pptx in ${deck.deckPath}`);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Could not render deck.');
+    } finally {
+      setRendering(false);
+    }
+  }
+
+  function moveSlide(delta: number) {
+    if (!deck) return;
+    setSelectedSlideIndex((current) => Math.max(0, Math.min(deck.manifest.slides.length - 1, current + delta)));
+  }
+
+  return (
+    <div className="app-shell">
+      <header className="topbar">
+        <div>
+          <div className="eyebrow">Presentation Workbench</div>
+          <h1>Single-deck slide operator</h1>
+          <p className="muted">
+            Open one deck directory, then control that deck here while the actual slide opens in a separate browser tab.
+          </p>
+        </div>
+      </header>
+
+      <section className="open-panel">
+        <label className="field-label">Deck directory</label>
+        <div className="path-row">
+          <input value={deckPathInput} onChange={(e) => setDeckPathInput(e.target.value)} placeholder="/path/to/slide_deck" />
+          <button onClick={() => void openDeck(deckPathInput)} disabled={loadingDeck || !deckPathInput.trim()}>
+            {loadingDeck ? 'Opening…' : 'Open deck'}
+          </button>
+        </div>
+        <div className="quick-actions">
+          <button className="secondary" onClick={() => setDeckPathInput(exampleDeckPath)} disabled={!exampleDeckPath}>
+            Use example path
+          </button>
+          <button className="secondary" onClick={() => void openDeck(exampleDeckPath)} disabled={!exampleDeckPath || loadingDeck}>
+            Open example deck
+          </button>
+          <button className="secondary" onClick={() => openSelectedSlideInPopup()} disabled={!deck}>
+            Reopen slide tab
+          </button>
+        </div>
+        {popupBlocked ? <div className="warning-box">Your browser blocked the slide tab. Allow popups/new tabs for this app and try again.</div> : null}
+        {error ? <div className="error-box">{error}</div> : null}
+      </section>
+
+      {deck ? (
+        <main className="deck-shell">
+          <section className="deck-summary card">
+            <div className="eyebrow">Current deck</div>
+            <h2>{deck.manifest.name}</h2>
+            <div className="muted path-text">{deck.deckPath}</div>
+            <div className="meta-grid">
+              <div>
+                <span className="meta-label">Slides</span>
+                <strong>{deck.manifest.slides.length}</strong>
+              </div>
+              <div>
+                <span className="meta-label">Slide size</span>
+                <strong>
+                  {deck.manifest.slideSize.width} × {deck.manifest.slideSize.height}
+                </strong>
+              </div>
+            </div>
+          </section>
+
+          <section className="controls card">
+            <div className="controls-header">
+              <div>
+                <div className="eyebrow">Slide controls</div>
+                <h3>
+                  Slide {selectedSlideIndex + 1} of {deck.manifest.slides.length}
+                </h3>
+              </div>
+              <div className="nav-row">
+                <button onClick={() => moveSlide(-1)} disabled={selectedSlideIndex === 0}>
+                  Previous
+                </button>
+                <button onClick={() => moveSlide(1)} disabled={selectedSlideIndex === deck.manifest.slides.length - 1}>
+                  Next
+                </button>
+              </div>
+            </div>
+            <div className="current-slide-box">
+              <div className="meta-label">Current file</div>
+              <code>{currentSlide ? `slides/${currentSlide.id}.html` : ''}</code>
+            </div>
+            <p className="muted inline-note">
+              The active slide is shown in a separate browser tab, not in an iframe, so the slide keeps its own document and stylesheet context.
+            </p>
+            <div className="render-row">
+              <button onClick={() => void renderDeck()} disabled={rendering}>
+                {rendering ? 'Rendering…' : 'Render'}
+              </button>
+            </div>
+            {renderStatus ? <div className="render-status">{renderStatus}</div> : null}
+          </section>
+
+          <section className="slide-list card">
+            <div className="eyebrow">Slides</div>
+            <div className="slide-buttons">
+              {deck.manifest.slides.map((slide, index) => (
+                <button
+                  key={slide.id}
+                  className={`slide-button ${index === selectedSlideIndex ? 'active' : ''}`}
+                  onClick={() => setSelectedSlideIndex(index)}
+                >
+                  <span>Slide {index + 1}</span>
+                  <small>{slide.id}.html</small>
+                </button>
+              ))}
+            </div>
+          </section>
+        </main>
+      ) : (
+        <main className="empty-state">
+          <div className="card empty-card">
+            <h2>No deck loaded yet</h2>
+            <p>
+              Open the example deck and the app will launch the first slide in a separate browser window.
+            </p>
+          </div>
+        </main>
+      )}
+    </div>
+  );
+}
+
+export default App;

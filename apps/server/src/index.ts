@@ -1,0 +1,420 @@
+import path from 'node:path';
+import os from 'node:os';
+import crypto from 'node:crypto';
+import { existsSync, promises as fs } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import Fastify, { type FastifyReply, type FastifyRequest } from 'fastify';
+import fastifyStatic from '@fastify/static';
+import { load as loadHtml } from 'cheerio';
+import { PDFDocument } from 'pdf-lib';
+import PptxGenJS from 'pptxgenjs';
+import puppeteer from 'puppeteer-core';
+import { z } from 'zod';
+import { isDeckDirectory, readDeckManifest, resolveDeckFilePath } from '@presentation-workbench/deck-core';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const repoRoot = path.resolve(__dirname, '../../..');
+const webDistDir = path.resolve(repoRoot, 'apps/web/dist');
+const exampleDeckPath = path.resolve(repoRoot, 'examples/slide_deck_1');
+
+const defaultPort = Number(process.env.PORT ?? 4312);
+const defaultHost = process.env.HOST ?? '127.0.0.1';
+const serverOrigin = `http://${defaultHost}:${defaultPort}`;
+
+const app = Fastify({ logger: true });
+
+await app.register(fastifyStatic, {
+  root: path.join(webDistDir, 'assets'),
+  prefix: '/assets/',
+});
+
+const openDeckBodySchema = z.object({
+  deckPath: z.string().min(1),
+});
+
+const renderDeckBodySchema = z.object({
+  deckId: z.string().min(1),
+});
+
+const deckRegistry = new Map<string, string>();
+
+function registerDeck(deckPath: string): string {
+  const normalizedPath = path.resolve(deckPath);
+  const deckId = crypto.createHash('sha256').update(normalizedPath).digest('hex').slice(0, 16);
+  deckRegistry.set(deckId, normalizedPath);
+  return deckId;
+}
+
+function deckPathFromId(deckId: string): string | null {
+  return deckRegistry.get(deckId) ?? null;
+}
+
+function toDeckResponse(loadedDeck: Awaited<ReturnType<typeof readDeckManifest>>) {
+  return {
+    deckId: registerDeck(loadedDeck.deckPath),
+    deckPath: loadedDeck.deckPath,
+    manifestPath: loadedDeck.manifestPath,
+    manifest: loadedDeck.manifest,
+  };
+}
+
+app.get('/api/health', async () => ({ ok: true }));
+
+app.get('/api/defaults', async () => ({
+  exampleDeckPath,
+  homeDirectory: os.homedir(),
+  repoRoot,
+}));
+
+app.get('/api/browse', async (request, reply) => {
+  const querySchema = z.object({
+    path: z.string().optional(),
+  });
+
+  const { path: requestedPath } = querySchema.parse(request.query);
+  const currentPath = path.resolve(requestedPath ?? os.homedir());
+
+  let entries: Array<{ name: string; isDirectory: () => boolean }> = [];
+  try {
+    const rawEntries = await fs.readdir(currentPath, { withFileTypes: true, encoding: 'utf8' });
+    entries = rawEntries.map((entry) => ({
+      name: String(entry.name),
+      isDirectory: () => entry.isDirectory(),
+    }));
+  } catch (error) {
+    return reply.code(400).send({ error: 'Unable to browse that directory.' });
+  }
+
+  const directories = await Promise.all(
+    entries
+      .filter((entry) => entry.isDirectory())
+      .sort((a, b) => a.name.localeCompare(b.name))
+      .slice(0, 200)
+      .map(async (entry) => {
+        const fullPath = path.join(currentPath, entry.name);
+        return {
+          name: entry.name,
+          path: fullPath,
+          isDeck: await isDeckDirectory(fullPath),
+        };
+      }),
+  );
+
+  return {
+    currentPath,
+    parentPath: path.dirname(currentPath) === currentPath ? null : path.dirname(currentPath),
+    directories,
+  };
+});
+
+app.post('/api/open-deck', async (request, reply) => {
+  const { deckPath } = openDeckBodySchema.parse(request.body);
+
+  try {
+    const loadedDeck = await readDeckManifest(deckPath);
+    return toDeckResponse(loadedDeck);
+  } catch (error) {
+    request.log.error(error);
+    return reply.code(400).send({ error: 'That directory does not contain a valid deck manifest.' });
+  }
+});
+
+app.get('/api/decks/:deckId', async (request, reply) => {
+  const paramsSchema = z.object({ deckId: z.string().min(1) });
+  const { deckId } = paramsSchema.parse(request.params);
+
+  try {
+    const deckPath = deckPathFromId(deckId);
+    if (!deckPath) {
+      return reply.code(404).send({ error: 'Deck not found.' });
+    }
+    const loadedDeck = await readDeckManifest(deckPath);
+    return toDeckResponse(loadedDeck);
+  } catch (error) {
+    request.log.error(error);
+    return reply.code(404).send({ error: 'Deck not found.' });
+  }
+});
+
+function findChromeExecutable(): string {
+  const candidates = [
+    '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+    '/Applications/Chromium.app/Contents/MacOS/Chromium',
+    '/Applications/Brave Browser.app/Contents/MacOS/Brave Browser',
+    '/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge',
+  ];
+
+  for (const candidate of candidates) {
+    if (existsSync(candidate)) {
+      return candidate;
+    }
+  }
+
+  throw new Error('No supported browser executable found for rendering PDF/PPTX.');
+}
+
+function renderHtmlShortcut(value: string): string {
+  return value.replace(/<b>/g, '<span class="accent">').replace(/<\/b>/g, '</span>');
+}
+
+function interpolateMagicTokens(value: string, magic: Record<string, string | number>): string {
+  return String(value).replace(/\{\{\s*([a-zA-Z0-9_]+)\s*\}\}/g, (_, key) => String(magic[key] ?? ''));
+}
+
+function contentTypeForFile(filePath: string): string {
+  const extension = path.extname(filePath).toLowerCase();
+  switch (extension) {
+    case '.html':
+      return 'text/html; charset=utf-8';
+    case '.css':
+      return 'text/css; charset=utf-8';
+    case '.js':
+      return 'text/javascript; charset=utf-8';
+    case '.png':
+      return 'image/png';
+    case '.jpg':
+    case '.jpeg':
+      return 'image/jpeg';
+    case '.gif':
+      return 'image/gif';
+    case '.svg':
+      return 'image/svg+xml';
+    case '.webp':
+      return 'image/webp';
+    default:
+      return 'application/octet-stream';
+  }
+}
+
+async function sendDeckFile(deckId: string, relativePath: string, reply: FastifyReply, request: FastifyRequest) {
+  try {
+    const deckPath = deckPathFromId(deckId);
+    if (!deckPath) {
+      return reply.code(404).send({ error: 'Deck not found.' });
+    }
+    const absoluteFilePath = resolveDeckFilePath(deckPath, relativePath);
+    const fileBuffer = await fs.readFile(absoluteFilePath);
+    return reply.type(contentTypeForFile(absoluteFilePath)).send(fileBuffer);
+  } catch (error) {
+    request.log.error(error);
+    return reply.code(404).send({ error: 'Deck file not found.' });
+  }
+}
+
+app.get('/deck/:deckId/styles.css', async (request, reply) => {
+  const { deckId } = z.object({ deckId: z.string().min(1) }).parse(request.params);
+  return sendDeckFile(deckId, 'styles.css', reply, request);
+});
+
+app.get('/deck/:deckId/manifest.json', async (request, reply) => {
+  const { deckId } = z.object({ deckId: z.string().min(1) }).parse(request.params);
+  return sendDeckFile(deckId, 'manifest.json', reply, request);
+});
+
+app.get('/deck/:deckId/slide-runtime.js', async (request, reply) => {
+  const { deckId } = z.object({ deckId: z.string().min(1) }).parse(request.params);
+  return sendDeckFile(deckId, 'slide-runtime.js', reply, request);
+});
+
+app.get('/deck/:deckId/assets/:assetName', async (request, reply) => {
+  const { deckId, assetName } = z.object({ deckId: z.string().min(1), assetName: z.string().min(1) }).parse(request.params);
+  return sendDeckFile(deckId, `assets/${assetName}`, reply, request);
+});
+
+app.get('/deck/:deckId/slides/:slideName', async (request, reply) => {
+  const { deckId, slideName } = z.object({ deckId: z.string().min(1), slideName: z.string().min(1) }).parse(request.params);
+  return sendDeckFile(deckId, `slides/${slideName}`, reply, request);
+});
+
+app.post('/api/render-deck', async (request, reply) => {
+  const { deckId } = renderDeckBodySchema.parse(request.body);
+  const deckPath = deckPathFromId(deckId);
+
+  if (!deckPath) {
+    return reply.code(404).send({ error: 'Deck not found.' });
+  }
+
+  try {
+    const loadedDeck = await readDeckManifest(deckPath);
+    const manifest = loadedDeck.manifest;
+    const renderedSections: string[] = [];
+    let svgDefs = '';
+
+    for (const [index, slide] of manifest.slides.entries()) {
+      const slidePath = resolveDeckFilePath(deckPath, `slides/${slide.id}.html`);
+      const slideHtml = await fs.readFile(slidePath, 'utf8');
+      const $ = loadHtml(slideHtml);
+      const magic = {
+        slide_id: slide.id,
+        slide_number: index + 1,
+        slide_count: manifest.slides.length,
+        deck_title: manifest.name ?? '',
+        deck_date: manifest.deckDate ?? new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric' }),
+      };
+
+      if (!svgDefs) {
+        svgDefs = $('svg').first().toString();
+      }
+
+      $('[data-bind]').each((_, element) => {
+        const binding = $(element).attr('data-bind') ?? '';
+        const [mode, key] = binding.split(':');
+        if (!mode || !key) return;
+
+        if (mode === 'magic') {
+          $(element).text(String(magic[key.trim() as keyof typeof magic] ?? ''));
+          $(element).removeAttr('data-bind');
+          return;
+        }
+
+        const variable = slide.variables?.[key.trim()];
+        const rawValue = variable?.value ?? '';
+        const value = interpolateMagicTokens(rawValue, magic);
+
+        if (mode === 'html') {
+          $(element).html(renderHtmlShortcut(value));
+        } else {
+          $(element).text(value);
+        }
+        $(element).removeAttr('data-bind');
+      });
+
+      $('[data-bind-src]').each((_, element) => {
+        const key = $(element).attr('data-bind-src') ?? '';
+        const rawValue = slide.variables?.[key]?.value ?? '';
+        $(element).attr('src', interpolateMagicTokens(rawValue, magic));
+        $(element).removeAttr('data-bind-src');
+      });
+
+      $('[data-bind-alt]').each((_, element) => {
+        const key = $(element).attr('data-bind-alt') ?? '';
+        const rawValue = slide.variables?.[key]?.value ?? '';
+        $(element).attr('alt', interpolateMagicTokens(rawValue, magic));
+        $(element).removeAttr('data-bind-alt');
+      });
+
+      $('meta[name="slide-id"], script[src="slide-runtime.js"], base').remove();
+      const section = $('section.slide').first();
+      section.attr('data-slide-id', slide.id);
+      if (index === 0) {
+        section.addClass('active');
+      } else {
+        section.removeClass('active');
+      }
+      renderedSections.push(section.toString());
+    }
+
+    const outputHtml = `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${manifest.name}</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="deck-shell">
+  <div class="deck-scale" id="deckScale">
+    ${svgDefs}
+
+    ${renderedSections.join('\n\n    ')}
+  </div>
+</div>
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  let index = 0;
+  function fit(){ const s = Math.min(window.innerWidth/1920, window.innerHeight/1080); document.getElementById('deckScale').style.transform = \`scale(\${s})\`; }
+  function show(i,sync=true){ index=Math.max(0,Math.min(slides.length-1,i)); slides.forEach((s,j)=>s.classList.toggle('active',j===index)); if(sync) location.hash=\`slide-\${index+1}\`; }
+  function fromHash(){ const m=location.hash.match(/slide-(\\d+)/); if(m) show(parseInt(m[1],10)-1,false); }
+  window.addEventListener('resize',fit);
+  window.addEventListener('hashchange',fromHash);
+  window.addEventListener('keydown',e=>{ if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' ') show(index+1); if(e.key==='ArrowLeft'||e.key==='PageUp') show(index-1); if(e.key==='Home') show(0); if(e.key==='End') show(slides.length-1); });
+  fit(); if(location.hash) fromHash(); else show(0,false);
+</script>
+</body>
+</html>
+`;
+
+    const outputPath = path.join(deckPath, 'slides.html');
+    await fs.writeFile(outputPath, outputHtml, 'utf8');
+
+    const chromeExecutable = findChromeExecutable();
+    const browser = await puppeteer.launch({
+      executablePath: chromeExecutable,
+      headless: true,
+      args: ['--no-sandbox'],
+    });
+
+    try {
+      const screenshotBuffers: Buffer[] = [];
+      const screenshotPaths: string[] = [];
+      const tempImageDir = path.join(deckPath, '.render-cache');
+      await fs.mkdir(tempImageDir, { recursive: true });
+
+      for (const slide of manifest.slides) {
+        const page = await browser.newPage();
+        await page.setViewport({ width: 1920, height: 1080, deviceScaleFactor: 1 });
+        await page.goto(`${serverOrigin}/deck/${deckId}/slides/${slide.id}.html`, { waitUntil: 'networkidle0' });
+        const screenshot = await page.screenshot({ type: 'png' }) as Buffer;
+        screenshotBuffers.push(screenshot);
+        const screenshotPath = path.join(tempImageDir, `${slide.id}.png`);
+        await fs.writeFile(screenshotPath, screenshot);
+        screenshotPaths.push(screenshotPath);
+        await page.close();
+      }
+
+      const pdfDoc = await PDFDocument.create();
+      for (const screenshot of screenshotBuffers) {
+        const image = await pdfDoc.embedPng(screenshot);
+        const page = pdfDoc.addPage([1920, 1080]);
+        page.drawImage(image, { x: 0, y: 0, width: 1920, height: 1080 });
+      }
+      const pdfBytes = await pdfDoc.save();
+      const pdfPath = path.join(deckPath, 'slides.pdf');
+      await fs.writeFile(pdfPath, pdfBytes);
+
+      const pptx = new PptxGenJS();
+      pptx.layout = 'LAYOUT_WIDE';
+      pptx.author = 'presentation-workbench';
+      pptx.subject = manifest.name;
+      pptx.title = manifest.name;
+      pptx.company = 'presentation-workbench';
+
+      for (const screenshotPath of screenshotPaths) {
+        const slidePage = pptx.addSlide();
+        slidePage.background = { color: '030712' };
+        slidePage.addImage({ path: screenshotPath, x: 0, y: 0, w: 13.333, h: 7.5 });
+      }
+
+      const pptxPath = path.join(deckPath, 'slides.pptx');
+      await pptx.writeFile({ fileName: pptxPath });
+      await fs.rm(tempImageDir, { recursive: true, force: true });
+
+      return { ok: true, outputPath, pdfPath, pptxPath };
+    } finally {
+      await browser.close();
+    }
+  } catch (error) {
+    request.log.error(error);
+    return reply.code(500).send({ error: 'Could not render deck.' });
+  }
+});
+
+app.get('/', async (request, reply) => {
+  return reply.sendFile('index.html', webDistDir);
+});
+
+app.setNotFoundHandler(async (request, reply) => {
+  if (request.url.startsWith('/api/') || request.url.startsWith('/deck/')) {
+    return reply.code(404).send({ error: 'Not found.' });
+  }
+
+  return reply.type('text/html; charset=utf-8').send(await fs.readFile(path.join(webDistDir, 'index.html'), 'utf8'));
+});
+
+app.listen({ port: defaultPort, host: defaultHost }).catch((error) => {
+  app.log.error(error);
+  process.exit(1);
+});

@@ -1,0 +1,52 @@
+# Manifest format
+
+Decks use a single `manifest.json` as the source of truth for content.
+
+## Deck-level shape
+
+```json
+{
+  "name": "Deck title",
+  "deckDate": "July 15",
+  "slideSize": { "width": 1920, "height": 1080 },
+  "styles": "styles.css",
+  "assetsDir": "assets",
+  "slides": []
+}
+```
+
+## Slide-level shape
+
+```json
+{
+  "id": "54fd670ea4",
+  "variables": {
+    "title": {
+      "type": "html",
+      "value": "English is the <b>language</b> of AI software."
+    },
+    "speaker_name": {
+      "type": "text",
+      "value": "John Berryman"
+    },
+    "image_001_src": {
+      "type": "text",
+      "value": "assets/john_berryman_face.jpg"
+    },
+    "image_001_alt": {
+      "type": "text",
+      "value": "John Berryman"
+    }
+  }
+}
+```
+
+## Rules
+
+- Slide IDs are exactly **10 lowercase hex characters**.
+- There is no `file` key. The slide file path is always:
+  - `slides/<id>.html`
+- Every visible text fragment should correspond to manifest data.
+- Every image location should correspond to manifest data.
+- Rich text may use `type: html`.
+- Inline `<b>...</b>` is treated as a semantic shortcut for accent styling in the runtime.

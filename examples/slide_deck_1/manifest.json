@@ -1,0 +1,1284 @@
+{
+  "name": "English is the Programming Language of AI Workflows",
+  "source": "original/slides.html",
+  "slideSize": {
+    "width": 1920,
+    "height": 1080
+  },
+  "styles": "styles.css",
+  "assetsDir": "assets",
+  "slides": [
+    {
+      "id": "d88f278667",
+      "variables": {
+        "event_line": {
+          "type": "text",
+          "value": "O’Reilly · Zero to Agent · {{deck_date}}"
+        },
+        "frame_label": {
+          "type": "text",
+          "value": "Opening frame"
+        },
+        "kicker": {
+          "type": "text",
+          "value": "Opening thesis"
+        },
+        "title": {
+          "type": "html",
+          "value": "English is the<br><b>language</b><br>of AI software."
+        },
+        "card_brand": {
+          "type": "text",
+          "value": "O’Reilly"
+        },
+        "card_chip": {
+          "type": "text",
+          "value": "Zero to Agent"
+        },
+        "speaker_name": {
+          "type": "text",
+          "value": "John Berryman"
+        },
+        "speaker_org": {
+          "type": "text",
+          "value": "Arcturus Labs"
+        },
+        "org_line": {
+          "type": "text",
+          "value": "AI product consulting · applied agent systems"
+        },
+        "footnote": {
+          "type": "text",
+          "value": "Talk thesis first. Everything else follows from it."
+        },
+        "speaker_photo_src": {
+          "type": "text",
+          "value": "assets/john_berryman_face.jpg"
+        },
+        "speaker_photo_alt": {
+          "type": "text",
+          "value": "John Berryman"
+        },
+        "org_logo_src": {
+          "type": "text",
+          "value": "assets/arcturus_logo.png"
+        },
+        "org_logo_alt": {
+          "type": "text",
+          "value": "Arcturus Labs logo"
+        }
+      }
+    },
+    {
+      "id": "5c0e6c9927",
+      "variables": {
+        "card_1_body": {
+          "type": "html",
+          "value": "What an <b>agent really is</b>. (It’s actually pretty simple.)"
+        },
+        "card_2_body": {
+          "type": "html",
+          "value": "Why English is now <b>the language</b> for AI software."
+        },
+        "card_3_body": {
+          "type": "html",
+          "value": "How to incrementally build AI products that actually work."
+        },
+        "topbar_left": {
+          "type": "text",
+          "value": "What you’ll learn"
+        },
+        "topbar_center": {
+          "type": "text",
+          "value": "Intro"
+        },
+        "kicker": {
+          "type": "text",
+          "value": "What you’ll learn"
+        },
+        "card_1_number": {
+          "type": "text",
+          "value": "01"
+        },
+        "card_2_number": {
+          "type": "text",
+          "value": "02"
+        },
+        "card_3_number": {
+          "type": "text",
+          "value": "03"
+        },
+        "footnote": {
+          "type": "text",
+          "value": "What · Why · How"
+        }
+      }
+    },
+    {
+      "id": "2a44647aaf",
+      "variables": {
+        "topbar_left": {
+          "type": "text",
+          "value": "2023 anatomy"
+        },
+        "topbar_center": {
+          "type": "text",
+          "value": "Overview"
+        },
+        "kicker": {
+          "type": "text",
+          "value": "defining an agent"
+        },
+        "title": {
+          "type": "html",
+          "value": "In 2023, an AI agent was just an <b>LLM wrapped in loops</b>."
+        },
+        "bullet_1": {
+          "type": "html",
+          "value": "On the inside was an <b>LLM</b>: text in -&gt; text out."
+        },
+        "bullet_2": {
+          "type": "html",
+          "value": "Add an outer user loop and <b>now it’s a chat bot</b>. It listens and speaks."
+        },
+        "bullet_3": {
+          "type": "html",
+          "value": "Add an inner tools loop and <b>now it’s an agent</b>. It can see and interact with the world."
+        },
+        "code_example": {
+          "type": "text",
+          "value": "resp = llm(\"ol' macdonald had a \")\nprint(resp)\n&gt;&gt;&gt; farm, E-I-E-I-O"
+        },
+        "footnote": {
+          "type": "text",
+          "value": "Start with the model. Then add loops."
+        },
+        "diagram_image_src": {
+          "type": "text",
+          "value": "assets/llm_core.png"
+        },
+        "diagram_image_alt": {
+          "type": "text",
+          "value": "LLM core agent"
+        }
+      }
+    },
+    {
+      "id": "ba883703a6",
+      "variables": {
+        "topbar_left": {
+          "type": "text",
+          "value": "2023 anatomy"
+        },
+        "topbar_center": {
+          "type": "text",
+          "value": "Overview"
+        },
+        "kicker": {
+          "type": "text",
+          "value": "defining an agent"
+        },
+        "title": {
+          "type": "html",
+          "value": "In 2023, an AI agent was just an <b>LLM wrapped in loops</b>."
+        },
+        "bullet_1": {
+          "type": "html",
+          "value": "On the inside was an <b>LLM</b>: text in -&gt; text out."
+        },
+        "bullet_2": {
+          "type": "html",
+          "value": "Add an outer user loop and <b>now it’s a chat bot</b>. It listens and speaks."
+        },
+        "bullet_3": {
+          "type": "html",
+          "value": "Add an inner tools loop and <b>now it’s an agent</b>. It can see and interact with the world."
+        },
+        "code_example": {
+          "type": "text",
+          "value": "messages = []\nwhile True:\n    messages.append(input(\"user&gt;\"))\n    resp = llm(messages)\n    print(resp)\n    messages.append(resp)"
+        },
+        "footnote": {
+          "type": "text",
+          "value": "Start with the model. Then add loops."
+        },
+        "diagram_image_src": {
+          "type": "text",
+          "value": "assets/chatbot_agent.png"
+        },
+        "diagram_image_alt": {
+          "type": "text",
+          "value": "Chatbot agent"
+        }
+      }
+    },
+    {
+      "id": "84537a0f90",
+      "variables": {
+        "topbar_left": {
+          "type": "text",
+          "value": "2023 anatomy"
+        },
+        "topbar_center": {
+          "type": "text",
+          "value": "Overview"
+        },
+        "kicker": {
+          "type": "text",
+          "value": "defining an agent"
+        },
+        "title": {
+          "type": "html",
+          "value": "In 2023, an AI agent was just an <b>LLM wrapped in loops</b>."
+        },
+        "bullet_1": {
+          "type": "html",
+          "value": "On the inside was an <b>LLM</b>: text in -&gt; text out."
+        },
+        "bullet_2": {
+          "type": "html",
+          "value": "Add an outer user loop and <b>now it’s a chat bot</b>. It listens and speaks."
+        },
+        "bullet_3": {
+          "type": "html",
+          "value": "Add an inner tools loop and <b>now it’s an agent</b>. It can see and interact with the world."
+        },
+        "code_example": {
+          "type": "text",
+          "value": "messages = []\nwhile True:\n    messages.append(input(\"user&gt;\"))\n    while True:\n        resp = llm(messages)\n        print(resp)\n        messages.append(resp)\n        if resp.has_tool_usage():\n            messages.append(\n                execute(resp.tool_name, resp.tool_args)\n            )\n        else:\n            break"
+        },
+        "footnote": {
+          "type": "text",
+          "value": "Start with the model. Then add loops."
+        },
+        "diagram_image_src": {
+          "type": "text",
+          "value": "assets/tool_agent.png"
+        },
+        "diagram_image_alt": {
+          "type": "text",
+          "value": "Tool agent"
+        }
+      }
+    },
+    {
+      "id": "4635f120e2",
+      "variables": {
+        "topbar_left": {
+          "type": "text",
+          "value": "Problem"
+        },
+        "topbar_center": {
+          "type": "text",
+          "value": "Technical framing"
+        },
+        "kicker": {
+          "type": "text",
+          "value": "BUT 2023 AGENTS ACTUALLY SUCKED"
+        },
+        "title": {
+          "type": "text",
+          "value": "They were terrible at following instructions."
+        },
+        "problem_panel_title": {
+          "type": "text",
+          "value": "Here was the problem"
+        },
+        "problem_bullet_1": {
+          "type": "text",
+          "value": "they would start on the right track"
+        },
+        "problem_bullet_2": {
+          "type": "text",
+          "value": "then get distracted by their own tool output"
+        },
+        "problem_bullet_3": {
+          "type": "text",
+          "value": "or get distracted by examples in the context"
+        },
+        "problem_bullet_4": {
+          "type": "text",
+          "value": "and soon start solving some other problem"
+        },
+        "solution_panel_title": {
+          "type": "text",
+          "value": "What we did instead"
+        },
+        "solution_bullet_1": {
+          "type": "text",
+          "value": "constrain the workflow with explicit state machines"
+        },
+        "solution_bullet_2": {
+          "type": "text",
+          "value": "force the processing steps to happen in a fixed order"
+        },
+        "solution_bullet_3": {
+          "type": "text",
+          "value": "use things like LangGraph to keep the model on rails"
+        },
+        "footnote": {
+          "type": "text",
+          "value": "Technical problem: not enough long-horizon reliability"
+        }
+      }
+    },
+    {
+      "id": "a03ec5601d",
+      "variables": {
+        "summary_statement": {
+          "type": "html",
+          "value": "We only rarely need bespoke state-machine workflows. <b>Just give the agent the right tools and the right agent skills.</b>"
+        },
+        "topbar_left": {
+          "type": "text",
+          "value": "Harness era"
+        },
+        "topbar_center": {
+          "type": "text",
+          "value": "Overview"
+        },
+        "kicker": {
+          "type": "text",
+          "value": "... but nevertheless"
+        },
+        "title": {
+          "type": "html",
+          "value": "Agents lived on in <b>coding harnesses</b>, and improved significantly."
+        },
+        "bullet_1": {
+          "type": "html",
+          "value": "We gave them <span class=\"mono\">read</span>, <span class=\"mono\">write</span>, <span class=\"mono\">edit</span>, and <span class=\"mono\">shell</span> tools. They could write their own scripts. <b>This made them general agents.</b>"
+        },
+        "bullet_2": {
+          "type": "html",
+          "value": "When you get good at reading from the file system, agent skills become an obvious way to capture repeated instructions. <b>Skills are basically an onboarding manual for your agent “intern”.</b>"
+        },
+        "bullet_3": {
+          "type": "html",
+          "value": "Then in late 2025 <b>coding agents suddenly became much better at long-horizon work.</b>"
+        },
+        "footnote": {
+          "type": "text",
+          "value": "Tools and skills made agents broadly useful."
+        }
+      }
+    },
+    {
+      "id": "88c8b94eea",
+      "variables": {
+        "summary_statement": {
+          "type": "html",
+          "value": "We only rarely need bespoke state-machine workflows. <b>Just give the agent the right tools and the right agent skills.</b>"
+        },
+        "topbar_left": {
+          "type": "text",
+          "value": "Harness era"
+        },
+        "topbar_center": {
+          "type": "text",
+          "value": "Overview"
+        },
+        "kicker": {
+          "type": "text",
+          "value": "... but nevertheless"
+        },
+        "title": {
+          "type": "html",
+          "value": "Agents lived on in <b>coding harnesses</b>, and improved significantly."
+        },
+        "bullet_1": {
+          "type": "html",
+          "value": "We gave them <span class=\"mono\">read</span>, <span class=\"mono\">write</span>, <span class=\"mono\">edit</span>, and <span class=\"mono\">shell</span> tools. They could write their own scripts. <b>This made them general agents.</b>"
+        },
+        "bullet_2": {
+          "type": "html",
+          "value": "When you get good at reading from the file system, agent skills become an obvious way to capture repeated instructions. <b>Skills are basically an onboarding manual for your agent “intern”.</b>"
+        },
+        "bullet_3": {
+          "type": "html",
+          "value": "Then in late 2025 <b>coding agents suddenly became much better at long-horizon work.</b>"
+        },
+        "footnote": {
+          "type": "text",
+          "value": "Tools and skills made agents broadly useful."
+        },
+        "agent_image_src": {
+          "type": "text",
+          "value": "assets/tool_agent.png"
+        },
+        "agent_image_alt": {
+          "type": "text",
+          "value": "Tool agent"
+        }
+      }
+    },
+    {
+      "id": "73f8aba6dd",
+      "variables": {
+        "summary_statement": {
+          "type": "html",
+          "value": "We only rarely need bespoke state-machine workflows. <b>Just give the agent the right tools and the right agent skills.</b>"
+        },
+        "topbar_left": {
+          "type": "text",
+          "value": "Harness era"
+        },
+        "topbar_center": {
+          "type": "text",
+          "value": "Overview"
+        },
+        "kicker": {
+          "type": "text",
+          "value": "... but nevertheless"
+        },
+        "title": {
+          "type": "html",
+          "value": "Agents lived on in <b>coding harnesses</b>, and improved significantly."
+        },
+        "bullet_1": {
+          "type": "html",
+          "value": "We gave them <span class=\"mono\">read</span>, <span class=\"mono\">write</span>, <span class=\"mono\">edit</span>, and <span class=\"mono\">shell</span> tools. They could write their own scripts. <b>This made them general agents.</b>"
+        },
+        "bullet_2": {
+          "type": "html",
+          "value": "When you get good at reading from the file system, agent skills become an obvious way to capture repeated instructions. <b>Skills are basically an onboarding manual for your agent “intern”.</b>"
+        },
+        "bullet_3": {
+          "type": "html",
+          "value": "Then in late 2025 <b>coding agents suddenly became much better at long-horizon work.</b>"
+        },
+        "footnote": {
+          "type": "text",
+          "value": "Tools and skills made agents broadly useful."
+        },
+        "agent_image_src": {
+          "type": "text",
+          "value": "assets/skilled_agent.png"
+        },
+        "agent_image_alt": {
+          "type": "text",
+          "value": "Skilled agent"
+        }
+      }
+    },
+    {
+      "id": "e0a00e3f8c",
+      "variables": {
+        "summary_statement": {
+          "type": "html",
+          "value": "We only rarely need bespoke state-machine workflows. <b>Just give the agent the right tools and the right agent skills.</b>"
+        },
+        "topbar_left": {
+          "type": "text",
+          "value": "Harness era"
+        },
+        "topbar_center": {
+          "type": "text",
+          "value": "Overview"
+        },
+        "kicker": {
+          "type": "text",
+          "value": "... but nevertheless"
+        },
+        "title": {
+          "type": "html",
+          "value": "Agents lived on in <b>coding harnesses</b>, and improved significantly."
+        },
+        "bullet_1": {
+          "type": "html",
+          "value": "We gave them <span class=\"mono\">read</span>, <span class=\"mono\">write</span>, <span class=\"mono\">edit</span>, and <span class=\"mono\">shell</span> tools. They could write their own scripts. <b>This made them general agents.</b>"
+        },
+        "bullet_2": {
+          "type": "html",
+          "value": "When you get good at reading from the file system, agent skills become an obvious way to capture repeated instructions. <b>Skills are basically an onboarding manual for your agent “intern”.</b>"
+        },
+        "bullet_3": {
+          "type": "html",
+          "value": "Then in late 2025 <b>coding agents suddenly became much better at long-horizon work.</b>"
+        },
+        "agent_image_src": {
+          "type": "text",
+          "value": "assets/cosmic_agent.png"
+        },
+        "agent_image_alt": {
+          "type": "text",
+          "value": "Cosmic agent"
+        }
+      }
+    },
+    {
+      "id": "106cc4733c",
+      "variables": {
+        "topbar_left": {
+          "type": "text",
+          "value": "Harness era"
+        },
+        "topbar_center": {
+          "type": "text",
+          "value": "Overview"
+        },
+        "kicker": {
+          "type": "text",
+          "value": "... but nevertheless"
+        },
+        "title": {
+          "type": "html",
+          "value": "Agents lived on in <b>coding harnesses</b>, and improved significantly."
+        },
+        "bullet_1": {
+          "type": "html",
+          "value": "We gave them <span class=\"mono\">read</span>, <span class=\"mono\">write</span>, <span class=\"mono\">edit</span>, and <span class=\"mono\">shell</span> tools. They could write their own scripts. <b>This made them general agents.</b>"
+        },
+        "bullet_2": {
+          "type": "html",
+          "value": "When you get good at reading from the file system, agent skills become an obvious way to capture repeated instructions. <b>Skills are basically an onboarding manual for your agent “intern”.</b>"
+        },
+        "bullet_3": {
+          "type": "html",
+          "value": "Then in late 2025 <b>coding agents suddenly became much better at long-horizon work.</b>"
+        },
+        "agent_image_src": {
+          "type": "text",
+          "value": "assets/cosmic_agent.png"
+        },
+        "agent_image_alt": {
+          "type": "text",
+          "value": "Cosmic agent"
+        },
+        "summary_panel_text": {
+          "type": "html",
+          "value": "We only rarely need bespoke state-machine workflows. <b>Just give the agent the right tools and the right agent skills.</b>"
+        },
+        "summary_statement": {
+          "type": "html",
+          "value": "We only rarely need bespoke state-machine workflows. <b>Just give the agent the right tools and the right agent skills.</b>"
+        }
+      }
+    },
+    {
+      "id": "4ecda47bde",
+      "variables": {
+        "topbar_left": {
+          "type": "text",
+          "value": "Anatomy"
+        },
+        "topbar_center": {
+          "type": "text",
+          "value": "Recap"
+        },
+        "kicker": {
+          "type": "text",
+          "value": "Agent anatomy review"
+        },
+        "title": {
+          "type": "text",
+          "value": "Agents = LLM, an inner tool loop, and an outer user loop."
+        },
+        "body_copy": {
+          "type": "html",
+          "value": "The real differences: we gave it the <b>right tools</b>, we taught it to read <b>agent skills</b>, and we <b>improved the models</b>."
+        },
+        "diagram_image_src": {
+          "type": "text",
+          "value": "assets/exploded_agent.png"
+        },
+        "diagram_image_alt": {
+          "type": "text",
+          "value": "Exploded agent schematic"
+        }
+      }
+    },
+    {
+      "id": "d6a252b518",
+      "variables": {
+        "topbar_left": {
+          "type": "text",
+          "value": "a Personal story"
+        },
+        "topbar_center": {
+          "type": "text",
+          "value": "Recognition"
+        },
+        "kicker": {
+          "type": "text",
+          "value": "John's dawn of recognition"
+        },
+        "title": {
+          "type": "html",
+          "value": "In an afternoon of hacking I suddenly realized: <b>English is now the language of AI software.</b>"
+        },
+        "body_paragraph": {
+          "type": "text",
+          "value": "Just for fun, we were building a Zoom assistant. Shawn took the wheel when we started programming it, not in Python or Typescript, but in English as an agent skill. The core of the assistant could be run on Claude Code. The only thing left was a thin wrapper to connect it to the Zoom API."
+        },
+        "recognition_statement": {
+          "type": "html",
+          "value": "Then it clicked for me: <b>agents were the runtime, skills were the software, and English was the programming language.</b>"
+        },
+        "shawn_label": {
+          "type": "text",
+          "value": "Shawn Simister"
+        },
+        "nick_label": {
+          "type": "text",
+          "value": "Nick"
+        },
+        "john_label": {
+          "type": "text",
+          "value": "Me"
+        },
+        "footnote": {
+          "type": "text",
+          "value": "Agents were the runtime. Skills were the software."
+        },
+        "shawn_photo_src": {
+          "type": "text",
+          "value": "assets/shawn_simister.jpg"
+        },
+        "shawn_photo_alt": {
+          "type": "text",
+          "value": "Shawn Simister"
+        },
+        "nick_photo_src": {
+          "type": "text",
+          "value": "assets/nick_chouard.jpg"
+        },
+        "nick_photo_alt": {
+          "type": "text",
+          "value": "Nick Chouard"
+        },
+        "john_photo_src": {
+          "type": "text",
+          "value": "assets/john_berryman_face.jpg"
+        },
+        "john_photo_alt": {
+          "type": "text",
+          "value": "John Berryman"
+        }
+      }
+    },
+    {
+      "id": "7a0feed200",
+      "variables": {
+        "challenge_callout": {
+          "type": "html",
+          "value": "Research is <b>hard.</b>"
+        },
+        "topbar_left": {
+          "type": "text",
+          "value": "Demo"
+        },
+        "topbar_center": {
+          "type": "text",
+          "value": "App intro"
+        },
+        "kicker": {
+          "type": "text",
+          "value": "So we’ve come to the demo"
+        },
+        "title": {
+          "type": "html",
+          "value": "Let’s build a <b>job application review app</b>."
+        },
+        "footnote": {
+          "type": "text",
+          "value": "Applications flow in. Reviewers work them down."
+        },
+        "queue_image_src": {
+          "type": "text",
+          "value": "assets/review_queue.png"
+        },
+        "queue_image_alt": {
+          "type": "text",
+          "value": "Review queue"
+        },
+        "review_image_src": {
+          "type": "text",
+          "value": "assets/review_page.png"
+        },
+        "review_image_alt": {
+          "type": "text",
+          "value": "Review page"
+        }
+      }
+    },
+    {
+      "id": "83b20234eb",
+      "variables": {
+        "step_01": {
+          "type": "html",
+          "value": "1. run <span class=\"mono\">scripts/start-all.sh</span> to start app"
+        },
+        "step_02": {
+          "type": "html",
+          "value": "2. run <span class=\"mono\">scripts/reinitialize_db.sh --confirm-reinitialize-db</span> to reinitialize the db"
+        },
+        "step_03": {
+          "type": "html",
+          "value": "3. show the applications that are complete"
+        },
+        "step_04": {
+          "type": "html",
+          "value": "4. run <span class=\"mono\">scripts/navigate_traces.py -f</span> to trace the agent"
+        },
+        "step_05": {
+          "type": "html",
+          "value": "5. execute runs for John or Doug (most interesting) — John's LinkedIn is incorrect. Doug's application is for the wrong role."
+        },
+        "topbar_left": {
+          "type": "text",
+          "value": "Demo"
+        },
+        "topbar_center": {
+          "type": "text",
+          "value": "Test drive"
+        },
+        "kicker": {
+          "type": "text",
+          "value": "First, let’s see it in action"
+        },
+        "title": {
+          "type": "html",
+          "value": "Let’s take the <b>AI application reviewer</b> for a test drive."
+        }
+      }
+    },
+    {
+      "id": "692aee24ef",
+      "variables": {
+        "topbar_left": {
+          "type": "text",
+          "value": "Approach"
+        },
+        "topbar_center": {
+          "type": "text",
+          "value": "Overview"
+        },
+        "kicker": {
+          "type": "text",
+          "value": "Here’s our approach"
+        },
+        "title": {
+          "type": "html",
+          "value": "How to build the <b>job application review app</b>"
+        },
+        "bullet_1": {
+          "type": "html",
+          "value": "Build the <b>user interface</b>"
+        },
+        "footnote": {
+          "type": "text",
+          "value": "Start with the UI. Then wire in smarter agents."
+        },
+        "queue_image_src": {
+          "type": "text",
+          "value": "assets/review_queue.png"
+        },
+        "queue_image_alt": {
+          "type": "text",
+          "value": "Review queue"
+        },
+        "review_image_src": {
+          "type": "text",
+          "value": "assets/review_page.png"
+        },
+        "review_image_alt": {
+          "type": "text",
+          "value": "Review page"
+        }
+      }
+    },
+    {
+      "id": "32c8cb498b",
+      "variables": {
+        "topbar_left": {
+          "type": "text",
+          "value": "Approach"
+        },
+        "topbar_center": {
+          "type": "text",
+          "value": "Overview"
+        },
+        "kicker": {
+          "type": "text",
+          "value": "Here’s our approach"
+        },
+        "title": {
+          "type": "html",
+          "value": "How to build the <b>job application review app</b>"
+        },
+        "bullet_1": {
+          "type": "html",
+          "value": "Build the <b>user interface</b>"
+        },
+        "bullet_2": {
+          "type": "html",
+          "value": "Connect it to a <b>mock agent</b>"
+        },
+        "footnote": {
+          "type": "text",
+          "value": "Start with the UI. Then wire in smarter agents."
+        },
+        "queue_image_src": {
+          "type": "text",
+          "value": "assets/review_queue.png"
+        },
+        "queue_image_alt": {
+          "type": "text",
+          "value": "Review queue"
+        },
+        "review_image_src": {
+          "type": "text",
+          "value": "assets/review_page.png"
+        },
+        "review_image_alt": {
+          "type": "text",
+          "value": "Review page"
+        },
+        "agent_image_src": {
+          "type": "text",
+          "value": "assets/mock_agent.png"
+        },
+        "agent_image_alt": {
+          "type": "text",
+          "value": "Mock agent"
+        }
+      }
+    },
+    {
+      "id": "e57358dfba",
+      "variables": {
+        "topbar_left": {
+          "type": "text",
+          "value": "Approach"
+        },
+        "topbar_center": {
+          "type": "text",
+          "value": "Overview"
+        },
+        "kicker": {
+          "type": "text",
+          "value": "Here’s our approach"
+        },
+        "title": {
+          "type": "html",
+          "value": "How to build the <b>job application review app</b>"
+        },
+        "bullet_1": {
+          "type": "html",
+          "value": "Build the <b>user interface</b>"
+        },
+        "bullet_2": {
+          "type": "html",
+          "value": "Connect it to a <b>mock agent</b>"
+        },
+        "bullet_3": {
+          "type": "html",
+          "value": "Connect it to a <b>real agent</b> – but not a smart one"
+        },
+        "footnote": {
+          "type": "text",
+          "value": "Start with the UI. Then wire in smarter agents."
+        },
+        "queue_image_src": {
+          "type": "text",
+          "value": "assets/review_queue.png"
+        },
+        "queue_image_alt": {
+          "type": "text",
+          "value": "Review queue"
+        },
+        "review_image_src": {
+          "type": "text",
+          "value": "assets/review_page.png"
+        },
+        "review_image_alt": {
+          "type": "text",
+          "value": "Review page"
+        },
+        "agent_image_src": {
+          "type": "text",
+          "value": "assets/dumb_agent.png"
+        },
+        "agent_image_alt": {
+          "type": "text",
+          "value": "Dumb agent"
+        }
+      }
+    },
+    {
+      "id": "9e0d3d033e",
+      "variables": {
+        "topbar_left": {
+          "type": "text",
+          "value": "Approach"
+        },
+        "topbar_center": {
+          "type": "text",
+          "value": "Overview"
+        },
+        "kicker": {
+          "type": "text",
+          "value": "Here’s our approach"
+        },
+        "title": {
+          "type": "html",
+          "value": "How to build the <b>job application review app</b>"
+        },
+        "bullet_1": {
+          "type": "html",
+          "value": "Build the <b>user interface</b>"
+        },
+        "bullet_2": {
+          "type": "html",
+          "value": "Connect it to a <b>mock agent</b>"
+        },
+        "bullet_3": {
+          "type": "text",
+          "value": "Connect it to a real agent – but not a smart one"
+        },
+        "bullet_4": {
+          "type": "html",
+          "value": "Finally, make the agent <b>smarter</b>"
+        },
+        "footnote": {
+          "type": "text",
+          "value": "Start with the UI. Then wire in smarter agents."
+        },
+        "queue_image_src": {
+          "type": "text",
+          "value": "assets/review_queue.png"
+        },
+        "queue_image_alt": {
+          "type": "text",
+          "value": "Review queue"
+        },
+        "review_image_src": {
+          "type": "text",
+          "value": "assets/review_page.png"
+        },
+        "review_image_alt": {
+          "type": "text",
+          "value": "Review page"
+        },
+        "agent_image_src": {
+          "type": "text",
+          "value": "assets/tool_agent.png"
+        },
+        "agent_image_alt": {
+          "type": "text",
+          "value": "Tool agent"
+        }
+      }
+    },
+    {
+      "id": "54fd670ea4",
+      "variables": {
+        "closing_statement": {
+          "type": "html",
+          "value": "This is why <b>English</b> is the<br>language of <b>AI Software.</b>"
+        },
+        "topbar_left": {
+          "type": "text",
+          "value": "Demo"
+        },
+        "topbar_center": {
+          "type": "text",
+          "value": "Code tour"
+        },
+        "kicker": {
+          "type": "text",
+          "value": "Then let’s open it up"
+        },
+        "title": {
+          "type": "html",
+          "value": "Let’s take a code tour of the<br><b>AI application reviewer.</b>"
+        },
+        "left_panel_title": {
+          "type": "text",
+          "value": "Iterative implementation"
+        },
+        "left_item_1": {
+          "type": "html",
+          "value": "<a class=\"link\" href=\"https://github.com/arcturus-labs/talk--agents-are-the-core/blob/88d28b473bdc5a138719051d89773bf0a06ce13e/backend/app/services/ai_reviewer.py#L130-L152\">Start by attaching the mock agent to the UI</a>"
+        },
+        "left_item_2": {
+          "type": "html",
+          "value": "<a class=\"link\" href=\"https://github.com/arcturus-labs/talk--agents-are-the-core/blob/88d28b473bdc5a138719051d89773bf0a06ce13e/backend/app/services/ai_reviewer.py#L154-L192\">Then give it a real agent implementation but don't worry about \"smarts\"</a>"
+        },
+        "left_item_3": {
+          "type": "html",
+          "value": "<a class=\"link\" href=\"https://github.com/arcturus-labs/talk--agents-are-the-core/blob/88d28b473bdc5a138719051d89773bf0a06ce13e/backend/app/services/ai_reviewer.py#L89-L103\">Notice how modular agents are at this point – model, output schema, capabilities, instructions</a> – the <b>output schema</b> is really important for enforcing agent behavior."
+        },
+        "left_item_4": {
+          "type": "html",
+          "value": "<a class=\"link\" href=\"https://github.com/arcturus-labs/talk--agents-are-the-core/blob/88d28b473bdc5a138719051d89773bf0a06ce13e/backend/app/services/ai_reviewer.py#L105-L128\">It's also easy to add custom tools.</a>"
+        },
+        "right_panel_title": {
+          "type": "text",
+          "value": "Make your agent smarter"
+        },
+        "right_item_1": {
+          "type": "html",
+          "value": "<a class=\"link\" href=\"https://github.com/arcturus-labs/talk--agents-are-the-core/blob/88d28b473bdc5a138719051d89773bf0a06ce13e/skills/screen-candidate/SKILL.md\">Agent skills is how to make your agent smarter</a>"
+        },
+        "right_item_2": {
+          "type": "html",
+          "value": "<a class=\"link\" href=\"https://github.com/arcturus-labs/talk--agents-are-the-core/blob/88d28b473bdc5a138719051d89773bf0a06ce13e/skills/screen-candidate/SKILL.md#screening-flow\">Notice that we provide the workflow as a set of steps</a> – this makes it easier to understand and debug what the agent is doing."
+        },
+        "right_item_3": {
+          "type": "html",
+          "value": "<a class=\"link\" href=\"https://github.com/arcturus-labs/talk--agents-are-the-core/blob/88d28b473bdc5a138719051d89773bf0a06ce13e/skills/screen-candidate/SKILL.md#your-output\">We also clearly define the output of the agent.</a> This helps make its execution stable."
+        },
+        "right_item_4": {
+          "type": "html",
+          "value": "<a class=\"link\" href=\"https://github.com/arcturus-labs/talk--agents-are-the-core/blob/88d28b473bdc5a138719051d89773bf0a06ce13e/skills/screen-candidate/references/internal-notes-checklist.md\">Another trick: make it fill out checklists.</a> Even have them write them to file. This helps the agent stay on track."
+        }
+      }
+    },
+    {
+      "id": "a1932a8492",
+      "variables": {
+        "topbar_left": {
+          "type": "text",
+          "value": "Wrap-up"
+        },
+        "topbar_center": {
+          "type": "text",
+          "value": "smart agent"
+        },
+        "kicker": {
+          "type": "text",
+          "value": "Wrap-up"
+        },
+        "title": {
+          "type": "text",
+          "value": "Let’s review what we’ve learned."
+        },
+        "bullet_list": {
+          "type": "html",
+          "value": "<ul class=\"body-md muted list-disc pl-8 space-y-4\">\n<li>agents really aren’t <b>that complicated</b></li>\n<li>agent skills are programs, and <b>English is their programming language</b></li>\n<li>much of AI software is built by <b>giving an agent the right tools and skills</b> and <b>connecting it to an appropriate UI</b></li>\n</ul>"
+        },
+        "qr_1_label": {
+          "type": "text",
+          "value": "This Codebase"
+        },
+        "qr_2_label": {
+          "type": "text",
+          "value": "Arcturus Labs AI consulting"
+        },
+        "qr_3_label": {
+          "type": "text",
+          "value": "I build AI products live"
+        },
+        "qr_4_label": {
+          "type": "text",
+          "value": "O’Reilly Superstream July 23"
+        },
+        "hero_image_src": {
+          "type": "text",
+          "value": "assets/mountain_top_agent.png"
+        },
+        "hero_image_alt": {
+          "type": "text",
+          "value": "Potato on mountain summit"
+        },
+        "qr_1_src": {
+          "type": "text",
+          "value": "assets/qr_codebase.png"
+        },
+        "qr_1_alt": {
+          "type": "text",
+          "value": "QR code codebase"
+        },
+        "qr_2_src": {
+          "type": "text",
+          "value": "assets/qr_arcturus.png"
+        },
+        "qr_2_alt": {
+          "type": "text",
+          "value": "QR code Arcturus"
+        },
+        "qr_3_src": {
+          "type": "text",
+          "value": "assets/qr_live.png"
+        },
+        "qr_3_alt": {
+          "type": "text",
+          "value": "QR code live"
+        },
+        "qr_4_src": {
+          "type": "text",
+          "value": "assets/qr_superstream.png"
+        },
+        "qr_4_alt": {
+          "type": "text",
+          "value": "QR code Superstream"
+        }
+      }
+    },
+    {
+      "id": "9e1918cba2",
+      "variables": {
+        "topbar_left": {
+          "type": "text",
+          "value": "Future work"
+        },
+        "topbar_center": {
+          "type": "text",
+          "value": "Staircase 2/3"
+        },
+        "kicker": {
+          "type": "text",
+          "value": "This is just the start"
+        },
+        "title": {
+          "type": "text",
+          "value": "There is much yet to learn."
+        },
+        "bullet_list": {
+          "type": "html",
+          "value": "<ul class=\"body-md muted list-disc pl-8 space-y-4\">\n<li>gathering and generating training data</li>\n<li>evaluating the software (and this is changing!)</li>\n<li>establishing a “virtuous cycle” of improvement</li>\n</ul>"
+        },
+        "qr_1_label": {
+          "type": "text",
+          "value": "This Codebase"
+        },
+        "qr_2_label": {
+          "type": "text",
+          "value": "Arcturus Labs AI consulting"
+        },
+        "qr_3_label": {
+          "type": "text",
+          "value": "I build AI products live"
+        },
+        "qr_4_label": {
+          "type": "text",
+          "value": "O’Reilly Superstream July 23"
+        },
+        "hero_image_src": {
+          "type": "text",
+          "value": "assets/mountain_zoom.png"
+        },
+        "hero_image_alt": {
+          "type": "text",
+          "value": "Zoomed-out mountain"
+        },
+        "qr_1_src": {
+          "type": "text",
+          "value": "assets/qr_codebase.png"
+        },
+        "qr_1_alt": {
+          "type": "text",
+          "value": "QR"
+        },
+        "qr_2_src": {
+          "type": "text",
+          "value": "assets/qr_arcturus.png"
+        },
+        "qr_2_alt": {
+          "type": "text",
+          "value": "QR"
+        },
+        "qr_3_src": {
+          "type": "text",
+          "value": "assets/qr_live.png"
+        },
+        "qr_3_alt": {
+          "type": "text",
+          "value": "QR"
+        },
+        "qr_4_src": {
+          "type": "text",
+          "value": "assets/qr_superstream.png"
+        },
+        "qr_4_alt": {
+          "type": "text",
+          "value": "QR"
+        }
+      }
+    },
+    {
+      "id": "88c40d3c4f",
+      "variables": {
+        "topbar_left": {
+          "type": "text",
+          "value": "Closing vision"
+        },
+        "topbar_center": {
+          "type": "text",
+          "value": "Staircase 3/3"
+        },
+        "kicker": {
+          "type": "text",
+          "value": "You’ll see there’s even more"
+        },
+        "title": {
+          "type": "html",
+          "value": "Assistants will become the <b>dominant user experience</b>."
+        },
+        "body_copy": {
+          "type": "html",
+          "value": "You will use <b>made-for-you applications</b>. The internet will be <b>for agents</b> to access data and APIs. You will regularly <b>co-work with your agent.</b>"
+        },
+        "qr_1_label": {
+          "type": "text",
+          "value": "This Codebase"
+        },
+        "qr_2_label": {
+          "type": "text",
+          "value": "Arcturus Labs AI consulting"
+        },
+        "qr_3_label": {
+          "type": "text",
+          "value": "I build AI products live"
+        },
+        "qr_4_label": {
+          "type": "text",
+          "value": "O’Reilly Superstream July 23"
+        },
+        "hero_image_src": {
+          "type": "text",
+          "value": "assets/iceberg_reveal.png"
+        },
+        "hero_image_alt": {
+          "type": "text",
+          "value": "Iceberg reveal"
+        },
+        "qr_1_src": {
+          "type": "text",
+          "value": "assets/qr_codebase.png"
+        },
+        "qr_1_alt": {
+          "type": "text",
+          "value": "QR"
+        },
+        "qr_2_src": {
+          "type": "text",
+          "value": "assets/qr_arcturus.png"
+        },
+        "qr_2_alt": {
+          "type": "text",
+          "value": "QR"
+        },
+        "qr_3_src": {
+          "type": "text",
+          "value": "assets/qr_live.png"
+        },
+        "qr_3_alt": {
+          "type": "text",
+          "value": "QR"
+        },
+        "qr_4_src": {
+          "type": "text",
+          "value": "assets/qr_superstream.png"
+        },
+        "qr_4_alt": {
+          "type": "text",
+          "value": "QR"
+        }
+      }
+    }
+  ],
+  "deckDate": "July 15"
+}
