@@ -43,11 +43,16 @@ code { background: rgba(255,255,255,0.08); padding: 0.2rem 0.4rem; border-radius
 .current-slide-box { padding: 14px; border-radius: 14px; background: rgba(255,255,255,0.04); border: 1px solid var(--line); }
 .inline-note { margin: 0; }
 .render-row { display: flex; justify-content: flex-start; }
-.slide-list { grid-column: 1 / -1; }
+.slide-list, .annotation-panel { grid-column: 1 / -1; }
 .slide-buttons { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; margin-top: 12px; }
 .slide-button { text-align: left; background: rgba(255,255,255,0.04); color: var(--text); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 6px; }
 .slide-button.active { border-color: var(--accent); box-shadow: 0 0 0 1px rgba(112,216,255,0.35); }
 .slide-button small { color: var(--muted); font-size: 0.82rem; }
+.annotation-panel { display: flex; flex-direction: column; gap: 12px; }
+.annotation-meta { display: flex; flex-direction: column; gap: 6px; }
+.annotation-input, .annotation-output { width: 100%; min-height: 120px; border-radius: 14px; border: 1px solid var(--line); background: rgba(255,255,255,0.04); color: var(--text); padding: 12px; resize: vertical; }
+.annotation-output { min-height: 180px; }
+.annotation-actions { display: flex; gap: 12px; flex-wrap: wrap; }
 .empty-state { min-height: 40vh; display: grid; place-items: center; }
 .empty-card { max-width: 540px; text-align: center; }
 

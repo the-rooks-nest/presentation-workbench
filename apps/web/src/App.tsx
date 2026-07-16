@@ -28,7 +28,12 @@ function App() {
   const [popupBlocked, setPopupBlocked] = useState(false);
   const [renderStatus, setRenderStatus] = useState<string | null>(null);
   const [rendering, setRendering] = useState(false);
+  const [selectedElementId, setSelectedElementId] = useState<string | null>(null);
+  const [draftNote, setDraftNote] = useState('');
+  const [annotations, setAnnotations] = useState<Record<string, string>>({});
+  const [annotationStatus, setAnnotationStatus] = useState<string | null>(null);
   const popupRef = useRef<Window | null>(null);
+  const annotationInputRef = useRef<HTMLTextAreaElement | null>(null);
 
   useEffect(() => {
     void fetch('/api/defaults')
@@ -50,6 +55,42 @@ function App() {
       popupRef.current?.close();
     };
   }, []);
+
+  useEffect(() => {
+    function handleMessage(event: MessageEvent) {
+      const message = event.data;
+      if (!message || typeof message !== 'object') return;
+      if (message.type === 'slide-element-selected') {
+        const elementId = typeof message.elementId === 'string' ? message.elementId : null;
+        if (!elementId) return;
+        setSelectedElementId(elementId);
+        setDraftNote(annotations[elementId] ?? '');
+        setAnnotationStatus(`Selected ${elementId}. Write your note below.`);
+        window.requestAnimationFrame(() => {
+          annotationInputRef.current?.focus();
+          annotationInputRef.current?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+        });
+        return;
+      }
+
+      if (message.type === 'slide-element-annotated') {
+        const elementId = typeof message.elementId === 'string' ? message.elementId : null;
+        const note = typeof message.note === 'string' ? message.note : '';
+        if (!elementId) return;
+        setSelectedElementId(elementId);
+        setDraftNote(note);
+        setAnnotations((current) => ({ ...current, [elementId]: note }));
+        setAnnotationStatus(`Received note for ${elementId}`);
+        window.requestAnimationFrame(() => {
+          annotationInputRef.current?.focus();
+          annotationInputRef.current?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+        });
+      }
+    }
+
+    window.addEventListener('message', handleMessage);
+    return () => window.removeEventListener('message', handleMessage);
+  }, [annotations]);
 
   const currentSlide = deck?.manifest.slides[selectedSlideIndex] ?? null;
   const currentSlideUrl = useMemo(() => {
@@ -101,6 +142,30 @@ function App() {
     } finally {
       setLoadingDeck(false);
     }
+  }
+
+  function saveAnnotation() {
+    if (!selectedElementId) return;
+    setAnnotations((current) => ({
+      ...current,
+      [selectedElementId]: draftNote,
+    }));
+    setAnnotationStatus(`Saved note for ${selectedElementId}`);
+  }
+
+  async function copyAnnotations() {
+    const payload = Object.entries(annotations)
+      .map(([elementId, note]) => `${elementId}\n${note}`)
+      .join('\n\n');
+    await navigator.clipboard.writeText(payload);
+    setAnnotationStatus('Copied annotations to clipboard');
+  }
+
+  function clearAnnotations() {
+    setAnnotations({});
+    setDraftNote('');
+    setSelectedElementId(null);
+    setAnnotationStatus('Cleared annotations');
   }
 
   async function renderDeck() {
@@ -231,6 +296,44 @@ function App() {
                 </button>
               ))}
             </div>
+          </section>
+
+          <section className="annotation-panel card">
+            <div className="eyebrow">Annotations</div>
+            <div className="annotation-meta">
+              <span className="meta-label">Selected element</span>
+              <code>{selectedElementId ?? 'None selected yet'}</code>
+            </div>
+            <p className="muted inline-note">
+              Hover any selectable object in the slide tab to see a framed highlight and its ID. Click it to send that ID back here.
+            </p>
+            <textarea
+              ref={annotationInputRef}
+              className="annotation-input"
+              value={draftNote}
+              onChange={(event) => setDraftNote(event.target.value)}
+              placeholder="Click an element in the slide tab, then write a note here."
+            />
+            <div className="annotation-actions">
+              <button onClick={saveAnnotation} disabled={!selectedElementId}>
+                Save
+              </button>
+              <button className="secondary" onClick={() => void copyAnnotations()} disabled={Object.keys(annotations).length === 0}>
+                Copy
+              </button>
+              <button className="secondary" onClick={clearAnnotations} disabled={Object.keys(annotations).length === 0 && !selectedElementId && !draftNote}>
+                Clear
+              </button>
+            </div>
+            <textarea
+              className="annotation-output"
+              readOnly
+              value={Object.entries(annotations)
+                .map(([elementId, note]) => `${elementId}\n${note}`)
+                .join('\n\n')}
+              placeholder="Saved annotations will appear here."
+            />
+            {annotationStatus ? <div className="render-status">{annotationStatus}</div> : null}
           </section>
         </main>
       ) : (
