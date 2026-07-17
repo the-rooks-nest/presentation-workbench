@@ -230,6 +230,7 @@ We skipped the brainstorming step today.
     - "Flue"
     - "Pi / extensions"
   image: "Could be mostly a strong statement slide, or a simple composition introducing the three build examples."
+  # reminder - somewhere in here is where I'm going to incorporate the ideas for slide: ?
 
 - slide: 6
   title: "Build example 1: PydanticAI"
@@ -265,7 +266,7 @@ We skipped the brainstorming step today.
   bullets:
     - "Code is just one job"
     - "The terminal is just one environment"
-    - "Build AI products"
+    - "Let's build AI products"
   image: "Strong pivot slide. Could be mostly typography, or terminal-to-world visual contrast."
   speaker_notes:
     - "Claude Code only works on code and only lives in the terminal."
