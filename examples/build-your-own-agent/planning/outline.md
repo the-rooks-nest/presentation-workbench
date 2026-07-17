@@ -25,25 +25,25 @@ We skipped the brainstorming step today.
   - The near term future is imbedding agents into software – 5 years from now agents will be your guide through software (you'll work with them)
 - Wrapup (w/ QR codes again pointing to resources)
 
-# Slide Level Outline
+# Rough Slide Level Outline
 
 ```yaml
 - slide: 1
   heading: "Title slide"
-  spoken_points:
+  speaker_notes:
     - "Talk title."
     - "My name and affiliation."
 
 - slide: 2
   heading: "Takeaways up front"
-  spoken_points:
+  speaker_notes:
     - "First: agents are much simpler than they feel when you use things like Claude Code or Codex, and by the end you'll understand their anatomy well."
     - "Second: We have a very limited understanding of what an agent is and can do. We need to think bigger about agents and about escaping the harness."
     - "Third: we are going to learn how to build some of these by example."
 
 - slide: 3
   heading: "My beef with 'agent harness'"
-  spoken_points:
+  speaker_notes:
     - "Coding agents (Claude Code, Codex, and similar) feel much more complicated than they really are."
     - "We mostly think of the coding assistant as just for coding tasks, but it can be an assistant for anything in our lives that is addressable by an API or text."
     - "The agent does not have to live only in the terminal — it can follow us wherever we go."
@@ -51,7 +51,7 @@ We skipped the brainstorming step today.
 
 - slide: 4
   heading: "Anatomy of an agent"
-  spoken_points:
+  speaker_notes:
     - "The core is really simple."
     - "Model call."
     - "User call loop."
@@ -62,39 +62,37 @@ We skipped the brainstorming step today.
     - "MCP servers allow the agent better access to the outside world."
     - "Skills serve as instruction manuals for how to perform certain tasks."
 
-# This content is too abstract.
-# I need to fit it into the demos where it will be easier to understand.
-# Save this content below and make a reminder that we need to fit it into the demo.
-# - slide: 5
-#   heading: "The Agent Harness"
-#   spoken_points:
-#     - "Hooks."
-#     - "on session start"
-#     - "on tool call"
-#     - "on model request"
-#     - "and so on"
-#     - "this is where you start hanging useful behavior"
-#     - "Memory / context retrieval."
-#     - "Compaction / summarization."
-#     - "Session handling syntactic sugar."
-#     - "forking"
-#     - "conversation search"
-#     - "switching models"
-#     - "related conveniences"
-#     - "This is where the harness starts to emerge, but the parts are still understandable."
+- slide: ?
+  heading: "The Agent Harness"
+  note: "This content is too abstract right now. Fit it into the demos where it will be easier to understand."
+  speaker_notes:
+    - "Hooks."
+    - "On session start."
+    - "On tool call."
+    - "On model request."
+    - "And so on."
+    - "This is where you start hanging useful behavior."
+    - "Memory / context retrieval."
+    - "Compaction / summarization."
+    - "Session handling syntactic sugar."
+    - "Forking."
+    - "Conversation search."
+    - "Switching models."
+    - "Related conveniences."
+    - "This is where the harness starts to emerge, but the parts are still understandable."
 
-- slide: 6
+- slide: 5
   heading: "Agents are easy / let's build some"
-  spoken_points:
+  speaker_notes:
     - "Agents are not that hard."
     - "Let's build some."
     - "PydanticAI."
     - "Flue."
     - "Pi / extensions."
 
-- slide: 7
+- slide: 6
   heading: "Build example 1: PydanticAI"
-  spoken_points:
+  speaker_notes:
     - "Why it matters."
     - "Why it is good for embedding inside an application."
     - "What it teaches about the underlying agent pieces."
@@ -103,31 +101,32 @@ We skipped the brainstorming step today.
     - "AI software engineering is getting simpler."
     - "We do not always need bespoke workflows any more."
 
-- slide: 8
+- slide: 7
   heading: "Build example 2: Flue"
-  spoken_points:
+  speaker_notes:
     - "Lego blocks / composable pieces."
     - "Assemble what you need rather than renting a mystery box."
     - "Modularity and composition."
 
-- slide: 9
+- slide: 8
   heading: "Build example 3: Pi / extensions"
-  spoken_points:
+  speaker_notes:
     - "The same ideas extended in a practical environment."
     - "Less 'here is a finished product' and more 'look how modular this is.'"
 
-- slide: 10
+- slide: 9
   heading: "Let's unharness the agents!"
-  spoken_points:
+  note: "pivot slide"
+  speaker_notes:
     - "Claude Code only works on code and only lives in the terminal."
     - "But have you ever used it for other purposes, like helping you write a blog post?"
     - "John gives example."
     - "Stop thinking, 'how do I improve my code harness?'"
     - "Start thinking, 'how do I build AI products?'"
 
-- slide: 11
+- slide: 10
   heading: "Give agents a new job"
-  spoken_points:
+  speaker_notes:
     - "Agents can do any job that is addressable via APIs quite well."
     - "Examples."
     - "Researching things from the internet or from accessible documentation."
@@ -136,9 +135,9 @@ We skipped the brainstorming step today.
     - "Creative assistance, including writing and video editing."
     - "Coding is just one job among many."
 
-- slide: 12
+- slide: 11
   heading: "Let them roam outside the terminal"
-  spoken_points:
+  speaker_notes:
     - "Agents need to be with you in any application, website, and even in real life."
     - "They should be able to see what you see and interact with or modify the environment."
     - "Website example."
@@ -153,17 +152,17 @@ We skipped the brainstorming step today.
     - "I want my agent to help me in any environment I enter."
     - "I want it to feel like it is there with me."
 
-- slide: 13
+- slide: 12
   heading: "Five-year framing"
   hidden: true
-  spoken_points:
+  speaker_notes:
     - "The internet starts becoming more for agents than for humans."
     - "Agents interact with us as assistants and become a dominant UX experience."
     - "Your agent knows you, moves with you, and helps across environments."
 
-- slide: 14
+- slide: 13
   heading: "Wrap-up"
-  spoken_points:
+  speaker_notes:
     - "Agents are simpler than they seem."
     - "The 'agent harness' framing has made us think too narrowly about both their complexity and their role."
     - "We should understand how these systems work well enough to build or adapt them."
@@ -174,4 +173,162 @@ We skipped the brainstorming step today.
     - "The codebase with the agents I make."
     - "Rook live streams."
     - "Arcturus Labs blog."
+```
+
+# Refined Slide Level Outline
+
+```yaml
+- slide: 1
+  title: "Build Your Own Agent"
+  subtitle: "Escaping the Harness"
+  image: "Speaker card with John Berryman headshot and Arcturus Labs branding."
+
+- slide: 2
+  title: "Three takeaways"
+  bullets:
+    - "Agents are simpler than they feel."
+    - "Think bigger about what agents are for."
+    - "We can build some of these ourselves."
+  image: "No major image required, or a simple visual frame that sets up the talk."
+  speaker_notes:
+    - "By the end the audience should understand the anatomy well enough to believe the first point."
+    - "The second point is about escaping the harness."
+    - "The third point is about learning by example."
+
+- slide: 3
+  title: "My beef with 'agent harness'"
+  bullets:
+    - "They seem more complicated than they are."
+    - "We imagine them too narrowly."
+  image: "Optional composition showing terminal-centric coding agents as the dominant current mental model."
+  speaker_notes:
+    - "Claude Code, Codex, and similar systems feel much more complicated than they really are."
+    - "We mostly think of the coding assistant as just for coding tasks."
+    - "The agent does not have to live only in the terminal."
+    - "Takeaway: we need to unharness the agent."
+
+- slide: 4
+  title: "Anatomy of an agent"
+  bullets:
+    - "Model call"
+    - "User call loop"
+    - "Tool call loop"
+  image: "Simple agent diagram, probably inspired by the earlier English-is-AI-software deck: core model, user loop, tool loop."
+  speaker_notes:
+    - "The core is really simple."
+    - "It has been this way since 2023."
+    - "The big change is that the models became dependable enough for this to work well."
+    - "Read, write, edit, shell make it a general agent."
+    - "MCP servers allow better access to the outside world."
+    - "Skills serve as instruction manuals for certain tasks."
+
+- slide: 5
+  title: "Agents are easy"
+  bullets:
+    - "Let's build some"
+    - "PydanticAI"
+    - "Flue"
+    - "Pi / extensions"
+  image: "Could be mostly a strong statement slide, or a simple composition introducing the three build examples."
+
+- slide: 6
+  title: "Build example 1: PydanticAI"
+  bullets:
+    - "Good for embedding inside an application"
+    - "Shows the underlying agent pieces clearly"
+    - "English becomes the programming language"
+  image: "Code or architecture screenshot showing a small embedded agent inside an application flow."
+  speaker_notes:
+    - "Why it matters."
+    - "The SME can read the 'code' and debug it themselves."
+    - "AI software engineering is getting simpler."
+    - "We do not always need bespoke workflows any more."
+
+- slide: 7
+  title: "Build example 2: Flue"
+  bullets:
+    - "Lego blocks / composable pieces"
+    - "Assemble what you need"
+    - "Modularity and composition"
+  image: "Visual metaphor of composable parts, or actual code/components laid out as reusable building blocks."
+
+- slide: 8
+  title: "Build example 3: Pi / extensions"
+  bullets:
+    - "Same ideas in a practical environment"
+    - "Less finished product"
+    - "More modular extension surface"
+  image: "Pi extension view, or a composition showing an agent being extended through a real interface."
+
+- slide: 9
+  title: "Let's unharness the agents!"
+  bullets:
+    - "Code is just one job"
+    - "The terminal is just one environment"
+    - "Build AI products"
+  image: "Strong pivot slide. Could be mostly typography, or terminal-to-world visual contrast."
+  speaker_notes:
+    - "Claude Code only works on code and only lives in the terminal."
+    - "But have you ever used it for other purposes, like helping you write a blog post?"
+    - "John gives example."
+    - "Stop thinking, 'how do I improve my code harness?'"
+    - "Start thinking, 'how do I build AI products?'"
+
+- slide: 10
+  title: "Give agents a new job"
+  bullets:
+    - "Research"
+    - "Email"
+    - "Home management"
+    - "Creative assistance"
+  image: "Possibly a four-part composition showing different job categories or environments."
+  speaker_notes:
+    - "Agents can do any job that is addressable via APIs quite well."
+    - "Researching things from the internet or from accessible documentation."
+    - "Reviewing emails and writing email drafts."
+    - "Helping plan and manage our homes with shopping lists and todos."
+    - "Creative assistance, including writing and video editing."
+    - "Coding is just one job among many."
+
+- slide: 11
+  title: "Let them roam outside the terminal"
+  bullets:
+    - "Any application"
+    - "Any website"
+    - "Even real life"
+  image: "Composition with a website assistant example and a BYOA IRL example, possibly side by side."
+  speaker_notes:
+    - "Agents need to be with you in any application, website, and even in real life."
+    - "They should be able to see what you see and interact with or modify the environment."
+    - "Website example: ordinary website assistants are weak because they are not your assistant and you have to explain everything to them."
+    - "BYOA means bringing the assistant that already knows you."
+    - "That agent can interact with the website and elicit behaviors from it on your behalf."
+    - "BYOA IRL example: Kroger, downloaded skills, shopping list, preferences, substitutions, aisle navigation."
+    - "I want my agent to help me in any environment I enter."
+    - "I want it to feel like it is there with me."
+
+- slide: 12
+  title: "Five-year framing"
+  hidden: true
+  bullets:
+    - "The internet becomes more for agents than for humans"
+    - "Agents become a dominant UX experience"
+    - "Your agent moves with you"
+  image: "Big future-facing conceptual image, if this slide comes back."
+
+- slide: 13
+  title: "Wrap-up"
+  bullets:
+    - "Agents are simpler than they seem"
+    - "The harness framing is too narrow"
+    - "Understand them well enough to build or adapt them"
+    - "Think beyond coding and beyond the terminal"
+  image: "Closing slide with labeled QR codes and a strong closing visual."
+  links:
+    - "The codebase with the agents I make"
+    - "Rook live streams"
+    - "Arcturus Labs blog"
+  speaker_notes:
+    - "Point to resources related to each of those ideas."
+    - "End by giving people somewhere concrete to go next if they want to start building."
 ```
