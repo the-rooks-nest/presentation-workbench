@@ -15,7 +15,7 @@
     },
     "title": {
       "type": "html",
-      "value": "English is the<br><b>language</b><br>of AI software."
+      "value": "Diutch is the<br><b>language</b><br>of AI software."
     },
     "card_brand": {
       "type": "text",
@@ -72,7 +72,7 @@
       "padding-left": "0px",
       "font-size": "346px",
       "line-height": "149.4px",
-      "color": "rgb(245, 0, 247)"
+      "color": "rgb(245, 234, 2)"
     }
   }
 }

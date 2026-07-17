@@ -561,7 +561,7 @@ app.post('/api/render-deck', async (request, reply) => {
       });
 
       for (const [elementId, styles] of Object.entries(slide.style ?? {})) {
-        const element = $(`#${elementId}`);
+        const element = $(`[id="${elementId}"]`);
         if (!element.length) continue;
         const existingStyle = element.attr('style') ?? '';
         const styleSuffix = Object.entries(styles)
@@ -613,7 +613,16 @@ app.post('/api/render-deck', async (request, reply) => {
 </html>
 `;
 
-    const outputPath = path.join(deckPath, 'slides.html');
+    const renderedSlidesDir = path.join(deckPath, 'rendered-slides');
+    await fs.mkdir(renderedSlidesDir, { recursive: true });
+    await fs.copyFile(path.join(deckPath, 'styles.css'), path.join(renderedSlidesDir, 'styles.css'));
+
+    const sourceAssetsDir = path.join(deckPath, manifest.assetsDir || 'assets');
+    const renderedAssetsDir = path.join(renderedSlidesDir, 'assets');
+    await fs.rm(renderedAssetsDir, { recursive: true, force: true });
+    await fs.cp(sourceAssetsDir, renderedAssetsDir, { recursive: true });
+
+    const outputPath = path.join(renderedSlidesDir, 'slides.html');
     await fs.writeFile(outputPath, outputHtml, 'utf8');
 
     const chromeExecutable = findChromeExecutable();
@@ -648,7 +657,7 @@ app.post('/api/render-deck', async (request, reply) => {
         page.drawImage(image, { x: 0, y: 0, width: 1920, height: 1080 });
       }
       const pdfBytes = await pdfDoc.save();
-      const pdfPath = path.join(deckPath, 'slides.pdf');
+      const pdfPath = path.join(renderedSlidesDir, 'slides.pdf');
       await fs.writeFile(pdfPath, pdfBytes);
 
       const pptx = new PptxGenJS();
@@ -664,7 +673,7 @@ app.post('/api/render-deck', async (request, reply) => {
         slidePage.addImage({ path: screenshotPath, x: 0, y: 0, w: 13.333, h: 7.5 });
       }
 
-      const pptxPath = path.join(deckPath, 'slides.pptx');
+      const pptxPath = path.join(renderedSlidesDir, 'slides.pptx');
       await pptx.writeFile({ fileName: pptxPath });
       await fs.rm(tempImageDir, { recursive: true, force: true });
 

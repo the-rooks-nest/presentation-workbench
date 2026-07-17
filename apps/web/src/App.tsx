@@ -185,7 +185,7 @@ function App() {
       });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || 'Could not render deck.');
-      setRenderStatus(`Rendered slides.html, slides.pdf, and slides.pptx in ${deck.deckPath}`);
+      setRenderStatus(`Rendered slides.html, slides.pdf, and slides.pptx in ${deck.deckPath}/rendered-slides`);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Could not render deck.');
     } finally {
