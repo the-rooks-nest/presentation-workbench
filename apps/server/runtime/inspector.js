@@ -6,7 +6,7 @@ function escapeHtml(value) {
     .replace(/"/g, '&quot;');
 }
 
-export function createInspector({ onSubmit, onToggleStyle, onStyleInputFocus, onStyleInputChange, onStyleInputCommit, onStyleWheel, onUndo, onRedo, onToggleAspectLock, onHide }) {
+export function createInspector({ onAnnotationFocus, onAnnotationChange, onContentFocus, onContentChange, onToggleStyle, onStyleInputFocus, onStyleInputChange, onStyleInputCommit, onStyleWheel, onUndo, onRedo, onToggleAspectLock, onHide }) {
   const style = document.createElement('style');
   style.textContent = `
     #pw-click-menu {
@@ -63,7 +63,6 @@ export function createInspector({ onSubmit, onToggleStyle, onStyleInputFocus, on
       <textarea data-role="content" placeholder="Slide-data-backed content appears here"></textarea>
     </div>
     <div class="pw-actions">
-      <button data-action="submit">Submit</button>
       <div class="pw-actions-right">
         <button data-action="undo">Undo</button>
         <button data-action="redo">Redo</button>
@@ -119,30 +118,21 @@ export function createInspector({ onSubmit, onToggleStyle, onStyleInputFocus, on
 
   window.addEventListener('resize', clampPosition);
 
-  annotationInput.addEventListener('keydown', (event) => {
-    if (event.key !== 'Enter') return;
-    event.preventDefault();
-    onSubmit();
-  });
+  annotationInput.addEventListener('focus', () => onAnnotationFocus());
+  annotationInput.addEventListener('input', () => onAnnotationChange(annotationInput.value));
 
+  contentInput.addEventListener('focus', () => onContentFocus());
+  contentInput.addEventListener('input', () => onContentChange(contentInput.value));
   contentInput.addEventListener('keydown', (event) => {
     if (event.key === 'Escape') {
       event.preventDefault();
       onHide();
       return;
     }
-    if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'z') return;
-    if (event.key !== 'Enter' || event.shiftKey) return;
-    event.preventDefault();
-    onSubmit();
   });
 
   function handleUndoRedoKey(event) {
     if (!(event.metaKey || event.ctrlKey) || event.key.toLowerCase() !== 'z') return false;
-    const target = event.target instanceof Element ? event.target : null;
-    if (target && (target === contentInput || target === annotationInput)) {
-      return false;
-    }
     event.preventDefault();
     event.stopPropagation();
     if (event.shiftKey) onRedo(); else onUndo();
@@ -177,7 +167,6 @@ export function createInspector({ onSubmit, onToggleStyle, onStyleInputFocus, on
     event.stopPropagation();
     commitActiveStyleFieldIfNeeded();
     const action = button.getAttribute('data-action');
-    if (action === 'submit') onSubmit();
     if (action === 'style-toggle') onToggleStyle();
     if (action === 'undo') onUndo();
     if (action === 'redo') onRedo();
@@ -230,11 +219,12 @@ export function createInspector({ onSubmit, onToggleStyle, onStyleInputFocus, on
     focusAnnotation() {
       window.setTimeout(() => annotationInput.focus(), 0);
     },
-    update({ elementId, contentEditable, contentValue, styleActive, styleDescriptors, styleValues, preserveAspectRatio, canUndo, canRedo }) {
+    update({ elementId, contentEditable, contentValue, annotationValue, styleActive, styleDescriptors, styleValues, baselineStyleValues, preserveAspectRatio, canUndo, canRedo }) {
       title.textContent = elementId ?? '';
       contentEditor.style.display = contentEditable ? 'block' : 'none';
       contentInput.disabled = !contentEditable;
       contentInput.value = contentEditable ? contentValue : '';
+      annotationInput.value = annotationValue ?? '';
       styleToggleButton.textContent = styleActive ? 'Reset Style' : 'Edit Style';
       undoButton.disabled = !canUndo;
       redoButton.disabled = !canRedo;
@@ -256,8 +246,8 @@ export function createInspector({ onSubmit, onToggleStyle, onStyleInputFocus, on
       });
 
       if (renderedStyleSignature !== signature) {
-        const widthValue = escapeHtml(styleValues.width ?? '');
-        const heightValue = escapeHtml(styleValues.height ?? '');
+        const widthValue = escapeHtml(styleValues.width ?? baselineStyleValues.width ?? '');
+        const heightValue = escapeHtml(styleValues.height ?? baselineStyleValues.height ?? '');
 
         const widthHeightHtml = hasWidth || hasHeight ? `
           <div class="pw-wh-grid">
@@ -269,7 +259,7 @@ export function createInspector({ onSubmit, onToggleStyle, onStyleInputFocus, on
         ` : '';
 
         styleEditor.innerHTML = `<div class="pw-style-meta">Tip: use Cmd-Z to undo.</div>${widthHeightHtml}${remaining.map((entry) => {
-          const value = escapeHtml(styleValues[entry.property] ?? '');
+          const value = escapeHtml(styleValues[entry.property] ?? baselineStyleValues[entry.property] ?? '');
           const control = entry.control === 'select'
             ? `<select id="pw-style-${entry.property}" data-style-property="${entry.property}">${entry.options.map((option) => `<option value="${escapeHtml(option)}" ${option === styleValues[entry.property] ? 'selected' : ''}>${escapeHtml(option)}</option>`).join('')}</select>`
             : `<input id="pw-style-${entry.property}" data-style-property="${entry.property}" type="text" value="${value}" />`;
@@ -285,15 +275,24 @@ export function createInspector({ onSubmit, onToggleStyle, onStyleInputFocus, on
       }
 
       for (const [property, input] of Object.entries(styleInputs)) {
-        const nextValue = String(styleValues[property] ?? '');
+        const nextValue = String(styleValues[property] ?? baselineStyleValues[property] ?? '');
         if (document.activeElement !== input && input.value !== nextValue) {
           input.value = nextValue;
         }
+        input.style.opacity = property in styleValues ? '1' : '0.55';
       }
 
       const aspectButton = styleEditor.querySelector('[data-action="aspect-lock"]');
       if (aspectButton) {
         aspectButton.textContent = preserveAspectRatio ? '🔒' : '🔓';
+      }
+    },
+    setDraftValues({ contentValue, annotationValue }) {
+      if (document.activeElement !== contentInput) {
+        contentInput.value = contentValue ?? '';
+      }
+      if (document.activeElement !== annotationInput) {
+        annotationInput.value = annotationValue ?? '';
       }
     },
   };

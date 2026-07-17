@@ -116,7 +116,7 @@ export function applySavedStyles(slide) {
   }
 }
 
-export function createStyleEditor({ slide, api, overlay, onStateChange, debug = null }) {
+export function createStyleEditor({ slide, api, overlay, onStateChange, getExternalState = null, applyExternalState = null, debug = null }) {
   let selectedElement = null;
   let active = false;
   let persisted = false;
@@ -136,8 +136,20 @@ export function createStyleEditor({ slide, api, overlay, onStateChange, debug = 
   }
 
   function hasCustomizations() {
-    const current = styles ?? {};
-    return descriptors.some(({ property }) => String(current[property] ?? '').trim() !== String(baselineStyles[property] ?? '').trim());
+    return Object.keys(trimmedStyles(styles)).length > 0;
+  }
+
+  function displayValue(property) {
+    return styles[property] ?? baselineStyles[property] ?? '';
+  }
+
+  function normalizeOverride(property, value) {
+    const trimmed = String(value ?? '').trim();
+    const baseline = String(baselineStyles[property] ?? '').trim();
+    if (!trimmed || trimmed === baseline) {
+      return null;
+    }
+    return value;
   }
 
   function syncSlideState() {
@@ -158,6 +170,21 @@ export function createStyleEditor({ slide, api, overlay, onStateChange, debug = 
       return;
     }
     overlay.showSelectionForElement(selectedElement);
+  }
+
+  function makeSnapshot() {
+    return {
+      styles: { ...styles },
+      external: getExternalState ? getExternalState() : null,
+    };
+  }
+
+  function restoreFromSnapshot(snapshot) {
+    styles = { ...(snapshot?.styles ?? {}) };
+    applyCurrentStyles({ historyStep: false, persist: false });
+    if (applyExternalState) {
+      applyExternalState(snapshot?.external ?? null);
+    }
   }
 
   function updateDebug(event, extra = {}) {
@@ -190,6 +217,7 @@ export function createStyleEditor({ slide, api, overlay, onStateChange, debug = 
       persisted,
       descriptors: descriptors.map((entry) => ({ ...entry })),
       styles: { ...styles },
+      baselineStyles: { ...baselineStyles },
       preserveAspectRatio,
       canUndo: historyIndex > 0,
       canRedo: historyIndex >= 0 && historyIndex < history.length - 1,
@@ -199,14 +227,14 @@ export function createStyleEditor({ slide, api, overlay, onStateChange, debug = 
 
   function currentAspectRatio() {
     if (!selectedElement) return null;
-    const width = parseNumericStyleValue('width', styles.width || window.getComputedStyle(selectedElement).width);
-    const height = parseNumericStyleValue('height', styles.height || window.getComputedStyle(selectedElement).height);
+    const width = parseNumericStyleValue('width', displayValue('width') || window.getComputedStyle(selectedElement).width);
+    const height = parseNumericStyleValue('height', displayValue('height') || window.getComputedStyle(selectedElement).height);
     if (!width || !height || !height.number) return null;
     return width.number / height.number;
   }
 
   function pushHistorySnapshot() {
-    const snapshot = { ...styles };
+    const snapshot = makeSnapshot();
     const current = history[historyIndex];
     if (current && JSON.stringify(current) === JSON.stringify(snapshot)) {
       updateDebug('pushHistorySnapshot:nochange');
@@ -228,11 +256,11 @@ export function createStyleEditor({ slide, api, overlay, onStateChange, debug = 
     historyDebounceTimer = window.setTimeout(() => {
       historyDebounceTimer = null;
       if (activeEditStartSnapshot) {
-        const current = JSON.stringify(styles);
+        const current = JSON.stringify(makeSnapshot());
         const started = JSON.stringify(activeEditStartSnapshot);
         if (current !== started) {
           history = history.slice(0, historyIndex + 1);
-          history.push({ ...styles });
+          history.push(makeSnapshot());
           historyIndex = history.length - 1;
           updateDebug('scheduleHistoryCheckpoint:pushed');
         } else {
@@ -250,8 +278,15 @@ export function createStyleEditor({ slide, api, overlay, onStateChange, debug = 
   function beginPropertyEdit(property) {
     if (activeEditProperty === property) return;
     activeEditProperty = property;
-    activeEditStartSnapshot = { ...styles };
+    activeEditStartSnapshot = makeSnapshot();
     updateDebug('beginPropertyEdit', { property });
+  }
+
+  function beginExternalEdit(label = 'external') {
+    if (activeEditProperty === label) return;
+    activeEditProperty = label;
+    activeEditStartSnapshot = makeSnapshot();
+    updateDebug('beginExternalEdit', { label });
   }
 
   function schedulePersist() {
@@ -285,7 +320,7 @@ export function createStyleEditor({ slide, api, overlay, onStateChange, debug = 
   function updateStyles(nextStyles, options = {}) {
     if (!selectedElement) return;
     active = true;
-    styles = { ...styles, ...nextStyles };
+    styles = options.replace ? { ...nextStyles } : { ...styles, ...nextStyles };
     applyCurrentStyles({ persist: options.persist !== false, historyStep: options.historyStep === true });
     if (options.scheduleHistory !== false) {
       scheduleHistoryCheckpoint();
@@ -312,11 +347,26 @@ export function createStyleEditor({ slide, api, overlay, onStateChange, debug = 
       }
     }
 
-    updateStyles(nextStyles, options);
+    const mergedStyles = { ...styles };
+    for (const [nextProperty, nextValue] of Object.entries(nextStyles)) {
+      const normalized = normalizeOverride(nextProperty, nextValue);
+      if (normalized === null) {
+        delete mergedStyles[nextProperty];
+      } else {
+        mergedStyles[nextProperty] = normalized;
+      }
+    }
+
+    updateStyles(mergedStyles, { ...options, replace: true });
   }
 
   function commitPropertyChange() {
     updateDebug('commitPropertyChange:noop');
+  }
+
+  function notifyExternalChange() {
+    scheduleHistoryCheckpoint();
+    emit();
   }
 
   function setSelectedElement(element) {
@@ -353,10 +403,10 @@ export function createStyleEditor({ slide, api, overlay, onStateChange, debug = 
     if (savedStyles) {
       active = true;
       persisted = true;
-      styles = { ...baseStyles, ...savedStyles };
+      styles = { ...savedStyles };
       applyStylesToElement(selectedElement, trimmedStyles(savedStyles));
     } else {
-      styles = baseStyles;
+      styles = {};
     }
 
     pushHistorySnapshot();
@@ -368,8 +418,7 @@ export function createStyleEditor({ slide, api, overlay, onStateChange, debug = 
     if (!selectedElement) return;
     active = true;
     if (!descriptors.length) descriptors = getEditableCssDescriptors(selectedElement);
-    styles = computedStylesForDescriptors(selectedElement, descriptors);
-    baselineStyles = { ...styles };
+    baselineStyles = computedStylesForDescriptors(selectedElement, descriptors);
     pushHistorySnapshot();
     showSelection();
     emit();
@@ -393,9 +442,9 @@ export function createStyleEditor({ slide, api, overlay, onStateChange, debug = 
     }
     active = false;
     persisted = false;
-    styles = computedStylesForDescriptors(selectedElement, descriptors);
-    baselineStyles = { ...styles };
-    history = [{ ...styles }];
+    baselineStyles = computedStylesForDescriptors(selectedElement, descriptors);
+    styles = {};
+    history = [makeSnapshot()];
     historyIndex = 0;
     activeEditProperty = null;
     activeEditStartSnapshot = null;
@@ -405,7 +454,7 @@ export function createStyleEditor({ slide, api, overlay, onStateChange, debug = 
 
   function nudgeProperty(property, direction) {
     if (!NUMERIC_PROPERTIES.has(property)) return;
-    const parsed = parseNumericStyleValue(property, styles[property]);
+    const parsed = parseNumericStyleValue(property, displayValue(property));
     if (!parsed) return;
     const step = property === 'line-height' ? 0.05 : (property.startsWith('padding') || property.startsWith('margin') ? 2 : 4);
     const nextValue = formatNumericStyleValue(property, parsed.number + direction * step, parsed.unit);
@@ -430,8 +479,7 @@ export function createStyleEditor({ slide, api, overlay, onStateChange, debug = 
     activeEditProperty = null;
     activeEditStartSnapshot = null;
     historyIndex -= 1;
-    styles = { ...history[historyIndex] };
-    applyCurrentStyles({ historyStep: false });
+    restoreFromSnapshot(history[historyIndex]);
   }
 
   function redo() {
@@ -447,8 +495,7 @@ export function createStyleEditor({ slide, api, overlay, onStateChange, debug = 
     activeEditProperty = null;
     activeEditStartSnapshot = null;
     historyIndex += 1;
-    styles = { ...history[historyIndex] };
-    applyCurrentStyles({ historyStep: false });
+    restoreFromSnapshot(history[historyIndex]);
   }
 
   return {
@@ -459,8 +506,10 @@ export function createStyleEditor({ slide, api, overlay, onStateChange, debug = 
       updateStyles(nextStyles);
     },
     beginPropertyEdit,
+    beginExternalEdit,
     updateSingleProperty,
     commitPropertyChange,
+    notifyExternalChange,
     nudgeProperty,
     setPreserveAspectRatio,
     undo,
@@ -472,6 +521,7 @@ export function createStyleEditor({ slide, api, overlay, onStateChange, debug = 
         persisted,
         descriptors: descriptors.map((entry) => ({ ...entry })),
         styles: { ...styles },
+        baselineStyles: { ...baselineStyles },
         preserveAspectRatio,
         canUndo: historyIndex > 0,
         canRedo: historyIndex >= 0 && historyIndex < history.length - 1,

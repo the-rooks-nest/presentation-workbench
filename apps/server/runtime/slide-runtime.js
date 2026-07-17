@@ -1,5 +1,5 @@
 import { loadManifest, loadSlideData, createSlideApi } from './api.js';
-import { applyBindings } from './bindings.js';
+import { applyBindings, renderHtmlShortcut } from './bindings.js';
 import { createOverlay } from './overlay.js';
 import { createInspector } from './inspector.js';
 import { applySavedStyles, createStyleEditor } from './style-editor.js';
@@ -72,6 +72,9 @@ async function main() {
 
   let currentElement = null;
   let currentVariableKey = null;
+  let currentVariableMode = null;
+  let draftContent = '';
+  let draftAnnotation = '';
 
   function postSelection(elementId, note = '') {
     if (window.opener && !window.opener.closed) {
@@ -91,6 +94,17 @@ async function main() {
     }
   }
 
+  function applyDraftContentToElement() {
+    if (!currentElement || !currentVariableKey) return;
+    if (currentVariableMode === 'html') {
+      currentElement.innerHTML = renderHtmlShortcut(String(draftContent));
+    } else if (currentVariableMode === 'image-src') {
+      currentElement.setAttribute('src', String(draftContent));
+    } else {
+      currentElement.textContent = String(draftContent);
+    }
+  }
+
   function syncInspectorFromSelection(styleState = null) {
     if (!currentElement) {
       syncResetStyleButton();
@@ -98,13 +112,19 @@ async function main() {
     }
     const editable = getDirectEditableBinding(currentElement);
     currentVariableKey = editable?.getAttribute('data-variable-key') ?? null;
+    currentVariableMode = editable?.getAttribute('data-variable-mode') ?? null;
+    if (currentVariableKey && draftContent === '') {
+      draftContent = slide.variables?.[currentVariableKey]?.value ?? '';
+    }
     inspector.update({
       elementId: currentElement.id,
       contentEditable: Boolean(currentVariableKey && slide.variables?.[currentVariableKey]),
-      contentValue: currentVariableKey ? slide.variables?.[currentVariableKey]?.value ?? '' : '',
+      contentValue: currentVariableKey ? draftContent : '',
+      annotationValue: draftAnnotation,
       styleActive: styleState?.active ?? false,
       styleDescriptors: styleState?.descriptors ?? [],
       styleValues: styleState?.styles ?? {},
+      baselineStyleValues: styleState?.baselineStyles ?? {},
       preserveAspectRatio: styleState?.preserveAspectRatio ?? false,
       canUndo: styleState?.canUndo ?? false,
       canRedo: styleState?.canRedo ?? false,
@@ -113,17 +133,20 @@ async function main() {
   }
 
   const inspector = createInspector({
-    async onSubmit() {
-      if (!currentElement) return;
-      const note = inspector.annotationInput.value.trim();
-      if (note) {
-        postSelection(currentElement.id, note);
-        inspector.annotationInput.value = '';
-      }
-      if (currentVariableKey) {
-        await api.updateVariable(currentVariableKey, inspector.contentInput.value);
-        window.setTimeout(() => window.location.reload(), 80);
-      }
+    onAnnotationFocus() {
+      styleEditor.beginExternalEdit('annotation');
+    },
+    onAnnotationChange(value) {
+      draftAnnotation = value;
+      styleEditor.notifyExternalChange();
+    },
+    onContentFocus() {
+      styleEditor.beginExternalEdit('content');
+    },
+    onContentChange(value) {
+      draftContent = value;
+      applyDraftContentToElement();
+      styleEditor.notifyExternalChange();
     },
     async onToggleStyle() {
       const state = styleEditor.getState();
@@ -162,7 +185,7 @@ async function main() {
       styleEditor.setPreserveAspectRatio(!state.preserveAspectRatio);
     },
     onHide() {
-      hideUi();
+      void hideUi();
     },
   });
 
@@ -179,6 +202,17 @@ async function main() {
     slide,
     api,
     overlay,
+    getExternalState() {
+      return { draftContent, draftAnnotation };
+    },
+    applyExternalState(state) {
+      draftContent = state?.draftContent ?? draftContent;
+      draftAnnotation = state?.draftAnnotation ?? draftAnnotation;
+      if (currentVariableKey) {
+        applyDraftContentToElement();
+      }
+      inspector.setDraftValues({ contentValue: currentVariableKey ? draftContent : '', annotationValue: draftAnnotation });
+    },
     debug,
     onStateChange(state) {
       debug.state = state;
@@ -188,13 +222,38 @@ async function main() {
     },
   });
 
-  function hideUi() {
+  async function persistDrafts({ reloadAfterSave = false } = {}) {
+    const hadElement = currentElement;
+    const contentChanged = Boolean(currentVariableKey) && draftContent !== (slide.variables?.[currentVariableKey]?.value ?? '');
+    const annotationToSend = draftAnnotation.trim();
+
+    if (contentChanged && currentVariableKey) {
+      await api.updateVariable(currentVariableKey, draftContent);
+      if (slide.variables?.[currentVariableKey]) {
+        slide.variables[currentVariableKey].value = draftContent;
+      }
+    }
+    if (hadElement && annotationToSend) {
+      postSelection(hadElement.id, annotationToSend);
+    }
+
+    if (contentChanged && reloadAfterSave) {
+      window.setTimeout(() => window.location.reload(), 80);
+    }
+  }
+
+  async function hideUi({ reloadAfterSave = true } = {}) {
+    await persistDrafts({ reloadAfterSave });
+
     inspector.hide();
     overlay.hideHover();
     overlay.hideSelection();
     styleEditor.setSelectedElement(null);
     currentElement = null;
     currentVariableKey = null;
+    currentVariableMode = null;
+    draftContent = '';
+    draftAnnotation = '';
   }
 
   document.addEventListener('mouseover', (event) => {
@@ -213,9 +272,13 @@ async function main() {
     overlay.hideHover();
   }, true);
 
+  window.addEventListener('beforeunload', () => {
+    void persistDrafts({ reloadAfterSave: false });
+  });
+
   document.addEventListener('keydown', (event) => {
     if (event.key !== 'Escape') return;
-    hideUi();
+    void hideUi();
   }, true);
 
   document.addEventListener('click', (event) => {
@@ -225,18 +288,35 @@ async function main() {
 
     const element = getInspectableElement(event.target, inspector.clickMenu);
     if (!element) {
-      hideUi();
+      void hideUi();
       return;
     }
 
     event.preventDefault();
     event.stopPropagation();
-    currentElement = element;
-    styleEditor.setSelectedElement(element);
-    syncInspectorFromSelection(styleEditor.getState());
-    inspector.showAt(event.clientX + 16, event.clientY + 16);
-    inspector.focusAnnotation();
-    postSelection(currentElement.id);
+
+    const switchSelection = async () => {
+      if (currentElement && currentElement !== element) {
+        await hideUi({ reloadAfterSave: false });
+      }
+
+      currentElement = element;
+      draftAnnotation = '';
+
+      const editable = getDirectEditableBinding(element);
+      currentVariableKey = editable?.getAttribute('data-variable-key') ?? null;
+      currentVariableMode = editable?.getAttribute('data-variable-mode') ?? null;
+      draftContent = currentVariableKey ? (slide.variables?.[currentVariableKey]?.value ?? '') : '';
+
+      styleEditor.setSelectedElement(element);
+      syncInspectorFromSelection(styleEditor.getState());
+      inspector.showAt(event.clientX + 16, event.clientY + 16);
+      inspector.focusAnnotation();
+      postSelection(currentElement.id);
+    };
+
+    void switchSelection();
+    return;
   }, true);
 }
 
