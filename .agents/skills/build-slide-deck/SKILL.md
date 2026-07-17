@@ -1,50 +1,123 @@
 ---
 name: build-slide-deck
-description: Capture and apply the house pattern for building slide decks: one manifest.json for deck-level metadata and slide ordering, one self-templating HTML file plus one JSON data file per slide, and a tiny JavaScript runtime that interpolates variables and magic values.
+description: Build and evolve slide decks in this repository’s manifest-driven format. Use for creating a new deck, shaping content and outline, choosing or creating deck styles, and later for editing and refining slide decks.
 ---
 
 # Build Slide Deck
 
-This skill captures the current house pattern for building slide decks in this repository.
+This skill covers the house workflow for working on slide decks in this repository.
 
-## Core pattern
+The most developed workflow right now is **creating a new slide deck**.
 
-- A deck lives in one directory.
-- The deck has a single `manifest.json`.
-- The deck has a shared `styles.css`.
-- Each slide lives at `slides/<10-hex-id>.html`.
-- Each slide also has a sibling data file at `slides/<10-hex-id>.json`.
-- Each slide HTML file is itself a **template**.
-- The manifest contains deck-level metadata and the ordered list of slide ids.
-- All per-slide text belongs in that slide's JSON file.
-- All per-slide image locations also belong in that slide's JSON file.
-- Slides load deck metadata from the manifest and slide-specific data from their own JSON file at render time.
+## Core format
+
+A deck lives in one directory and follows this pattern:
+
+- `manifest.json` for deck-level metadata and slide ordering
+- `styles.css` for deck-level styling
+- `assets/` for deck assets
+- `planning/` for outline and analysis files
+- `rendered-slides/` for render output
+- `slides/<10-hex-id>.html` for slide templates
+- `slides/<10-hex-id>.json` for per-slide content/state
+
+Important modeling rules:
+- Deck-level metadata belongs in `manifest.json`.
+- Per-slide text belongs in `slides/<id>.json`.
+- Per-slide image paths and alt text belong in `slides/<id>.json`.
+- Slide HTML files should be valid standalone documents.
 - Text- and image-bearing elements should have stable DOM ids.
 
-## What belongs where
+## Main workflow: creating a new slide deck
 
-### In `manifest.json`
+When the user wants to start a new deck, follow:
+- `references/creating-a-new-deck.md`
 
-- deck title and other deck-level metadata
-- slide size
-- shared styles path / assets directory
-- the ordered list of slide ids
+This workflow is collaborative, not one-shot.
 
-### In `slides/<id>.json`
+In short:
+1. ask where the deck should live
+2. gather the talk/project goals
+3. run the scaffold script to create the deck structure
+4. work through planning on both the content and style tracks
+5. choose, copy, or create the deck `styles.css`
+6. proceed into slide-building later
 
-- every text fragment shown on that slide
-- every rich-text / inline-HTML fragment shown on that slide
-- every image location for that slide
-- image alt text when present
+For style guidance, also use:
+- `references/style-considerations.md`
 
-Use `type: text` for plain text and `type: html` for trusted inline HTML.
+## Scripted scaffolding
+
+Do not manually assemble a new deck directory when this skill applies.
+
+Use:
+- `scripts/create-new-deck`
+
+That script deterministically creates the starter directory structure and starter files.
+
+## Planning guidance
+
+Planning usually splits into two parallel threads:
+
+### 1. Content
+This includes:
+- research
+- automated summaries of source material when helpful
+- ideation / brainstorming
+- organizing ideas into an outline
+- crafting a slide-level outline beneath that outline
+- iterative commentary with the user about what the slides should actually look like
+- `planning/outline.md`
+- optionally `planning/automated-analysis.md`
+
+### 2. Style
+This includes:
+- visual references
+- talk tone
+- audience expectations
+- choosing a canned CSS starting point
+- copying a prior deck’s CSS when asked
+- creating a hybrid or new `styles.css`
+
+## Style references
+
+See:
+- `references/style-considerations.md`
+
+Reference CSS starting points live in:
+- `assets/`
+
+These are examples to copy from, adapt, or combine depending on the user’s goals.
+
+## Future workflows
+
+The following workflows belong in this skill but are only placeholders for now:
+
+- **Editing an existing deck**
+  - pick up from an existing deck directory
+  - inspect the current manifest / slide HTML / slide JSON / styles
+  - revise slides incrementally
+
+- **Slide-by-slide deck development**
+  - turn an outline into a sequence of slides
+  - create a slide-level outline that maps ideas to likely slides
+  - use user commentary in that planning document to refine what each slide should look like
+  - create individual slide HTML/JSON pairs
+  - iterate with the user on pacing and transitions
+
+- **Images and visual assets**
+  - create or refine diagrams, screenshots, portraits, and illustrations
+  - prepare images for use in `assets/`
+
+- **Deck refinement and export prep**
+  - tighten copy
+  - improve hierarchy and consistency
+  - prepare for render / export / rehearsal
 
 ## References
 
 - Manifest format: `references/manifest-format.md`
 - Magic variables: `references/magic-variables.md`
 - Slide runtime / templating JavaScript snippet: `references/slide-runtime-pattern.md`
-
-## Current status
-
-This skill is still evolving, but this manifest-driven self-templating pattern is now the default approach for building decks here.
+- New deck workflow: `references/creating-a-new-deck.md`
+- Style workflow and philosophy: `references/style-considerations.md`

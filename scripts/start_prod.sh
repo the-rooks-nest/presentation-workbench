@@ -144,7 +144,7 @@ Open:
 
 Suggested first action in the app:
   Open the example deck at
-  $ROOT_DIR/examples/slide_deck_1
+  $ROOT_DIR/examples/english-is-ai-software
 
 Logs:
   $LOG_FILE

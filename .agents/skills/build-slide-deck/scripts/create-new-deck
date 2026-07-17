@@ -1,0 +1,134 @@
+#!/usr/bin/env python3
+import argparse
+import json
+import os
+import sys
+from pathlib import Path
+
+DEFAULT_WIDTH = 1920
+DEFAULT_HEIGHT = 1080
+PLACEHOLDER_CSS = """/*
+Placeholder deck stylesheet.
+
+This file is created deterministically by
+.agents/skills/build-slide-deck/scripts/create-new-deck.
+
+Replace or rewrite this file later as part of the style conversation for the deck.
+You may copy from one of the reference CSS files in
+.agents/skills/build-slide-deck/assets/ or from another deck the user wants to echo.
+*/
+
+:root {
+  --slide-width: 1920;
+  --slide-height: 1080;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  background: #111827;
+  color: #f9fafb;
+}
+
+/* Intentionally minimal starter styles only. */
+"""
+
+OUTLINE_TEMPLATE = """# Brainstorming
+
+> Working notes. Add ideas here, or note that brainstorming was skipped.
+
+# Outline
+
+> Working narrative outline. Expect this to change as the conversation evolves.
+
+## Goals
+- 
+
+## Audience
+- 
+
+## Structure ideas
+- 
+
+## Current outline
+1. 
+
+# Slide Level Outline
+
+> Start mapping the outline above into likely slides here. This is a draft, not a strict one-bullet-to-one-slide rule.
+"""
+
+
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description="Create a new slide-deck directory scaffold.")
+    parser.add_argument("target_dir", help="Directory where the deck should be created")
+    parser.add_argument("--title", required=True, help="Deck title for manifest.json")
+    parser.add_argument("--deck-date", default="", help="Optional deck date for manifest.json")
+    parser.add_argument("--width", type=int, default=DEFAULT_WIDTH, help="Slide width")
+    parser.add_argument("--height", type=int, default=DEFAULT_HEIGHT, help="Slide height")
+    parser.add_argument("--force", action="store_true", help="Allow writing starter files into an existing directory")
+    return parser.parse_args()
+
+
+def fail(message: str) -> None:
+    print(f"Error: {message}", file=sys.stderr)
+    sys.exit(1)
+
+
+def ensure_safe_target(target: Path, force: bool) -> None:
+    if target.exists() and not target.is_dir():
+        fail(f"Target exists and is not a directory: {target}")
+
+    if target.exists() and not force:
+        existing_items = {child.name for child in target.iterdir()}
+        deck_markers = {"manifest.json", "styles.css", "assets", "planning", "rendered-slides", "slides"}
+        if existing_items:
+            fail(
+                "Target directory already exists and is not empty. "
+                "Use --force only when you really want to lay down starter files there."
+            )
+
+
+def write_text_if_missing(path: Path, content: str, force: bool) -> None:
+    if path.exists() and not force:
+        fail(f"Refusing to overwrite existing file without --force: {path}")
+    path.write_text(content, encoding="utf-8")
+
+
+def main() -> None:
+    args = parse_args()
+    target = Path(args.target_dir).expanduser().resolve()
+
+    if args.width <= 0 or args.height <= 0:
+        fail("Slide width and height must be positive integers.")
+
+    ensure_safe_target(target, args.force)
+    target.mkdir(parents=True, exist_ok=True)
+
+    for relative_dir in ["assets", "planning", "rendered-slides", "slides"]:
+        (target / relative_dir).mkdir(parents=True, exist_ok=True)
+
+    manifest = {
+        "name": args.title,
+        "slideSize": {"width": args.width, "height": args.height},
+        "styles": "styles.css",
+        "assetsDir": "assets",
+        "slides": [],
+    }
+    if args.deck_date:
+        manifest["deckDate"] = args.deck_date
+
+    manifest_text = json.dumps(manifest, indent=2, ensure_ascii=False) + "\n"
+    write_text_if_missing(target / "manifest.json", manifest_text, args.force)
+    write_text_if_missing(target / "styles.css", PLACEHOLDER_CSS, args.force)
+    write_text_if_missing(target / "planning" / "outline.md", OUTLINE_TEMPLATE, args.force)
+
+    print(f"Created deck scaffold at {target}")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,69 @@
+/*
+Style 03: Signal on Dark
+
+Use this when the deck should feel direct, technical, and high-contrast.
+It works well for:
+- engineering talks
+- architecture explanations
+- benchmark or systems presentations
+- decks that need crisp diagrams and clear code framing
+
+Design expectations:
+- stark dark background
+- bright signal color used sparingly
+- strong grids and separators
+- clean code panels and comparison layouts
+- minimal decoration
+*/
+
+:root {
+  --bg: #050816;
+  --bg-soft: #0e1326;
+  --ink: #eef2ff;
+  --muted: rgba(238, 242, 255, 0.68);
+  --line: rgba(148, 163, 184, 0.22);
+  --accent: #34d399;
+  --accent-2: #22d3ee;
+  --warn: #f59e0b;
+}
+
+html, body { margin: 0; background: var(--bg); color: var(--ink); overflow: hidden; font-family: Inter, ui-sans-serif, system-ui, sans-serif; }
+.deck-shell { width: 100vw; height: 100vh; display: flex; align-items: center; justify-content: center; }
+.deck-scale { width: 1920px; height: 1080px; transform-origin: center center; }
+.slide { width: 1920px; height: 1080px; position: relative; overflow: hidden; display: none; background: linear-gradient(180deg, var(--bg-soft), var(--bg)); }
+.slide.active { display: block; }
+.slide::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px); background-size: 32px 32px; pointer-events: none; }
+
+.eyebrow, .note, .footer-note, .chip { font-family: "JetBrains Mono", ui-monospace, monospace; text-transform: uppercase; letter-spacing: .18em; }
+.eyebrow { color: var(--accent); font-size: 20px; }
+.note, .footer-note { color: var(--muted); font-size: 14px; }
+.topbar { position: absolute; top: 70px; left: 88px; right: 88px; display: flex; justify-content: space-between; }
+.footer-note { position: absolute; left: 88px; bottom: 60px; }
+
+/* Strong headline scale with slightly tighter line-height for compact technical statements. */
+.h-hero { font-size: 154px; line-height: .9; letter-spacing: -.06em; font-weight: 900; }
+.h-xl { font-size: 110px; line-height: .94; letter-spacing: -.05em; font-weight: 900; }
+.h-lg { font-size: 80px; line-height: .98; letter-spacing: -.04em; font-weight: 850; }
+.h-md { font-size: 58px; line-height: 1.04; letter-spacing: -.03em; font-weight: 820; }
+.body-lg { font-size: 30px; line-height: 1.34; }
+.body-md { font-size: 25px; line-height: 1.4; }
+.body-sm { font-size: 21px; line-height: 1.42; }
+.muted { color: var(--muted); }
+.accent { color: var(--accent); }
+.code, .mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
+.code { font-size: 19px; line-height: 1.5; white-space: pre-wrap; }
+.bullet-lg { font-size: 36px; line-height: 1.3; color: var(--ink); padding-left: 2rem; }
+.bullet-lg li::marker { color: var(--accent); }
+
+/* Panels are sharp and restrained rather than glassy. */
+.panel { background: rgba(14, 19, 38, .88); border: 1px solid var(--line); border-radius: 20px; }
+.code-panel { background: rgba(2, 6, 23, .92); border: 1px solid rgba(52, 211, 153, .24); border-radius: 18px; }
+.rule { height: 1px; background: var(--line); }
+.chip { display: inline-block; padding: 9px 13px; border: 1px solid rgba(52, 211, 153, .24); border-radius: 999px; color: var(--ink); font-size: 13px; }
+
+/* Images should stay crisp, not dreamy. */
+.img-border { border: 1px solid var(--line); }
+.img-shadow { box-shadow: 0 18px 40px rgba(0,0,0,.38); }
+.diagram-frame { border: 1px solid rgba(34, 211, 238, .26); border-radius: 18px; background: rgba(255,255,255,.02); }
+
+.speaker-notes { display: none; }

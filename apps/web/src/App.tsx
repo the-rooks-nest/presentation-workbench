@@ -98,6 +98,7 @@ function App() {
     return () => window.removeEventListener('message', handleMessage);
   }, []);
 
+  const slideCount = deck?.manifest.slides.length ?? 0;
   const currentSlideId = deck?.manifest.slides[selectedSlideIndex] ?? null;
   const currentSlideUrl = useMemo(() => {
     if (!deck || !currentSlideId) return null;
@@ -237,7 +238,7 @@ function App() {
             <div className="meta-grid">
               <div>
                 <span className="meta-label">Slides</span>
-                <strong>{deck.manifest.slides.length}</strong>
+                <strong>{slideCount}</strong>
               </div>
               <div>
                 <span className="meta-label">Slide size</span>
@@ -253,23 +254,25 @@ function App() {
               <div>
                 <div className="eyebrow">Slide controls</div>
                 <h3>
-                  Slide {selectedSlideIndex + 1} of {deck.manifest.slides.length}
+                  {slideCount > 0 ? `Slide ${selectedSlideIndex + 1} of ${slideCount}` : 'No slides yet'}
                 </h3>
               </div>
               <div className="nav-row">
-                <button onClick={() => moveSlide(-1)} disabled={selectedSlideIndex === 0}>
+                <button onClick={() => moveSlide(-1)} disabled={slideCount === 0 || selectedSlideIndex === 0}>
                   Previous
                 </button>
-                <button onClick={() => moveSlide(1)} disabled={selectedSlideIndex === deck.manifest.slides.length - 1}>
+                <button onClick={() => moveSlide(1)} disabled={slideCount === 0 || selectedSlideIndex === slideCount - 1}>
                   Next
                 </button>
-                <button className="secondary" onClick={() => openSelectedSlideInPopup()}>
+                <button className="secondary" onClick={() => openSelectedSlideInPopup()} disabled={slideCount === 0}>
                   Reopen slide tab
                 </button>
               </div>
             </div>
             <p className="muted inline-note">
-              The active slide is shown in a separate browser tab, not in an iframe, so the slide keeps its own document and stylesheet context.
+              {slideCount > 0
+                ? 'The active slide is shown in a separate browser tab, not in an iframe, so the slide keeps its own document and stylesheet context.'
+                : 'This deck is scaffolded but has no slides yet. Start from planning and then add slide HTML/JSON pairs.'}
             </p>
             <div className="render-row">
               <button onClick={() => void renderDeck()} disabled={rendering}>
@@ -282,7 +285,7 @@ function App() {
           <section className="slide-list card">
             <div className="eyebrow">Slides</div>
             <div className="slide-buttons">
-              {deck.manifest.slides.map((slideId, index) => (
+              {slideCount > 0 ? deck.manifest.slides.map((slideId, index) => (
                 <button
                   key={slideId}
                   className={`slide-button ${index === selectedSlideIndex ? 'active' : ''}`}
@@ -291,7 +294,7 @@ function App() {
                   <span>Slide {index + 1}</span>
                   <small>{slideId}.html</small>
                 </button>
-              ))}
+              )) : <div className="muted">No slides yet.</div>}
             </div>
           </section>
 

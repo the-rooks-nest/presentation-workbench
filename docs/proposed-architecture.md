@@ -16,7 +16,7 @@
 - `apps/web` – UI for browsing/editing decks
 - `apps/server` – filesystem-backed deck loader/saver API
 - `packages/deck-core` – shared deck manifest/types/parser
-- `examples/slide_deck_1` – canonical example deck
+- `examples/english-is-ai-software` – canonical example deck
 - `skills` – slide-related agent skills
 
 ## Suggested deck format

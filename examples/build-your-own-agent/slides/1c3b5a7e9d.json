@@ -1,0 +1,61 @@
+{
+  "id": "1c3b5a7e9d",
+  "variables": {
+    "event_line": {
+      "type": "text",
+      "value": "O\u2019Reilly Superstream \u00b7 {{deck_date}}"
+    },
+    "frame_label": {
+      "type": "text",
+      "value": "Opening frame"
+    },
+    "kicker": {
+      "type": "text",
+      "value": "Build your own agent"
+    },
+    "title": {
+      "type": "html",
+      "value": "Build your own agent.<br><b>Escape</b> the harness."
+    },
+    "card_brand": {
+      "type": "text",
+      "value": "O\u2019Reilly"
+    },
+    "card_chip": {
+      "type": "text",
+      "value": "AI Superstream"
+    },
+    "speaker_name": {
+      "type": "text",
+      "value": "John Berryman"
+    },
+    "speaker_org": {
+      "type": "text",
+      "value": "Arcturus Labs"
+    },
+    "org_line": {
+      "type": "text",
+      "value": "AI product consulting \u00b7 applied agent systems"
+    },
+    "footnote": {
+      "type": "text",
+      "value": "The harness is the agent \u2014 and you can build one."
+    },
+    "speaker_photo_src": {
+      "type": "text",
+      "value": "assets/john_berryman_face.jpg"
+    },
+    "speaker_photo_alt": {
+      "type": "text",
+      "value": "John Berryman"
+    },
+    "org_logo_src": {
+      "type": "text",
+      "value": "assets/arcturus_logo.png"
+    },
+    "org_logo_alt": {
+      "type": "text",
+      "value": "Arcturus Labs logo"
+    }
+  }
+}

@@ -1,0 +1,69 @@
+/*
+Style 02: Paper Notebook
+
+Use this when the deck should feel thoughtful, human, workshop-like, or essay-driven.
+It works well for:
+- teaching decks
+- workshop decks
+- reflective talks
+- process explanations with lots of notes and examples
+
+Design expectations:
+- light paper background
+- dark ink text
+- modest accent color
+- cards that feel like pinned notes or notebook panels
+- diagrams and screenshots treated as pasted-in artifacts
+*/
+
+:root {
+  --paper: #f6f0e5;
+  --paper-2: #fffaf2;
+  --ink: #1f2937;
+  --muted: #5b6470;
+  --accent: #b45309;
+  --accent-soft: #f59e0b;
+  --line: rgba(31, 41, 55, 0.16);
+  --panel: rgba(255,255,255,0.72);
+}
+
+html, body { margin: 0; background: var(--paper); color: var(--ink); overflow: hidden; font-family: "Inter", ui-sans-serif, system-ui, sans-serif; }
+body { background-image: linear-gradient(rgba(31,41,55,.03) 1px, transparent 1px), linear-gradient(90deg, rgba(31,41,55,.03) 1px, transparent 1px); background-size: 42px 42px; }
+.deck-shell { width: 100vw; height: 100vh; display: flex; align-items: center; justify-content: center; }
+.deck-scale { width: 1920px; height: 1080px; transform-origin: center center; }
+.slide { width: 1920px; height: 1080px; position: relative; overflow: hidden; display: none; background: radial-gradient(circle at top left, rgba(255,255,255,.8), transparent 40%), var(--paper); box-shadow: 0 30px 90px rgba(31,41,55,.18); }
+.slide.active { display: block; }
+
+/* Small labels and metadata are quiet but still readable. */
+.eyebrow, .note, .footer-note, .chip { font-family: "JetBrains Mono", ui-monospace, monospace; text-transform: uppercase; letter-spacing: .16em; }
+.eyebrow { color: var(--accent); font-size: 20px; }
+.note, .footer-note { color: var(--muted); font-size: 14px; }
+.topbar { position: absolute; top: 72px; left: 96px; right: 96px; display: flex; justify-content: space-between; gap: 24px; }
+.footer-note { position: absolute; left: 96px; bottom: 72px; }
+
+/* Type scale: slightly more editorial and less bombastic than the dark keynote style. */
+.h-hero { font-size: 142px; line-height: .92; letter-spacing: -.06em; font-weight: 900; }
+.h-xl { font-size: 104px; line-height: .96; letter-spacing: -.05em; font-weight: 850; }
+.h-lg { font-size: 76px; line-height: 1.0; letter-spacing: -.04em; font-weight: 850; }
+.h-md { font-size: 58px; line-height: 1.05; letter-spacing: -.03em; font-weight: 800; }
+.body-lg { font-size: 32px; line-height: 1.35; }
+.body-md { font-size: 27px; line-height: 1.42; }
+.body-sm { font-size: 22px; line-height: 1.45; }
+.muted { color: var(--muted); }
+.accent { color: var(--accent); }
+.code, .mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
+.code { font-size: 20px; line-height: 1.5; white-space: pre-wrap; }
+.bullet-lg { font-size: 38px; line-height: 1.32; color: var(--ink); padding-left: 2rem; }
+.bullet-lg li + li { margin-top: .5rem; }
+
+/* Panels feel like notes placed on the page. */
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 28px; box-shadow: 0 10px 24px rgba(31,41,55,.08); }
+.chip { display: inline-block; padding: 10px 14px; border-radius: 999px; border: 1px solid var(--line); background: rgba(255,255,255,.65); color: var(--ink); font-size: 14px; }
+.callout { border-left: 8px solid var(--accent); padding-left: 22px; }
+
+/* Images look like artifacts dropped onto the page. */
+.img-shadow { box-shadow: 0 18px 36px rgba(31,41,55,.14); }
+.img-border { border: 10px solid rgba(255,255,255,.92); }
+.qr img { background: white; padding: 12px; border-radius: 14px; border: 1px solid var(--line); }
+
+.speaker-notes { display: none; }

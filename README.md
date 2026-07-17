@@ -55,7 +55,7 @@ This repo is a small pnpm monorepo:
 apps/web            React control panel
 apps/server         Fastify API + deck file serving + runtime injection + export
 packages/deck-core  shared deck schema/loaders/path helpers
-examples/slide_deck_1
+examples/english-is-ai-software
                     reference deck
 .agents/skills      local agent workflow docs/skills
 docs/               architecture notes
@@ -379,14 +379,14 @@ That is an intentional design choice.
 
 ### If working on deck format
 - `packages/deck-core/src/index.ts`
-- `examples/slide_deck_1/`
+- `examples/english-is-ai-software/`
 
 ### If working on live slide editing
 - `apps/server/runtime/*`
 
 ### If working on export
 - `apps/server/src/index.ts`
-- `examples/slide_deck_1/rendered-slides/` after a render
+- `examples/english-is-ai-software/rendered-slides/` after a render
 
 ---
 
@@ -395,7 +395,7 @@ That is an intentional design choice.
 Reference deck:
 
 ```text
-examples/slide_deck_1
+examples/english-is-ai-software
 ```
 
 Use it to understand:
@@ -408,7 +408,7 @@ Use it to understand:
 Rendered outputs are written to:
 
 ```text
-examples/slide_deck_1/rendered-slides/
+examples/english-is-ai-software/rendered-slides/
 ```
 
 ---
@@ -445,7 +445,7 @@ dev:  http://127.0.0.1:4311/
 Example deck path:
 
 ```text
-/Users/johnberryman/projects/github/the-rooks-nest/presentation-workbench/examples/slide_deck_1
+/Users/johnberryman/projects/github/the-rooks-nest/presentation-workbench/examples/english-is-ai-software
 ```
 
 ---
@@ -474,7 +474,7 @@ Most relevant one:
 - `build-slide-deck`
 
 If you are new to the repo, the easiest path is:
-1. open `examples/slide_deck_1`
+1. open `examples/english-is-ai-software`
 2. compare one slide HTML file with its matching slide JSON
 3. read `slide-runtime.js`
 4. read the server routes in `apps/server/src/index.ts`

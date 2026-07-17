@@ -15,6 +15,19 @@ Decks use `manifest.json` for deck-level metadata and slide ordering, plus one `
 }
 ```
 
+A newly scaffolded deck may also start with no slides yet:
+
+```json
+{
+  "name": "New deck",
+  "deckDate": "July 23",
+  "slideSize": { "width": 1920, "height": 1080 },
+  "styles": "styles.css",
+  "assetsDir": "assets",
+  "slides": []
+}
+```
+
 ## Per-slide JSON shape (`slides/<id>.json`)
 
 ```json

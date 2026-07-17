@@ -18,7 +18,7 @@ const repoRoot = path.resolve(__dirname, '../../..');
 const webDistDir = path.resolve(repoRoot, 'apps/web/dist');
 const runtimeDir = path.resolve(repoRoot, 'apps/server/runtime');
 const slideRuntimePath = path.resolve(runtimeDir, 'slide-runtime.js');
-const exampleDeckPath = path.resolve(repoRoot, 'examples/slide_deck_1');
+const exampleDeckPath = path.resolve(repoRoot, 'examples/english-is-ai-software');
 
 const defaultPort = Number(process.env.PORT ?? 4312);
 const defaultHost = process.env.HOST ?? '127.0.0.1';

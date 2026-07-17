@@ -34,7 +34,7 @@ export const deckManifestSchema = z.object({
   }).default({ width: 1920, height: 1080 }),
   styles: z.string().min(1),
   assetsDir: z.string().min(1).default('assets'),
-  slides: z.array(slideIdSchema).min(1),
+  slides: z.array(slideIdSchema).default([]),
 });
 
 export type SlideVariable = z.infer<typeof slideVariableSchema>;

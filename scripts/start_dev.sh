@@ -108,7 +108,7 @@ API:
 
 Suggested first action in the app:
   Open the example deck at
-  $ROOT_DIR/examples/slide_deck_1
+  $ROOT_DIR/examples/english-is-ai-software
 
 Logs:
   server: $SERVER_LOG_FILE

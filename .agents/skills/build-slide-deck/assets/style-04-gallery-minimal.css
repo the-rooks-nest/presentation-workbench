@@ -1,0 +1,66 @@
+/*
+Style 04: Gallery Minimal
+
+Use this when the deck should feel clean, spacious, and design-forward.
+It works well for:
+- product vision decks
+- simple story-driven talks
+- talks that rely on a few big statements
+- portfolios or elegant case-study presentations
+
+Design expectations:
+- lots of whitespace
+- fewer chrome elements
+- restrained palette
+- typography carries most of the tone
+- images sit in clean gallery-like frames
+*/
+
+:root {
+  --bg: #fcfcfb;
+  --ink: #101214;
+  --muted: rgba(16, 18, 20, 0.58);
+  --line: rgba(16, 18, 20, 0.12);
+  --accent: #2563eb;
+  --panel: rgba(255,255,255,0.92);
+}
+
+html, body { margin: 0; background: var(--bg); color: var(--ink); overflow: hidden; font-family: "Inter Tight", Inter, ui-sans-serif, system-ui, sans-serif; }
+.deck-shell { width: 100vw; height: 100vh; display: flex; align-items: center; justify-content: center; }
+.deck-scale { width: 1920px; height: 1080px; transform-origin: center center; }
+.slide { width: 1920px; height: 1080px; position: relative; overflow: hidden; display: none; background: var(--bg); }
+.slide.active { display: block; }
+
+/* Metadata is extremely quiet in this style. */
+.eyebrow, .note, .footer-note, .chip { font-family: Inter, ui-sans-serif, system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase; }
+.eyebrow { color: var(--accent); font-size: 18px; font-weight: 700; }
+.note, .footer-note { color: var(--muted); font-size: 14px; }
+.topbar { position: absolute; top: 78px; left: 110px; right: 110px; display: flex; justify-content: space-between; align-items: flex-start; }
+.footer-note { position: absolute; left: 110px; bottom: 72px; }
+
+/* The type scale is confident but less theatrical. */
+.h-hero { font-size: 150px; line-height: .92; letter-spacing: -.07em; font-weight: 900; }
+.h-xl { font-size: 108px; line-height: .95; letter-spacing: -.05em; font-weight: 850; }
+.h-lg { font-size: 74px; line-height: 1.0; letter-spacing: -.04em; font-weight: 800; }
+.h-md { font-size: 54px; line-height: 1.08; letter-spacing: -.03em; font-weight: 780; }
+.body-lg { font-size: 30px; line-height: 1.38; }
+.body-md { font-size: 24px; line-height: 1.48; }
+.body-sm { font-size: 20px; line-height: 1.5; }
+.muted { color: var(--muted); }
+.accent { color: var(--accent); }
+.code, .mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
+.code { font-size: 18px; line-height: 1.48; white-space: pre-wrap; }
+.bullet-lg { font-size: 34px; line-height: 1.32; padding-left: 2rem; }
+
+/* Containers are very light and minimal. */
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 24px; }
+.soft-panel { background: rgba(16,18,20,.03); border-radius: 24px; }
+.chip { display: inline-block; padding: 10px 14px; border: 1px solid var(--line); border-radius: 999px; font-size: 13px; }
+.rule { height: 1px; background: var(--line); }
+
+/* Images feel like gallery objects. */
+.img-frame { background: white; border: 1px solid var(--line); padding: 18px; }
+.img-shadow { box-shadow: 0 12px 30px rgba(0,0,0,.08); }
+.img-border { border: 1px solid var(--line); }
+
+.speaker-notes { display: none; }
