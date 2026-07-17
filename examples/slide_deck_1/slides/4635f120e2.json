@@ -1,0 +1,61 @@
+{
+  "id": "4635f120e2",
+  "variables": {
+    "topbar_left": {
+      "type": "text",
+      "value": "Problem"
+    },
+    "topbar_center": {
+      "type": "text",
+      "value": "Technical framing"
+    },
+    "kicker": {
+      "type": "text",
+      "value": "BUT 2023 AGENTS ACTUALLY SUCKED"
+    },
+    "title": {
+      "type": "text",
+      "value": "They wedre terrible at following instructions."
+    },
+    "problem_panel_title": {
+      "type": "text",
+      "value": "Hedre was the problem"
+    },
+    "problem_bullet_1": {
+      "type": "text",
+      "value": "they would start on the right track"
+    },
+    "problem_bullet_2": {
+      "type": "text",
+      "value": "then get distracted by their own tool output"
+    },
+    "problem_bullet_3": {
+      "type": "text",
+      "value": "or get distracted by examples in the context"
+    },
+    "problem_bullet_4": {
+      "type": "text",
+      "value": "and soon start solving some other problem"
+    },
+    "solution_panel_title": {
+      "type": "text",
+      "value": "What we did instead"
+    },
+    "solution_bullet_1": {
+      "type": "text",
+      "value": "constrain the workflow with explicit state machines"
+    },
+    "solution_bullet_2": {
+      "type": "text",
+      "value": "force the processing steps to happen in a fixed order"
+    },
+    "solution_bullet_3": {
+      "type": "text",
+      "value": "use things like LangGraph to keep the model on rails"
+    },
+    "footnote": {
+      "type": "text",
+      "value": "Technical problem: not enough long-horizon reliability"
+    }
+  }
+}

@@ -8,11 +8,13 @@
   "scripts": {
     "build": "pnpm -r build",
     "dev": "pnpm --filter @presentation-workbench/web dev",
+    "dev:server": "pnpm --filter @presentation-workbench/server dev",
     "start": "pnpm --filter @presentation-workbench/server start",
     "typecheck": "pnpm -r typecheck"
   },
   "devDependencies": {
     "@types/node": "^24.3.0",
+    "tsx": "^4.20.5",
     "typescript": "^5.9.2"
   }
 }

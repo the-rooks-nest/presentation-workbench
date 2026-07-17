@@ -4,6 +4,12 @@ async function loadManifest() {
   return response.json();
 }
 
+async function loadSlideData(slideId) {
+  const response = await fetch(`slides/${slideId}.json`, { cache: 'no-store' });
+  if (!response.ok) throw new Error(`Could not load slides/${slideId}.json`);
+  return response.json();
+}
+
 function renderHtmlShortcut(value) {
   return value.replace(/<b>/g, '<span class="accent">').replace(/<\/b>/g, '</span>');
 }
@@ -35,7 +41,7 @@ function bindValue(element, mode, key, context) {
 
 function applyBindings(slide, manifest) {
   const allSlides = manifest.slides ?? [];
-  const slideIndex = allSlides.findIndex((entry) => entry.id === slide.id);
+  const slideIndex = allSlides.findIndex((entry) => entry === slide.id);
   const today = new Date();
   const magic = {
     slide_id: slide.id,
@@ -171,8 +177,10 @@ function installInspector(slideId, slide, magic) {
     <div class="pw-title"></div>
     <label>Add annotation</label>
     <input type="text" placeholder="Press Return to send annotation" />
-    <label>Modify content</label>
-    <textarea placeholder="Manifest-backed content appears here"></textarea>
+    <div class="pw-content-editor">
+      <label>Modify content</label>
+      <textarea placeholder="Slide-data-backed content appears here"></textarea>
+    </div>
     <div class="pw-actions" style="margin-top:8px;">
       <button data-action="submit">Submit</button>
     </div>
@@ -180,6 +188,7 @@ function installInspector(slideId, slide, magic) {
   document.body.appendChild(clickMenu);
 
   const annotationInput = clickMenu.querySelector('input');
+  const contentEditor = clickMenu.querySelector('.pw-content-editor');
   const contentInput = clickMenu.querySelector('textarea');
   let currentElement = null;
   let currentBindingElement = null;
@@ -260,6 +269,12 @@ function installInspector(slideId, slide, magic) {
     }
   }
 
+  function hideInspectorUi() {
+    hoverFrame.style.display = 'none';
+    hoverLabel.style.display = 'none';
+    clickMenu.style.display = 'none';
+  }
+
   async function persistVariable(value) {
     if (!currentVariableKey) return;
     const response = await fetch(`${window.location.origin}/api/update-slide-variable`, {
@@ -293,7 +308,7 @@ function installInspector(slideId, slide, magic) {
       const value = contentInput.value;
       try {
         await persistVariable(value);
-        hoverLabel.textContent = `${currentId} — manifest updated; reloading`;
+        hoverLabel.textContent = `${currentId} — slide data updated; reloading`;
         window.setTimeout(() => window.location.reload(), 120);
       } catch {
         hoverLabel.textContent = `${currentId} — failed to update manifest`;
@@ -308,7 +323,13 @@ function installInspector(slideId, slide, magic) {
   });
 
   contentInput.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      hideInspectorUi();
+      return;
+    }
     if (event.key !== 'Enter') return;
+    if (event.shiftKey) return;
     event.preventDefault();
     void submitInspectorChanges();
   });
@@ -335,6 +356,11 @@ function installInspector(slideId, slide, magic) {
     hoverLabel.style.display = 'none';
   }, true);
 
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    hideInspectorUi();
+  }, true);
+
   document.addEventListener('click', (event) => {
     if (event.target instanceof Element && clickMenu.contains(event.target)) {
       return;
@@ -352,23 +378,23 @@ function installInspector(slideId, slide, magic) {
     currentId = element.getAttribute('id') ?? null;
 
     const editable = getEditableBinding(element);
-    currentBindingElement = editable;
-    currentVariableKey = editable?.getAttribute('data-variable-key') ?? null;
-    currentVariableMode = editable?.getAttribute('data-variable-mode') ?? null;
+    const isDirectlyEditable = editable === element;
+    currentBindingElement = isDirectlyEditable ? editable : null;
+    currentVariableKey = isDirectlyEditable ? editable?.getAttribute('data-variable-key') ?? null : null;
+    currentVariableMode = isDirectlyEditable ? editable?.getAttribute('data-variable-mode') ?? null : null;
     pendingPersistValue = null;
 
     clickMenu.querySelector('.pw-title').textContent = currentId ?? '';
     annotationInput.value = '';
 
     if (currentVariableKey && slide.variables?.[currentVariableKey]) {
+      contentEditor.style.display = 'block';
       contentInput.disabled = false;
       contentInput.value = slide.variables[currentVariableKey].value;
-    } else if (element.tagName === 'IMG') {
-      contentInput.disabled = true;
-      contentInput.value = element.getAttribute('src') ?? '';
     } else {
+      contentEditor.style.display = 'none';
       contentInput.disabled = true;
-      contentInput.value = element.textContent?.trim() ?? '';
+      contentInput.value = '';
     }
 
     clickMenu.style.display = 'block';
@@ -392,9 +418,9 @@ async function main() {
   if (!slideId) return;
 
   const manifest = await loadManifest();
-  const slide = (manifest.slides ?? []).find((entry) => entry.id === slideId);
-  if (!slide) throw new Error(`Slide ${slideId} not found in manifest`);
+  if (!(manifest.slides ?? []).includes(slideId)) throw new Error(`Slide ${slideId} not found in manifest`);
 
+  const slide = await loadSlideData(slideId);
   const magic = applyBindings(slide, manifest);
   installInspector(slideId, slide, magic);
 }

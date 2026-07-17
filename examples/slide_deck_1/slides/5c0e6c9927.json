@@ -1,0 +1,45 @@
+{
+  "id": "5c0e6c9927",
+  "variables": {
+    "card_1_body": {
+      "type": "html",
+      "value": "What an <b>agent really is</b>. (It’s actually pretty simple.)"
+    },
+    "card_2_body": {
+      "type": "html",
+      "value": "Why English is now <b>the language</b> for AI software."
+    },
+    "card_3_body": {
+      "type": "html",
+      "value": "How to incrementally build AI products that actually work."
+    },
+    "topbar_left": {
+      "type": "text",
+      "value": "What you’ll learn"
+    },
+    "topbar_center": {
+      "type": "text",
+      "value": "Intro"
+    },
+    "kicker": {
+      "type": "text",
+      "value": "What you’ll learn"
+    },
+    "card_1_number": {
+      "type": "text",
+      "value": "01"
+    },
+    "card_2_number": {
+      "type": "text",
+      "value": "02"
+    },
+    "card_3_number": {
+      "type": "text",
+      "value": "03"
+    },
+    "footnote": {
+      "type": "text",
+      "value": "What · Why · How"
+    }
+  }
+}

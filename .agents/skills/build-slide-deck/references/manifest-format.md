@@ -1,6 +1,6 @@
 # Manifest format
 
-Decks use a single `manifest.json` as the source of truth for content.
+Decks use `manifest.json` for deck-level metadata and slide ordering, plus one `slides/<id>.json` file per slide for slide-specific content.
 
 ## Deck-level shape
 
@@ -11,11 +11,11 @@ Decks use a single `manifest.json` as the source of truth for content.
   "slideSize": { "width": 1920, "height": 1080 },
   "styles": "styles.css",
   "assetsDir": "assets",
-  "slides": []
+  "slides": ["54fd670ea4", "e12ab4490c"]
 }
 ```
 
-## Slide-level shape
+## Per-slide JSON shape (`slides/<id>.json`)
 
 ```json
 {
@@ -44,9 +44,10 @@ Decks use a single `manifest.json` as the source of truth for content.
 ## Rules
 
 - Slide IDs are exactly **10 lowercase hex characters**.
-- There is no `file` key. The slide file path is always:
+- There is no `file` key. The slide file paths are always:
   - `slides/<id>.html`
-- Every visible text fragment should correspond to manifest data.
-- Every image location should correspond to manifest data.
+  - `slides/<id>.json`
+- Every visible text fragment should correspond to per-slide JSON data.
+- Every image location should correspond to per-slide JSON data.
 - Rich text may use `type: html`.
 - Inline `<b>...</b>` is treated as a semantic shortcut for accent styling in the runtime.

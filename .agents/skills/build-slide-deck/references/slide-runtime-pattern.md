@@ -8,8 +8,9 @@ Each slide file is a normal HTML file that also acts as a template.
 <meta name="slide-id" content="54fd670ea4" />
 <base href="../" />
 <link rel="stylesheet" href="styles.css" />
-<script src="slide-runtime.js" defer></script>
 ```
+
+The workbench server injects the slide runtime script when it serves the slide.
 
 ## Binding examples
 
@@ -37,6 +38,11 @@ async function loadManifest() {
   return response.json()
 }
 
+async function loadSlideData(slideId) {
+  const response = await fetch(`slides/${slideId}.json`, { cache: 'no-store' })
+  return response.json()
+}
+
 function renderHtmlShortcut(value) {
   return value.replace(/<b>/g, '<span class="accent">').replace(/<\/b>/g, '</span>')
 }
@@ -45,6 +51,7 @@ function renderHtmlShortcut(value) {
 The runtime then:
 
 1. loads `manifest.json`
-2. finds the slide by `slide-id`
-3. computes magic variables
-4. fills `data-bind`, `data-bind-src`, and `data-bind-alt`
+2. checks that the slide id is present in the manifest ordering
+3. loads `slides/<id>.json`
+4. computes magic variables
+5. fills `data-bind`, `data-bind-src`, and `data-bind-alt`

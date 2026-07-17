@@ -1,0 +1,49 @@
+{
+  "id": "84537a0f90",
+  "variables": {
+    "topbar_left": {
+      "type": "text",
+      "value": "2023 anatomy"
+    },
+    "topbar_center": {
+      "type": "text",
+      "value": "Overview"
+    },
+    "kicker": {
+      "type": "text",
+      "value": "defining an agent"
+    },
+    "title": {
+      "type": "html",
+      "value": "In 2023, an AI agent was just an <b>LLM wrapped in loops</b>."
+    },
+    "bullet_1": {
+      "type": "html",
+      "value": "On the inside was an <b>LLM</b>: text in -&gt; text out."
+    },
+    "bullet_2": {
+      "type": "html",
+      "value": "Add an outer user loop and <b>now it’s a chat bot</b>. It listens and speaks."
+    },
+    "bullet_3": {
+      "type": "html",
+      "value": "Add an inner tools loop and <b>now it’s an agent</b>. It can see and interact with the world."
+    },
+    "code_example": {
+      "type": "text",
+      "value": "messages = []\nwhile True:\n    messages.append(input(\"user&gt;\"))\n    while True:\n        resp = llm(messages)\n        print(resp)\n        messages.append(resp)\n        if resp.has_tool_usage():\n            messages.append(\n                execute(resp.tool_name, resp.tool_args)\n            )\n        else:\n            break"
+    },
+    "footnote": {
+      "type": "text",
+      "value": "Start with the model. Then add loops."
+    },
+    "diagram_image_src": {
+      "type": "text",
+      "value": "assets/tool_agent.png"
+    },
+    "diagram_image_alt": {
+      "type": "text",
+      "value": "Tool agent"
+    }
+  }
+}

@@ -16,9 +16,9 @@ These values are computed at render time by the slide runtime.
 <span>№<span data-bind="magic:slide_number"></span> / <span data-bind="magic:slide_count"></span></span>
 ```
 
-## Token interpolation inside manifest values
+## Token interpolation inside slide-data values
 
-Manifest values may reference magic variables with token syntax:
+Values in `slides/<id>.json` may reference magic variables with token syntax:
 
 ```json
 {

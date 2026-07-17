@@ -1,14 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 
-type SlideVariable = { type: 'text' | 'html'; value: string };
-type SlideEntry = { id: string; title?: string; variables?: Record<string, SlideVariable> };
 type DeckManifest = {
   name: string;
   deckDate?: string;
   styles: string;
   assetsDir: string;
   slideSize: { width: number; height: number };
-  slides: SlideEntry[];
+  slides: string[];
 };
 
 type DeckResponse = {
@@ -100,11 +98,11 @@ function App() {
     return () => window.removeEventListener('message', handleMessage);
   }, []);
 
-  const currentSlide = deck?.manifest.slides[selectedSlideIndex] ?? null;
+  const currentSlideId = deck?.manifest.slides[selectedSlideIndex] ?? null;
   const currentSlideUrl = useMemo(() => {
-    if (!deck || !currentSlide) return null;
-    return `/deck/${deck.deckId}/slides/${currentSlide.id}.html`;
-  }, [deck, currentSlide]);
+    if (!deck || !currentSlideId) return null;
+    return `/deck/${deck.deckId}/slides/${currentSlideId}.html`;
+  }, [deck, currentSlideId]);
 
   function ensurePopupWindow() {
     if (popupRef.current && !popupRef.current.closed) return popupRef.current;
@@ -284,14 +282,14 @@ function App() {
           <section className="slide-list card">
             <div className="eyebrow">Slides</div>
             <div className="slide-buttons">
-              {deck.manifest.slides.map((slide, index) => (
+              {deck.manifest.slides.map((slideId, index) => (
                 <button
-                  key={slide.id}
+                  key={slideId}
                   className={`slide-button ${index === selectedSlideIndex ? 'active' : ''}`}
                   onClick={() => setSelectedSlideIndex(index)}
                 >
                   <span>Slide {index + 1}</span>
-                  <small>{slide.id}.html</small>
+                  <small>{slideId}.html</small>
                 </button>
               ))}
             </div>

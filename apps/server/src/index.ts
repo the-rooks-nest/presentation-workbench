@@ -10,12 +10,13 @@ import { PDFDocument } from 'pdf-lib';
 import PptxGenJS from 'pptxgenjs';
 import puppeteer from 'puppeteer-core';
 import { z } from 'zod';
-import { isDeckDirectory, readDeckManifest, resolveDeckFilePath } from '@presentation-workbench/deck-core';
+import { isDeckDirectory, readDeckManifest, readSlideData, resolveDeckFilePath } from '@presentation-workbench/deck-core';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const repoRoot = path.resolve(__dirname, '../../..');
 const webDistDir = path.resolve(repoRoot, 'apps/web/dist');
+const slideRuntimePath = path.resolve(repoRoot, 'apps/server/runtime/slide-runtime.js');
 const exampleDeckPath = path.resolve(repoRoot, 'examples/slide_deck_1');
 
 const defaultPort = Number(process.env.PORT ?? 4312);
@@ -183,6 +184,8 @@ function contentTypeForFile(filePath: string): string {
       return 'text/css; charset=utf-8';
     case '.js':
       return 'text/javascript; charset=utf-8';
+    case '.json':
+      return 'application/json; charset=utf-8';
     case '.png':
       return 'image/png';
     case '.jpg':
@@ -214,6 +217,13 @@ async function sendDeckFile(deckId: string, relativePath: string, reply: Fastify
   }
 }
 
+function injectSlideRuntimeIntoHtml(html: string) {
+  const $ = loadHtml(html);
+  $('script[src="slide-runtime.js"], script[src="/slide-runtime.js"], script[src="../slide-runtime.js"]').remove();
+  $('head').append('<script defer src="/slide-runtime.js"></script>');
+  return $.html();
+}
+
 app.get('/deck/:deckId/styles.css', async (request, reply) => {
   const { deckId } = z.object({ deckId: z.string().min(1) }).parse(request.params);
   return sendDeckFile(deckId, 'styles.css', reply, request);
@@ -224,9 +234,14 @@ app.get('/deck/:deckId/manifest.json', async (request, reply) => {
   return sendDeckFile(deckId, 'manifest.json', reply, request);
 });
 
-app.get('/deck/:deckId/slide-runtime.js', async (request, reply) => {
-  const { deckId } = z.object({ deckId: z.string().min(1) }).parse(request.params);
-  return sendDeckFile(deckId, 'slide-runtime.js', reply, request);
+app.get('/slide-runtime.js', async (_request, reply) => {
+  const fileBuffer = await fs.readFile(slideRuntimePath);
+  return reply.type('text/javascript; charset=utf-8').send(fileBuffer);
+});
+
+app.get('/deck/:deckId/slide-runtime.js', async (_request, reply) => {
+  const fileBuffer = await fs.readFile(slideRuntimePath);
+  return reply.type('text/javascript; charset=utf-8').send(fileBuffer);
 });
 
 app.get('/deck/:deckId/assets/:assetName', async (request, reply) => {
@@ -236,7 +251,23 @@ app.get('/deck/:deckId/assets/:assetName', async (request, reply) => {
 
 app.get('/deck/:deckId/slides/:slideName', async (request, reply) => {
   const { deckId, slideName } = z.object({ deckId: z.string().min(1), slideName: z.string().min(1) }).parse(request.params);
-  return sendDeckFile(deckId, `slides/${slideName}`, reply, request);
+
+  if (!slideName.toLowerCase().endsWith('.html')) {
+    return sendDeckFile(deckId, `slides/${slideName}`, reply, request);
+  }
+
+  try {
+    const deckPath = deckPathFromId(deckId);
+    if (!deckPath) {
+      return reply.code(404).send({ error: 'Deck not found.' });
+    }
+    const absoluteFilePath = resolveDeckFilePath(deckPath, `slides/${slideName}`);
+    const html = await fs.readFile(absoluteFilePath, 'utf8');
+    return reply.type('text/html; charset=utf-8').send(injectSlideRuntimeIntoHtml(html));
+  } catch (error) {
+    request.log.error(error);
+    return reply.code(404).send({ error: 'Deck file not found.' });
+  }
 });
 
 app.post('/api/update-slide-variable', async (request, reply) => {
@@ -248,16 +279,18 @@ app.post('/api/update-slide-variable', async (request, reply) => {
   }
 
   try {
-    const manifestPath = path.join(deckPath, 'manifest.json');
-    const manifest = JSON.parse(await fs.readFile(manifestPath, 'utf8'));
-    const slide = (manifest.slides ?? []).find((entry: { id: string; variables?: Record<string, { type: string; value: string }> }) => entry.id === slideId);
+    const slideDataPath = path.join(deckPath, 'slides', `${slideId}.json`);
+    const slideData = JSON.parse(await fs.readFile(slideDataPath, 'utf8')) as {
+      id: string;
+      variables?: Record<string, { type: string; value: string }>;
+    };
 
-    if (!slide || !slide.variables || !slide.variables[variableKey]) {
+    if (!slideData.variables || !slideData.variables[variableKey]) {
       return reply.code(404).send({ error: 'Slide variable not found.' });
     }
 
-    slide.variables[variableKey].value = value;
-    await fs.writeFile(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`, 'utf8');
+    slideData.variables[variableKey].value = value;
+    await fs.writeFile(slideDataPath, `${JSON.stringify(slideData, null, 2)}\n`, 'utf8');
     return { ok: true };
   } catch (error) {
     request.log.error(error);
@@ -298,8 +331,9 @@ app.post('/api/render-deck', async (request, reply) => {
     const renderedSections: string[] = [];
     let svgDefs = '';
 
-    for (const [index, slide] of manifest.slides.entries()) {
-      const slidePath = resolveDeckFilePath(deckPath, `slides/${slide.id}.html`);
+    for (const [index, slideId] of manifest.slides.entries()) {
+      const slidePath = resolveDeckFilePath(deckPath, `slides/${slideId}.html`);
+      const slide = await readSlideData(deckPath, slideId);
       const slideHtml = await fs.readFile(slidePath, 'utf8');
       const $ = loadHtml(slideHtml);
       const magic = {
@@ -351,7 +385,7 @@ app.post('/api/render-deck', async (request, reply) => {
         $(element).removeAttr('data-bind-alt');
       });
 
-      $('meta[name="slide-id"], script[src="slide-runtime.js"], base').remove();
+      $('meta[name="slide-id"], script[src="slide-runtime.js"], script[src="/slide-runtime.js"], base').remove();
       const section = $('section.slide').first();
       section.attr('data-slide-id', slide.id);
       if (index === 0) {
@@ -410,13 +444,13 @@ app.post('/api/render-deck', async (request, reply) => {
       const tempImageDir = path.join(deckPath, '.render-cache');
       await fs.mkdir(tempImageDir, { recursive: true });
 
-      for (const slide of manifest.slides) {
+      for (const slideId of manifest.slides) {
         const page = await browser.newPage();
         await page.setViewport({ width: 1920, height: 1080, deviceScaleFactor: 1 });
-        await page.goto(`${serverOrigin}/deck/${deckId}/slides/${slide.id}.html`, { waitUntil: 'networkidle0' });
+        await page.goto(`${serverOrigin}/deck/${deckId}/slides/${slideId}.html`, { waitUntil: 'networkidle0' });
         const screenshot = await page.screenshot({ type: 'png' }) as Buffer;
         screenshotBuffers.push(screenshot);
-        const screenshotPath = path.join(tempImageDir, `${slide.id}.png`);
+        const screenshotPath = path.join(tempImageDir, `${slideId}.png`);
         await fs.writeFile(screenshotPath, screenshot);
         screenshotPaths.push(screenshotPath);
         await page.close();

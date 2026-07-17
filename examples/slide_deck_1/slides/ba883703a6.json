@@ -1,0 +1,49 @@
+{
+  "id": "ba883703a6",
+  "variables": {
+    "topbar_left": {
+      "type": "text",
+      "value": "2023 anatomy"
+    },
+    "topbar_center": {
+      "type": "text",
+      "value": "Overview"
+    },
+    "kicker": {
+      "type": "text",
+      "value": "defining an agent"
+    },
+    "title": {
+      "type": "html",
+      "value": "dIn 2023, an AI agent was just an <b>LLM wrapped in loops</b>."
+    },
+    "bullet_1": {
+      "type": "html",
+      "value": "On the inside was an <b>LdldlLM</b>: text in -&gt; text out."
+    },
+    "bullet_2": {
+      "type": "html",
+      "value": "Adddd an outer user loop and <b>now it’s a chat bot</b>. It listens and \nspeaks."
+    },
+    "bullet_3": {
+      "type": "html",
+      "value": "Add an inner tools loop and <b>now it’s an agent</b>. It can see and interact with the world."
+    },
+    "code_example": {
+      "type": "text",
+      "value": "mdessgages = []\nwhile True:\n    messages.append(input(\"user&gt;\"))\n    resp = llm(messages)\n    print(resp)\n    messages.append(resp)"
+    },
+    "footnote": {
+      "type": "text",
+      "value": "Start with the moddel. Then add loops."
+    },
+    "diagram_image_src": {
+      "type": "text",
+      "value": "assets/chatbot_agent.png"
+    },
+    "diagram_image_alt": {
+      "type": "text",
+      "value": "Chatbot agent"
+    }
+  }
+}

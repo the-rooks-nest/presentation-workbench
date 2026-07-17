@@ -1,0 +1,61 @@
+{
+  "id": "d88f278667",
+  "variables": {
+    "event_line": {
+      "type": "text",
+      "value": "O’Reilly · Zero to Agent · {{deck_date}}"
+    },
+    "frame_label": {
+      "type": "text",
+      "value": "Opening frame"
+    },
+    "kicker": {
+      "type": "text",
+      "value": "Opening thesis"
+    },
+    "title": {
+      "type": "html",
+      "value": "English is the<br><b>language</b><br>of AI software."
+    },
+    "card_brand": {
+      "type": "text",
+      "value": "O’Reilly"
+    },
+    "card_chip": {
+      "type": "text",
+      "value": "Zero to Agent"
+    },
+    "speaker_name": {
+      "type": "text",
+      "value": "John Berryman"
+    },
+    "speaker_org": {
+      "type": "text",
+      "value": "Arcturus Labs"
+    },
+    "org_line": {
+      "type": "text",
+      "value": "AI product consulting · applied agent systems"
+    },
+    "footnote": {
+      "type": "text",
+      "value": "Talk thesis first. Everything else follows from it."
+    },
+    "speaker_photo_src": {
+      "type": "text",
+      "value": "assets/john_berryman_face.jpg"
+    },
+    "speaker_photo_alt": {
+      "type": "text",
+      "value": "John Berryman"
+    },
+    "org_logo_src": {
+      "type": "text",
+      "value": "assets/arcturus_logo.png"
+    },
+    "org_logo_alt": {
+      "type": "text",
+      "value": "Arcturus Labs logo"
+    }
+  }
+}

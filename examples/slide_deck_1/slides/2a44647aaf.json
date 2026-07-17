@@ -1,0 +1,49 @@
+{
+  "id": "2a44647aaf",
+  "variables": {
+    "topbar_left": {
+      "type": "text",
+      "value": "2023 anatomy"
+    },
+    "topbar_center": {
+      "type": "text",
+      "value": "Overview"
+    },
+    "kicker": {
+      "type": "text",
+      "value": "defining an agent"
+    },
+    "title": {
+      "type": "html",
+      "value": "In 2023, an AI agent was just an <b>LLM wrapped in loops</b>."
+    },
+    "bullet_1": {
+      "type": "html",
+      "value": "On the inside was an <b>LLM</b>: text in -&gt; text out."
+    },
+    "bullet_2": {
+      "type": "html",
+      "value": "Add an outer user loop and <b>now it’s a chat bot</b>. It listens and speaks."
+    },
+    "bullet_3": {
+      "type": "html",
+      "value": "Add an inner tools loop and <b>now it’s an agent</b>. It can see and interact with the world."
+    },
+    "code_example": {
+      "type": "text",
+      "value": "resp = llm(\"ol' macdonald had a \")\nprint(resp)\n&gt;&gt;&gt; farm, E-I-E-I-O"
+    },
+    "footnote": {
+      "type": "text",
+      "value": "Start with the model. Then add loops."
+    },
+    "diagram_image_src": {
+      "type": "text",
+      "value": "assets/llm_core.png"
+    },
+    "diagram_image_alt": {
+      "type": "text",
+      "value": "LLM core agent"
+    }
+  }
+}

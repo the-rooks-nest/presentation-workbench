@@ -2,15 +2,17 @@ import path from 'node:path';
 import { promises as fs } from 'node:fs';
 import { z } from 'zod';
 
+export const slideIdSchema = z.string().regex(/^[0-9a-f]{10}$/);
+
 export const slideVariableSchema = z.object({
   type: z.enum(['text', 'html']),
   value: z.string(),
 });
 
-export const slideEntrySchema = z.object({
-  id: z.string().regex(/^[0-9a-f]{10}$/),
+export const slideDataSchema = z.object({
+  id: slideIdSchema,
   title: z.string().optional(),
-  variables: z.record(z.string(), slideVariableSchema).optional(),
+  variables: z.record(z.string(), slideVariableSchema).default({}),
 });
 
 export const deckManifestSchema = z.object({
@@ -23,10 +25,11 @@ export const deckManifestSchema = z.object({
   }).default({ width: 1920, height: 1080 }),
   styles: z.string().min(1),
   assetsDir: z.string().min(1).default('assets'),
-  slides: z.array(slideEntrySchema).min(1),
+  slides: z.array(slideIdSchema).min(1),
 });
 
-export type SlideEntry = z.infer<typeof slideEntrySchema>;
+export type SlideVariable = z.infer<typeof slideVariableSchema>;
+export type SlideData = z.infer<typeof slideDataSchema>;
 export type DeckManifest = z.infer<typeof deckManifestSchema>;
 
 export type LoadedDeck = {
@@ -47,9 +50,23 @@ export async function readDeckManifest(deckPath: string): Promise<LoadedDeck> {
   };
 }
 
+export async function readSlideData(deckPath: string, slideId: string): Promise<SlideData> {
+  const slidePath = path.join(deckPath, 'slides', `${slideId}.json`);
+  const slideText = await fs.readFile(slidePath, 'utf8');
+  const slideJson = JSON.parse(slideText);
+  const slideData = slideDataSchema.parse(slideJson);
+
+  if (slideData.id !== slideId) {
+    throw new Error(`Slide JSON id mismatch for ${slideId}.`);
+  }
+
+  return slideData;
+}
+
 export async function isDeckDirectory(dirPath: string): Promise<boolean> {
   try {
-    await readDeckManifest(dirPath);
+    const { manifest } = await readDeckManifest(dirPath);
+    await Promise.all(manifest.slides.map((slideId) => readSlideData(dirPath, slideId)));
     return true;
   } catch {
     return false;
@@ -67,4 +84,3 @@ export function resolveDeckFilePath(deckPath: string, relativeFilePath: string):
 
   return resolved;
 }
-
