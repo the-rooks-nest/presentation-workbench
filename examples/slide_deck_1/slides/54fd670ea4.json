@@ -1,0 +1,65 @@
+{
+  "id": "54fd670ea4",
+  "variables": {
+    "closing_statement": {
+      "type": "html",
+      "value": "This is why <b>English</b> is the<br>language of <b>AI Software.</b>"
+    },
+    "topbar_left": {
+      "type": "text",
+      "value": "Demo"
+    },
+    "topbar_center": {
+      "type": "text",
+      "value": "Code tour"
+    },
+    "kicker": {
+      "type": "text",
+      "value": "Then let’s open it up"
+    },
+    "title": {
+      "type": "html",
+      "value": "Let’s take a code tour of the<br><b>AI application reviewer.</b>"
+    },
+    "left_panel_title": {
+      "type": "text",
+      "value": "Iterative implementation"
+    },
+    "left_item_1": {
+      "type": "html",
+      "value": "<a class=\"link\" href=\"https://github.com/arcturus-labs/talk--agents-are-the-core/blob/88d28b473bdc5a138719051d89773bf0a06ce13e/backend/app/services/ai_reviewer.py#L130-L152\">Start by attaching the mock agent to the UI</a>"
+    },
+    "left_item_2": {
+      "type": "html",
+      "value": "<a class=\"link\" href=\"https://github.com/arcturus-labs/talk--agents-are-the-core/blob/88d28b473bdc5a138719051d89773bf0a06ce13e/backend/app/services/ai_reviewer.py#L154-L192\">Then give it a real agent implementation but don't worry about \"smarts\"</a>"
+    },
+    "left_item_3": {
+      "type": "html",
+      "value": "<a class=\"link\" href=\"https://github.com/arcturus-labs/talk--agents-are-the-core/blob/88d28b473bdc5a138719051d89773bf0a06ce13e/backend/app/services/ai_reviewer.py#L89-L103\">Notice how modular agents are at this point – model, output schema, capabilities, instructions</a> – the <b>output schema</b> is really important for enforcing agent behavior."
+    },
+    "left_item_4": {
+      "type": "html",
+      "value": "<a class=\"link\" href=\"https://github.com/arcturus-labs/talk--agents-are-the-core/blob/88d28b473bdc5a138719051d89773bf0a06ce13e/backend/app/services/ai_reviewer.py#L105-L128\">It's also easy to add custom tools.</a>"
+    },
+    "right_panel_title": {
+      "type": "text",
+      "value": "Make your agent smarter"
+    },
+    "right_item_1": {
+      "type": "html",
+      "value": "<a class=\"link\" href=\"https://github.com/arcturus-labs/talk--agents-are-the-core/blob/88d28b473bdc5a138719051d89773bf0a06ce13e/skills/screen-candidate/SKILL.md\">Agent skills is how to make your agent smarter</a>"
+    },
+    "right_item_2": {
+      "type": "html",
+      "value": "<a class=\"link\" href=\"https://github.com/arcturus-labs/talk--agents-are-the-core/blob/88d28b473bdc5a138719051d89773bf0a06ce13e/skills/screen-candidate/SKILL.md#screening-flow\">Notice that we provide the workflow as a set of steps</a> – this makes it easier to understand and debug what the agent is doing."
+    },
+    "right_item_3": {
+      "type": "html",
+      "value": "<a class=\"link\" href=\"https://github.com/arcturus-labs/talk--agents-are-the-core/blob/88d28b473bdc5a138719051d89773bf0a06ce13e/skills/screen-candidate/SKILL.md#your-output\">We also clearly define the output of the agent.</a> This helps make its execution stable."
+    },
+    "right_item_4": {
+      "type": "html",
+      "value": "<a class=\"link\" href=\"https://github.com/arcturus-labs/talk--agents-are-the-core/blob/88d28b473bdc5a138719051d89773bf0a06ce13e/skills/screen-candidate/references/internal-notes-checklist.md\">Another trick: make it fill out checklists.</a> Even have them write them to file. This helps the agent stay on track."
+    }
+  }
+}

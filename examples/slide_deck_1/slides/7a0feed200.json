@@ -1,0 +1,45 @@
+{
+  "id": "7a0feed200",
+  "variables": {
+    "challenge_callout": {
+      "type": "html",
+      "value": "Research is <b>hard.</b>"
+    },
+    "topbar_left": {
+      "type": "text",
+      "value": "Demo"
+    },
+    "topbar_center": {
+      "type": "text",
+      "value": "App intro"
+    },
+    "kicker": {
+      "type": "text",
+      "value": "So we’ve come to the demo"
+    },
+    "title": {
+      "type": "html",
+      "value": "Let’s build a <b>job application review app</b>."
+    },
+    "footnote": {
+      "type": "text",
+      "value": "Applications flow in. Reviewers work them down."
+    },
+    "queue_image_src": {
+      "type": "text",
+      "value": "assets/review_queue.png"
+    },
+    "queue_image_alt": {
+      "type": "text",
+      "value": "Review queue"
+    },
+    "review_image_src": {
+      "type": "text",
+      "value": "assets/review_page.png"
+    },
+    "review_image_alt": {
+      "type": "text",
+      "value": "Review page"
+    }
+  }
+}

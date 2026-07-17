@@ -1,90 +1,78 @@
 # presentation-workbench
 
-Agent-oriented slide deck workbench for a **manifest-driven HTML deck format**.
+A local slide-deck workbench for **HTML slides + JSON data**.
 
-It does three main things:
+It is designed for a human + agent workflow:
 
-1. **Loads a local deck directory** from disk
-2. **Opens individual slides in their own browser tab** with a small runtime/inspector
-3. **Exports the deck** to `slides.html`, `slides.pdf`, and `slides.pptx`
+- slides are regular files on disk
+- content is data-bound from JSON into HTML
+- the app opens slides in a real browser tab
+- a small injected runtime adds the **inspector** for editing and annotation
+- exports are generated as `slides.html`, `slides.pdf`, and `slides.pptx`
 
-The repo is a small pnpm monorepo with a React frontend, a Fastify backend, and a shared deck schema package.
+---
 
-## What this repo is for
+## 1. What the app feels like from a user perspective
 
-This is not a generic PowerPoint editor.
+There are two UI surfaces:
 
-It is a workbench for an agent-friendly slide format where:
+### A. Control panel (`apps/web`)
+This is the main app window.
 
-- a deck has one `manifest.json`
-- each slide is its own HTML file plus its own JSON data file
-- deck-level metadata and slide ordering live in the manifest
-- slide-specific content lives in `slides/<id>.json`
-- slide HTML binds to that content with `data-bind`, `data-bind-src`, and `data-bind-alt`
-- a lightweight runtime fills in variables and enables annotation/edit interactions
+The user can:
+- open a deck from a filesystem path
+- see deck metadata and slide ordering
+- choose a slide
+- open that slide in a separate tab/popup
+- receive annotations back from the slide tab
+- trigger export/render
 
-The working assumption is: **agents should be able to read, edit, and generate decks as files**.
+### B. Slide page (`/deck/:deckId/slides/:slideId.html`)
+This is the actual slide document.
 
-## Current architecture
+When a slide opens:
+- it looks like a standalone slide HTML page
+- the server injects the shared slide runtime into that page
+- the runtime fills in bound content from the slide JSON
+- clicking slide elements opens the **inspector**
+
+The inspector currently supports:
+- annotations
+- editing slide-data-backed content
+- editing element CSS style overrides
+- undo/redo across inspector draft changes
+
+Important UX idea:
+**the slide is not rendered inside an iframe.** It runs as its own document so slide CSS and runtime behavior stay simple.
+
+---
+
+## 2. Mental model of the codebase
+
+This repo is a small pnpm monorepo:
 
 ```text
 apps/web            React control panel
-apps/server         Fastify API + deck file server + export pipeline
-packages/deck-core  shared manifest schema / loaders / path safety helpers
+apps/server         Fastify API + deck file serving + runtime injection + export
+packages/deck-core  shared deck schema/loaders/path helpers
 examples/slide_deck_1
-                    canonical example deck
-.agents/skills      local agent skills for deck creation workflows
+                    reference deck
+.agents/skills      local agent workflow docs/skills
 docs/               architecture notes
 ```
 
-## Technology choices
+A good way to think about it is in **4 layers**:
 
-### Workspace / language
+1. **Storage layer** — deck files on disk
+2. **Service/API layer** — Fastify loads, validates, updates, and renders decks
+3. **Slide runtime layer** — JS injected into live slide pages
+4. **Workbench UI layer** — React control panel
 
-- **pnpm workspace**
-- **TypeScript** everywhere in app code
-- **Node.js 24+**
+---
 
-### Frontend (`apps/web`)
+## 3. Storage layer: what lives on disk
 
-- **React 19**
-- **Vite**
-- local component state only; no router/state library yet
-- custom CSS for the app shell
-
-### Backend (`apps/server`)
-
-- **Fastify 5**
-- **Zod** for request validation
-- **@fastify/static** for built frontend assets
-- **Cheerio** for server-side HTML manipulation during full-deck render
-- **puppeteer-core** for slide screenshots
-- **pdf-lib** for PDF assembly
-- **pptxgenjs** for PowerPoint export
-
-### Shared package (`packages/deck-core`)
-
-- **Zod** schema for the deck manifest
-- helpers for:
-  - reading and validating `manifest.json`
-  - checking whether a directory is a deck
-  - safely resolving files inside a deck directory
-
-### Slide runtime / slide authoring model
-
-Slides themselves currently use:
-
-- plain HTML files
-- shared `styles.css`
-- **Tailwind via CDN inside slide documents**
-- a small runtime script injected by the server when a slide is opened
-
-## Layered structure
-
-### 1. Deck format layer
-Defined by `packages/deck-core` and the example deck shape.
-
-Core contract:
+A deck looks like this:
 
 ```text
 slide_deck_x/
@@ -92,189 +80,362 @@ slide_deck_x/
   styles.css
   assets/
   slides/
-    <10-hex-id>.html
-    <10-hex-id>.json
+    <slide-id>.html
+    <slide-id>.json
 ```
 
-The manifest contains deck metadata plus an ordered array of 10-hex slide ids.
+### `manifest.json`
+This is **deck-level** data.
 
-Each `slides/<id>.json` file contains that slide's optional `variables` map with values of type:
+It stores things like:
+- deck title / metadata
+- ordered list of slide ids
 
+It does **not** store per-slide variable payloads anymore.
+
+### `slides/<id>.html`
+This is the slide template.
+
+It contains:
+- the actual HTML structure of the slide
+- stable DOM ids for important elements
+- binding attributes like `data-bind`, `data-bind-src`, `data-bind-alt`
+
+### `slides/<id>.json`
+This is the **per-slide data/state file**.
+
+It is the source of truth for slide-specific editable data.
+
+Today it can contain:
+- `variables` — bound content values
+- `style` — persisted style overrides by element id
+
+### `styles.css`
+Shared deck stylesheet used by slide pages and exported output.
+
+### `assets/`
+Images and other deck assets.
+
+---
+
+## 4. Data models
+
+## Deck manifest model
+At a high level:
+
+```json
+{
+  "title": "Deck title",
+  "slides": ["d88f278667", "ba883703a6"]
+}
+```
+
+Actual validation lives in:
+- `packages/deck-core/src/index.ts`
+
+## Per-slide JSON model
+At a high level:
+
+```json
+{
+  "variables": {
+    "title": { "type": "html", "value": "Hello" },
+    "subtitle": { "type": "text", "value": "World" },
+    "photo_src": { "type": "text", "value": "assets/me.png" }
+  },
+  "style": {
+    "d88f278667.title": {
+      "font-size": "120px",
+      "color": "#fff200"
+    }
+  }
+}
+```
+
+### Variable value types
+Current useful types are:
 - `text`
 - `html`
 
-### 2. Runtime slide layer
-Each slide is independently renderable HTML.
+The runtime also supports image-related bindings via HTML attributes like:
+- `data-bind-src`
+- `data-bind-alt`
 
-A slide typically contains:
+## Style model
+`style` is a map:
 
-- `<meta name="slide-id" ...>`
-- `<base href="../">`
-- `styles.css`
-- server-injected slide runtime
-- elements with stable ids like `d88f278667.title`
-- bindings like:
-  - `data-bind="text:kicker"`
-  - `data-bind="html:title"`
-  - `data-bind-src="speaker_photo_src"`
-  - `data-bind-alt="speaker_photo_alt"`
+```text
+style[elementId][cssProperty] = cssValue
+```
 
-The runtime:
+Important behavior:
+- only **actual overrides** are saved
+- default/computed CSS values are shown in the inspector for convenience
+- but they are **not** written to JSON unless the user changes them
+- if a user changes a value back to the original computed value, the override is removed again
 
-- loads `manifest.json`
-- verifies that the current slide id is in the manifest ordering
-- loads `slides/<id>.json`
-- interpolates variables into the DOM
-- supports magic values like slide number / slide count / deck title / deck date
-- installs an inspector overlay for selection, annotations, and slide-data-backed edits
+That keeps slide JSON clean.
 
-### 3. Workbench app layer
-The React app is a control surface.
+---
 
-It:
+## 5. Binding model inside slide HTML
 
-- asks the server for defaults
-- opens a deck by filesystem path
-- shows slide list + slide metadata
-- navigates selected slides
-- opens the active slide in a **separate popup/tab**, not an iframe
-- collects annotations sent back from the slide runtime
-- triggers export rendering
+Slide HTML uses declarative bindings.
 
-Important design choice: slides are opened in their own document context so they keep their own stylesheet/runtime behavior without iframe weirdness.
+Examples:
 
-### 4. Server / orchestration layer
-The Fastify server is the bridge between the filesystem, the browser UI, and export tooling.
+```html
+<h1 id="d88f278667.title" data-bind="html:title"></h1>
+<p id="d88f278667.kicker" data-bind="text:kicker"></p>
+<img id="d88f278667.photo" data-bind-src="speaker_photo_src" data-bind-alt="speaker_photo_alt" />
+```
 
-It:
+Meaning:
+- `data-bind="text:key"` → set `textContent`
+- `data-bind="html:key"` → set `innerHTML`
+- `data-bind-src="key"` → set image/file `src`
+- `data-bind-alt="key"` → set image `alt`
 
-- validates deck paths
-- assigns a stable `deckId` per absolute deck path
-- serves deck files through `/deck/:deckId/...`
-- updates `slides/<id>.json` when a slide edit is submitted
-- appends annotations to `annotationlog.txt`
-- renders combined outputs
+Stable element ids matter because they are used for:
+- inspector targeting
+- annotation targeting
+- persisted style overrides
 
-## Actual API surface
+---
 
-### General
+## 6. Runtime injection: how the slide becomes editable
 
+This is one of the most important parts of the app.
+
+### Base idea
+Slide HTML files are stored as mostly normal standalone HTML documents.
+They do **not** permanently own all editor logic.
+
+Instead, when the server serves a slide page, it injects the shared runtime from:
+
+```text
+apps/server/runtime/
+```
+
+Main entry:
+- `apps/server/runtime/slide-runtime.js`
+
+Related modules:
+- `api.js` — browser-side calls back to the server
+- `bindings.js` — applies slide variable bindings into the DOM
+- `overlay.js` — hover/selection UI
+- `inspector.js` — popup inspector UI
+- `style-editor.js` — style editing + undo/redo state
+
+### What happens when a slide loads
+1. server serves the slide HTML
+2. server injects the runtime script
+3. runtime loads deck manifest + current slide JSON
+4. runtime applies variable bindings into the DOM
+5. runtime applies persisted style overrides from slide JSON
+6. runtime enables hover/selection/inspector behavior
+
+### Why inject instead of baking it into every deck?
+Because the runtime is a **workbench feature**, not deck content.
+
+That gives us:
+- one shared implementation
+- easier upgrades
+- no deck-specific runtime drift
+- cleaner example decks
+
+---
+
+## 7. API/service layer
+
+The Fastify server is the bridge between:
+- disk
+- browser UI
+- live slide runtime
+- export pipeline
+
+Main responsibilities:
+- validate and open deck paths
+- assign a stable `deckId` for an absolute deck path
+- serve deck files under `/deck/:deckId/...`
+- inject runtime into served slide HTML
+- update per-slide JSON files
+- collect annotations
+- render exported output
+
+### Important routes
+
+#### General
 - `GET /api/health`
 - `GET /api/defaults`
 - `GET /api/browse`
 
-### Deck loading
-
+#### Deck loading
 - `POST /api/open-deck`
 - `GET /api/decks/:deckId`
 
-### Slide editing / collaboration
-
+#### Slide editing
 - `POST /api/update-slide-variable`
+- `POST /api/update-slide-style`
+- `POST /api/reset-slide-style`
+- `POST /api/reset-all-slide-styles`
 - `POST /api/send-annotations-to-agent`
 
-### Export
-
+#### Export
 - `POST /api/render-deck`
 
-### Deck asset serving
-
-- `GET /deck/:deckId/styles.css`
+#### Deck/runtime serving
 - `GET /deck/:deckId/manifest.json`
-- `GET /slide-runtime.js`
-- `GET /deck/:deckId/slide-runtime.js` (compat alias)
+- `GET /deck/:deckId/styles.css`
 - `GET /deck/:deckId/assets/:assetName`
 - `GET /deck/:deckId/slides/:slideName`
+- `GET /slide-runtime.js`
+- `GET /deck/:deckId/slide-runtime.js` (compat alias)
+- `GET /runtime/*` for shared runtime-owned assets/modules
 
-## Render/export pipeline
+---
+
+## 8. Where edits are persisted
+
+## Content edits
+When the user edits slide content in the inspector:
+- the DOM updates live while typing
+- the actual JSON write happens when the inspector closes / selection is committed
+- the server updates `slides/<id>.json`
+
+## Style edits
+When the user edits style fields:
+- the element previews live immediately
+- changed properties are debounced into undo history
+- style overrides are persisted to the slide JSON
+- only modified properties are saved
+
+## Annotations
+Annotations are sent back to the control panel and logged by the server.
+
+---
+
+## 9. Inspector behavior
+
+The slide inspector is a floating popup near the click point.
+
+It is intentionally:
+- not docked
+- draggable
+- tied to the clicked element
+
+It currently has three jobs:
+
+### A. Annotation
+Freeform note about the selected element.
+
+### B. Modify content
+Only shown when the selected element is backed by slide JSON variable data.
+
+### C. Edit style
+Edits a curated set of real CSS properties.
+
+Important current behavior:
+- CSS fields show current values even before they are overridden
+- untouched/default values are visually dimmed
+- undoing an initial override returns the property to **unmodified state**, not “default copied into JSON”
+- style history commits on ~1 second inactivity rather than every keystroke
+
+---
+
+## 10. Render/export pipeline
 
 When `POST /api/render-deck` runs, the server:
 
 1. loads the manifest
-2. reads each slide HTML file and its matching `slides/<id>.json`
-3. uses **Cheerio** to resolve `data-bind*` attributes into static content
-4. removes runtime-only bits like the injected slide runtime and `<base>`
-5. writes a combined `slides.html`
-6. opens each slide in headless Chrome via **puppeteer-core**
-7. screenshots every slide at `1920x1080`
-8. assembles those screenshots into:
-   - `slides.pdf` via **pdf-lib**
-   - `slides.pptx` via **pptxgenjs**
+2. reads each slide HTML file
+3. reads each matching `slides/<id>.json`
+4. resolves bindings into static HTML
+5. applies saved style overrides server-side
+6. removes runtime-only bits
+7. writes `rendered-slides/slides.html`
+8. copies shared `styles.css` and `assets/` into `rendered-slides/`
+9. screenshots slides in headless Chrome
+10. assembles:
+    - `rendered-slides/slides.pdf`
+    - `rendered-slides/slides.pptx`
 
-So the export path is essentially:
+This means PPTX export is **screenshot-based**, not semantic PowerPoint reconstruction.
+
+That is an intentional design choice.
+
+---
+
+## 11. Most important files for a new engineer
+
+### Start here
+- `README.md`
+- `packages/deck-core/src/index.ts`
+- `apps/server/src/index.ts`
+- `apps/server/runtime/slide-runtime.js`
+- `apps/server/runtime/inspector.js`
+- `apps/server/runtime/style-editor.js`
+- `apps/web/src/App.tsx`
+
+### If working on deck format
+- `packages/deck-core/src/index.ts`
+- `examples/slide_deck_1/`
+
+### If working on live slide editing
+- `apps/server/runtime/*`
+
+### If working on export
+- `apps/server/src/index.ts`
+- `examples/slide_deck_1/rendered-slides/` after a render
+
+---
+
+## 12. Example deck
+
+Reference deck:
 
 ```text
-manifest + per-slide HTML
-  -> fully rendered HTML
-  -> slide screenshots
-  -> PDF/PPTX
+examples/slide_deck_1
 ```
 
-## Example deck
+Use it to understand:
+- manifest structure
+- slide HTML patterns
+- per-slide JSON variables
+- stable id conventions
+- export output
 
-`examples/slide_deck_1` is the canonical reference implementation.
+Rendered outputs are written to:
 
-It demonstrates the repo's house pattern:
+```text
+examples/slide_deck_1/rendered-slides/
+```
 
-- per-slide JSON-driven slide content
-- per-slide HTML templates
-- stable DOM ids for editable/annotatable elements
-- image bindings through per-slide JSON variables
-- progressive-slide sequences by reusing layout and changing content/images
+---
 
-Generated outputs already present in the example directory include:
-
-- `slides.html`
-- `slides.pdf`
-- `slides.pptx`
-- `annotationlog.txt`
-
-## Agent skills in this repo
-
-Local skills live under `.agents/skills`.
-
-Current notable ones:
-
-- `build-slide-deck` — documents the current house style for manifest + per-slide-JSON decks
-- `ai-image-gen` — image generation workflow for deck assets
-- `_making-slides-for-john` — older collaborative workflow reference
-- `_deck-open-slide-canvas` — older/defunct free-canvas reference
-
-Most important: **`build-slide-deck` describes the intended default pattern for new decks in this repo.**
-
-## Notes on status vs plans
-
-`docs/proposed-architecture.md` is aspirational in places.
-
-The current implementation is simpler than that proposal:
-
-- no TanStack Router yet
-- no test setup yet
-- no full deck-initialization flow yet
-- no thumbnail carousel yet
-- browsing API exists, but the current UI mainly opens a deck by path
-
-So if you are an agent modifying this repo, trust the source code first, and treat `docs/proposed-architecture.md` as direction, not exact truth.
-
-## Run it
+## 13. Run the app
 
 From repo root:
 
-Production mode:
+### Production-ish mode
 
 ```bash
 ./scripts/start_prod.sh
 ```
 
-Development mode with auto-reload/watch:
+### Development mode
 
 ```bash
 ./scripts/start_dev.sh
 ```
 
-`start_all.sh` remains as a compatibility alias for `start_prod.sh`.
+Compatibility alias:
 
-Then open:
+```bash
+./scripts/start_all.sh
+```
+
+Open:
 
 ```text
 prod: http://127.0.0.1:4312/
@@ -287,12 +448,36 @@ Example deck path:
 /Users/johnberryman/projects/github/the-rooks-nest/presentation-workbench/examples/slide_deck_1
 ```
 
-## Key implementation ideas to preserve
+---
 
-- **Per-slide JSON is the source of truth for slide-visible content**
-- **Slides remain standalone HTML documents**
-- **Stable element ids matter** for annotation/edit targeting
-- **Popup/tab rendering is intentional**
-- **Exports are screenshot-based**, not semantic PPT reconstruction
-- **Shared schema lives in `packages/deck-core`**
-- **Agent workflows live in `.agents/skills`**
+## 14. Rules of thumb for modifying this repo
+
+- **Per-slide JSON is the source of truth for slide-specific content/state**
+- **Manifest is for deck-level metadata + slide ordering**
+- **Slides should remain valid standalone HTML documents**
+- **The runtime is server-owned and injected**
+- **Stable element ids are part of the editing contract**
+- **Only persist actual style overrides**
+- **Exports are screenshot-based by design**
+
+---
+
+## 15. Notes for agent/intern workflows
+
+Local agent skills live in:
+
+```text
+.agents/skills/
+```
+
+Most relevant one:
+- `build-slide-deck`
+
+If you are new to the repo, the easiest path is:
+1. open `examples/slide_deck_1`
+2. compare one slide HTML file with its matching slide JSON
+3. read `slide-runtime.js`
+4. read the server routes in `apps/server/src/index.ts`
+5. then read `App.tsx`
+
+That gives you the storage model, the runtime model, and the user flow in the right order.

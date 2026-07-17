@@ -1,0 +1,92 @@
+{
+  "id": "d6a252b518",
+  "variables": {
+    "topbar_left": {
+      "type": "text",
+      "value": "a Personal story"
+    },
+    "topbar_center": {
+      "type": "text",
+      "value": "Recognition"
+    },
+    "kicker": {
+      "type": "text",
+      "value": "John's dawn of recognition"
+    },
+    "title": {
+      "type": "html",
+      "value": "In an afternoon of hacking I suddenly realized: <b>English is now the language of AI software.</b>"
+    },
+    "body_paragraph": {
+      "type": "text",
+      "value": "Just for fun, we were building a Zoom assistant. Shawn took the wheel when we started programming it, not in Python or Typescript, but in English as an agent skill. The core of the assistant could be run on Claude Code. The only thing left was a thin wrapper to connect it to the Zoom API."
+    },
+    "recognition_statement": {
+      "type": "html",
+      "value": "Then it clicked for me: <b>agents were the runtime, skills were the software, and English was the programming language.</b>"
+    },
+    "shawn_label": {
+      "type": "text",
+      "value": "Shawn Simister"
+    },
+    "nick_label": {
+      "type": "text",
+      "value": "Nick"
+    },
+    "john_label": {
+      "type": "text",
+      "value": "Me"
+    },
+    "footnote": {
+      "type": "text",
+      "value": "Agents were the runtime. Skills were the software."
+    },
+    "shawn_photo_src": {
+      "type": "text",
+      "value": "assets/shawn_simister.jpg"
+    },
+    "shawn_photo_alt": {
+      "type": "text",
+      "value": "Shawn Simister"
+    },
+    "nick_photo_src": {
+      "type": "text",
+      "value": "assets/nick_chouard.jpg"
+    },
+    "nick_photo_alt": {
+      "type": "text",
+      "value": "Nick Chouard"
+    },
+    "john_photo_src": {
+      "type": "text",
+      "value": "assets/john_berryman_face.jpg"
+    },
+    "john_photo_alt": {
+      "type": "text",
+      "value": "John Berryman"
+    }
+  },
+  "style": {
+    "d6a252b518.shawn_photo_src": {
+      "height": "736px",
+      "width": "736px"
+    },
+    "d6a252b518.nick_photo_src": {
+      "height": "180px",
+      "width": "180px"
+    },
+    "d6a252b518.john_photo_src": {
+      "height": "180px",
+      "width": "180px"
+    },
+    "d6a252b518.shawn_label": {
+      "font-size": "40px"
+    },
+    "d6a252b518.nick_label": {
+      "font-size": "28px"
+    },
+    "d6a252b518.john_label": {
+      "font-size": "28px"
+    }
+  }
+}

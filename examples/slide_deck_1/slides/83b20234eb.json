@@ -1,0 +1,41 @@
+{
+  "id": "83b20234eb",
+  "variables": {
+    "step_01": {
+      "type": "html",
+      "value": "1. run <span class=\"mono\">scripts/start-all.sh</span> to start app"
+    },
+    "step_02": {
+      "type": "html",
+      "value": "2. run <span class=\"mono\">scripts/reinitialize_db.sh --confirm-reinitialize-db</span> to reinitialize the db"
+    },
+    "step_03": {
+      "type": "html",
+      "value": "3. show the applications that are complete"
+    },
+    "step_04": {
+      "type": "html",
+      "value": "4. run <span class=\"mono\">scripts/navigate_traces.py -f</span> to trace the agent"
+    },
+    "step_05": {
+      "type": "html",
+      "value": "5. execute runs for John or Doug (most interesting) — John's LinkedIn is incorrect. Doug's application is for the wrong role."
+    },
+    "topbar_left": {
+      "type": "text",
+      "value": "Demo"
+    },
+    "topbar_center": {
+      "type": "text",
+      "value": "Test drive"
+    },
+    "kicker": {
+      "type": "text",
+      "value": "First, let’s see it in action"
+    },
+    "title": {
+      "type": "html",
+      "value": "Let’s take the <b>AI application reviewer</b> for a test drive."
+    }
+  }
+}

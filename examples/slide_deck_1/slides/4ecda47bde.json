@@ -1,0 +1,33 @@
+{
+  "id": "4ecda47bde",
+  "variables": {
+    "topbar_left": {
+      "type": "text",
+      "value": "Anatomy"
+    },
+    "topbar_center": {
+      "type": "text",
+      "value": "Recap"
+    },
+    "kicker": {
+      "type": "text",
+      "value": "Agent anatomy review"
+    },
+    "title": {
+      "type": "text",
+      "value": "Agents = LLM, an inner tool loop, and an outer user loop."
+    },
+    "body_copy": {
+      "type": "html",
+      "value": "The real differences: we gave it the <b>right tools</b>, we taught it to read <b>agent skills</b>, and we <b>improved the models</b>."
+    },
+    "diagram_image_src": {
+      "type": "text",
+      "value": "assets/exploded_agent.png"
+    },
+    "diagram_image_alt": {
+      "type": "text",
+      "value": "Exploded agent schematic"
+    }
+  }
+}

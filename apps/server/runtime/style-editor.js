@@ -435,8 +435,8 @@ export function createStyleEditor({ slide, api, overlay, onStateChange, getExter
       historyDebounceTimer = null;
     }
     restoreOriginalInlineStyle(selectedElement);
+    await api.resetStyle(selectedElement.id);
     if (slide.style?.[selectedElement.id]) {
-      await api.resetStyle(selectedElement.id);
       delete slide.style[selectedElement.id];
       if (Object.keys(slide.style).length === 0) delete slide.style;
     }

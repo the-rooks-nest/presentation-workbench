@@ -1,0 +1,81 @@
+{
+  "id": "88c40d3c4f",
+  "variables": {
+    "topbar_left": {
+      "type": "text",
+      "value": "Closing vision"
+    },
+    "topbar_center": {
+      "type": "text",
+      "value": "Staircase 3/3"
+    },
+    "kicker": {
+      "type": "text",
+      "value": "You’ll see there’s even more"
+    },
+    "title": {
+      "type": "html",
+      "value": "Assistants will become the <b>dominant user experience</b>."
+    },
+    "body_copy": {
+      "type": "html",
+      "value": "You will use <b>made-for-you applications</b>. The internet will be <b>for agents</b> to access data and APIs. You will regularly <b>co-work with your agent.</b>"
+    },
+    "qr_1_label": {
+      "type": "text",
+      "value": "This Codebase"
+    },
+    "qr_2_label": {
+      "type": "text",
+      "value": "Arcturus Labs AI consulting"
+    },
+    "qr_3_label": {
+      "type": "text",
+      "value": "I build AI products live"
+    },
+    "qr_4_label": {
+      "type": "text",
+      "value": "O’Reilly Superstream July 23"
+    },
+    "hero_image_src": {
+      "type": "text",
+      "value": "assets/iceberg_reveal.png"
+    },
+    "hero_image_alt": {
+      "type": "text",
+      "value": "Iceberg reveal"
+    },
+    "qr_1_src": {
+      "type": "text",
+      "value": "assets/qr_codebase.png"
+    },
+    "qr_1_alt": {
+      "type": "text",
+      "value": "QR"
+    },
+    "qr_2_src": {
+      "type": "text",
+      "value": "assets/qr_arcturus.png"
+    },
+    "qr_2_alt": {
+      "type": "text",
+      "value": "QR"
+    },
+    "qr_3_src": {
+      "type": "text",
+      "value": "assets/qr_live.png"
+    },
+    "qr_3_alt": {
+      "type": "text",
+      "value": "QR"
+    },
+    "qr_4_src": {
+      "type": "text",
+      "value": "assets/qr_superstream.png"
+    },
+    "qr_4_alt": {
+      "type": "text",
+      "value": "QR"
+    }
+  }
+}

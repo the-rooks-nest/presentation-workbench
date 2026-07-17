@@ -1,0 +1,61 @@
+{
+  "id": "e57358dfba",
+  "variables": {
+    "topbar_left": {
+      "type": "text",
+      "value": "Approach"
+    },
+    "topbar_center": {
+      "type": "text",
+      "value": "Overview"
+    },
+    "kicker": {
+      "type": "text",
+      "value": "Here’s our approach"
+    },
+    "title": {
+      "type": "html",
+      "value": "How to build the <b>job application review app</b>"
+    },
+    "bullet_1": {
+      "type": "html",
+      "value": "Build the <b>user interface</b>"
+    },
+    "bullet_2": {
+      "type": "html",
+      "value": "Connect it to a <b>mock agent</b>"
+    },
+    "bullet_3": {
+      "type": "html",
+      "value": "Connect it to a <b>real agent</b> – but not a smart one"
+    },
+    "footnote": {
+      "type": "text",
+      "value": "Start with the UI. Then wire in smarter agents."
+    },
+    "queue_image_src": {
+      "type": "text",
+      "value": "assets/review_queue.png"
+    },
+    "queue_image_alt": {
+      "type": "text",
+      "value": "Review queue"
+    },
+    "review_image_src": {
+      "type": "text",
+      "value": "assets/review_page.png"
+    },
+    "review_image_alt": {
+      "type": "text",
+      "value": "Review page"
+    },
+    "agent_image_src": {
+      "type": "text",
+      "value": "assets/dumb_agent.png"
+    },
+    "agent_image_alt": {
+      "type": "text",
+      "value": "Dumb agent"
+    }
+  }
+}

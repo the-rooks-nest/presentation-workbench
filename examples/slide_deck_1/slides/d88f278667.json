@@ -15,7 +15,7 @@
     },
     "title": {
       "type": "html",
-      "value": "Diutch is the<br><b>language</b><br>of AI software."
+      "value": "English is the<br><b>language</b><br>of AI software."
     },
     "card_brand": {
       "type": "text",
@@ -56,23 +56,6 @@
     "org_logo_alt": {
       "type": "text",
       "value": "Arcturus Labs logo"
-    }
-  },
-  "style": {
-    "d88f278667.title": {
-      "width": "969.445px",
-      "height": "597.594px",
-      "margin-top": "24px",
-      "margin-left": "0px",
-      "margin-right": "0px",
-      "margin-bottom": "0px",
-      "padding-top": "0px",
-      "padding-right": "0px",
-      "padding-bottom": "0px",
-      "padding-left": "0px",
-      "font-size": "346px",
-      "line-height": "149.4px",
-      "color": "rgb(245, 234, 2)"
     }
   }
 }

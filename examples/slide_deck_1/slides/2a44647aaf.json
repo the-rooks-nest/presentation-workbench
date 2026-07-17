@@ -45,40 +45,5 @@
       "type": "text",
       "value": "LLM core agent"
     }
-  },
-  "layout": {
-    "2a44647aaf.topbar_left": {
-      "x": 0,
-      "y": 71,
-      "w": 36,
-      "h": 268
-    }
-  },
-  "style": {
-    "2a44647aaf.diagram_image_src": {
-      "width": "207.62px",
-      "height": "292.06px",
-      "margin-top": "68px",
-      "margin-left": "94px",
-      "margin-right": "0px",
-      "margin-bottom": "34px",
-      "object-fit": "contain"
-    },
-    "2a44647aaf.code_example": {
-      "width": "754.22px",
-      "height": "130.898px",
-      "margin-top": "64px",
-      "margin-left": "0px",
-      "margin-right": "0px",
-      "margin-bottom": "0px",
-      "padding-top": "20px",
-      "padding-right": "24px",
-      "padding-bottom": "20px",
-      "padding-left": "96px",
-      "font-size": "12px",
-      "line-height": "28.49px",
-      "color": "rgb(245, 245, 247)",
-      "background-color": "rgba(255, 255, 255, 0.04)"
-    }
   }
 }

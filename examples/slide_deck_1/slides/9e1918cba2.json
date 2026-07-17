@@ -1,0 +1,81 @@
+{
+  "id": "9e1918cba2",
+  "variables": {
+    "topbar_left": {
+      "type": "text",
+      "value": "Future work"
+    },
+    "topbar_center": {
+      "type": "text",
+      "value": "Staircase 2/3"
+    },
+    "kicker": {
+      "type": "text",
+      "value": "This is just the start"
+    },
+    "title": {
+      "type": "text",
+      "value": "There is much yet to learn."
+    },
+    "bullet_list": {
+      "type": "html",
+      "value": "<ul class=\"body-md muted list-disc pl-8 space-y-4\">\n<li>gathering and generating training data</li>\n<li>evaluating the software (and this is changing!)</li>\n<li>establishing a “virtuous cycle” of improvement</li>\n</ul>"
+    },
+    "qr_1_label": {
+      "type": "text",
+      "value": "This Codebase"
+    },
+    "qr_2_label": {
+      "type": "text",
+      "value": "Arcturus Labs AI consulting"
+    },
+    "qr_3_label": {
+      "type": "text",
+      "value": "I build AI products live"
+    },
+    "qr_4_label": {
+      "type": "text",
+      "value": "O’Reilly Superstream July 23"
+    },
+    "hero_image_src": {
+      "type": "text",
+      "value": "assets/mountain_zoom.png"
+    },
+    "hero_image_alt": {
+      "type": "text",
+      "value": "Zoomed-out mountain"
+    },
+    "qr_1_src": {
+      "type": "text",
+      "value": "assets/qr_codebase.png"
+    },
+    "qr_1_alt": {
+      "type": "text",
+      "value": "QR"
+    },
+    "qr_2_src": {
+      "type": "text",
+      "value": "assets/qr_arcturus.png"
+    },
+    "qr_2_alt": {
+      "type": "text",
+      "value": "QR"
+    },
+    "qr_3_src": {
+      "type": "text",
+      "value": "assets/qr_live.png"
+    },
+    "qr_3_alt": {
+      "type": "text",
+      "value": "QR"
+    },
+    "qr_4_src": {
+      "type": "text",
+      "value": "assets/qr_superstream.png"
+    },
+    "qr_4_alt": {
+      "type": "text",
+      "value": "QR"
+    }
+  }
+}

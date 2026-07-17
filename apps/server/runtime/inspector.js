@@ -6,7 +6,7 @@ function escapeHtml(value) {
     .replace(/"/g, '&quot;');
 }
 
-export function createInspector({ onAnnotationFocus, onAnnotationChange, onContentFocus, onContentChange, onToggleStyle, onStyleInputFocus, onStyleInputChange, onStyleInputCommit, onStyleWheel, onUndo, onRedo, onToggleAspectLock, onHide }) {
+export function createInspector({ onAnnotationFocus, onAnnotationChange, onContentFocus, onContentChange, onResetStyle, onStyleInputFocus, onStyleInputChange, onStyleInputCommit, onStyleWheel, onUndo, onRedo, onToggleAspectLock, onHide }) {
   const style = document.createElement('style');
   style.textContent = `
     #pw-click-menu {
@@ -39,7 +39,8 @@ export function createInspector({ onAnnotationFocus, onAnnotationChange, onConte
     }
     #pw-click-menu .pw-actions { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:8px; }
     #pw-click-menu .pw-actions-right { display:flex; align-items:center; gap:8px; margin-left:auto; }
-    #pw-click-menu .pw-style-editor { display:none; margin-top:10px; max-height:min(45vh, 420px); overflow:auto; padding-right:4px; }
+    #pw-click-menu .pw-tips { display:flex; flex-direction:column; gap:2px; color: rgba(255,255,255,0.65); font-size:11px; line-height:1.2; }
+    #pw-click-menu .pw-style-editor { display:block; margin-top:10px; max-height:min(45vh, 420px); overflow:auto; padding-right:4px; }
     #pw-click-menu .pw-style-row { display:grid; grid-template-columns: 1fr 1.25fr; gap:8px; align-items:center; margin-bottom:8px; }
     #pw-click-menu .pw-style-row label { margin:0; word-break:break-word; }
     #pw-click-menu .pw-style-row input,
@@ -63,10 +64,14 @@ export function createInspector({ onAnnotationFocus, onAnnotationChange, onConte
       <textarea data-role="content" placeholder="Slide-data-backed content appears here"></textarea>
     </div>
     <div class="pw-actions">
+      <div class="pw-tips">
+        <div>⌘/Ctrl-Z undo</div>
+        <div>scroll = adjust</div>
+      </div>
       <div class="pw-actions-right">
         <button data-action="undo">Undo</button>
         <button data-action="redo">Redo</button>
-        <button data-action="style-toggle">Edit Style</button>
+        <button data-action="reset-style">Reset Style</button>
       </div>
     </div>
     <div class="pw-style-editor"></div>
@@ -77,7 +82,7 @@ export function createInspector({ onAnnotationFocus, onAnnotationChange, onConte
   const annotationInput = clickMenu.querySelector('[data-role="annotation"]');
   const contentEditor = clickMenu.querySelector('.pw-content-editor');
   const contentInput = clickMenu.querySelector('[data-role="content"]');
-  const styleToggleButton = clickMenu.querySelector('[data-action="style-toggle"]');
+  const resetStyleButton = clickMenu.querySelector('[data-action="reset-style"]');
   const undoButton = clickMenu.querySelector('[data-action="undo"]');
   const redoButton = clickMenu.querySelector('[data-action="redo"]');
   const styleEditor = clickMenu.querySelector('.pw-style-editor');
@@ -85,11 +90,83 @@ export function createInspector({ onAnnotationFocus, onAnnotationChange, onConte
   let renderedStyleSignature = '';
   let dragState = null;
 
+  function clamp(value, min, max) {
+    return Math.max(min, Math.min(max, value));
+  }
+
   function clampPosition() {
     const left = parseFloat(clickMenu.style.left || '12');
     const top = parseFloat(clickMenu.style.top || '12');
-    clickMenu.style.left = `${Math.max(12, Math.min(window.innerWidth - clickMenu.offsetWidth - 12, left))}px`;
-    clickMenu.style.top = `${Math.max(12, Math.min(window.innerHeight - clickMenu.offsetHeight - 12, top))}px`;
+    clickMenu.style.left = `${clamp(left, 12, window.innerWidth - clickMenu.offsetWidth - 12)}px`;
+    clickMenu.style.top = `${clamp(top, 12, window.innerHeight - clickMenu.offsetHeight - 12)}px`;
+  }
+
+  function overlapArea(a, b) {
+    const width = Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left));
+    const height = Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top));
+    return width * height;
+  }
+
+  function choosePosition(x, y, targetRect = null) {
+    const menuWidth = clickMenu.offsetWidth;
+    const menuHeight = clickMenu.offsetHeight;
+    const minLeft = 12;
+    const minTop = 12;
+    const maxLeft = Math.max(minLeft, window.innerWidth - menuWidth - 12);
+    const maxTop = Math.max(minTop, window.innerHeight - menuHeight - 12);
+
+    if (!targetRect) {
+      return {
+        left: clamp(x, minLeft, maxLeft),
+        top: clamp(y, minTop, maxTop),
+      };
+    }
+
+    const margin = 16;
+    const targetCenterX = (targetRect.left + targetRect.right) / 2;
+    const targetCenterY = (targetRect.top + targetRect.bottom) / 2;
+    const horizontalPreference = x >= targetCenterX ? 'right' : 'left';
+    const verticalPreference = y >= targetCenterY ? 'bottom' : 'top';
+
+    const candidates = [
+      {
+        side: 'right',
+        left: clamp(targetRect.right + margin, minLeft, maxLeft),
+        top: clamp(y - menuHeight / 2, minTop, maxTop),
+      },
+      {
+        side: 'left',
+        left: clamp(targetRect.left - menuWidth - margin, minLeft, maxLeft),
+        top: clamp(y - menuHeight / 2, minTop, maxTop),
+      },
+      {
+        side: 'bottom',
+        left: clamp(x - menuWidth / 2, minLeft, maxLeft),
+        top: clamp(targetRect.bottom + margin, minTop, maxTop),
+      },
+      {
+        side: 'top',
+        left: clamp(x - menuWidth / 2, minLeft, maxLeft),
+        top: clamp(targetRect.top - menuHeight - margin, minTop, maxTop),
+      },
+    ].map((candidate) => {
+      const rect = {
+        left: candidate.left,
+        top: candidate.top,
+        right: candidate.left + menuWidth,
+        bottom: candidate.top + menuHeight,
+      };
+      const overlap = overlapArea(rect, targetRect);
+      const distance = Math.hypot(candidate.left - x, candidate.top - y);
+      const preferred = candidate.side === horizontalPreference || candidate.side === verticalPreference;
+      return {
+        ...candidate,
+        score: overlap * 1000 + distance + (preferred ? 0 : 80),
+      };
+    });
+
+    candidates.sort((a, b) => a.score - b.score);
+    return candidates[0];
   }
 
   function isInteractiveTarget(target) {
@@ -167,7 +244,7 @@ export function createInspector({ onAnnotationFocus, onAnnotationChange, onConte
     event.stopPropagation();
     commitActiveStyleFieldIfNeeded();
     const action = button.getAttribute('data-action');
-    if (action === 'style-toggle') onToggleStyle();
+    if (action === 'reset-style') onResetStyle();
     if (action === 'undo') onUndo();
     if (action === 'redo') onRedo();
     if (action === 'aspect-lock') onToggleAspectLock();
@@ -207,10 +284,11 @@ export function createInspector({ onAnnotationFocus, onAnnotationChange, onConte
     clickMenu,
     annotationInput,
     contentInput,
-    showAt(x, y) {
+    showAt(x, y, targetRect = null) {
       clickMenu.style.display = 'block';
-      clickMenu.style.left = `${x}px`;
-      clickMenu.style.top = `${y}px`;
+      const position = choosePosition(x, y, targetRect);
+      clickMenu.style.left = `${position.left}px`;
+      clickMenu.style.top = `${position.top}px`;
       clampPosition();
     },
     hide() {
@@ -219,18 +297,18 @@ export function createInspector({ onAnnotationFocus, onAnnotationChange, onConte
     focusAnnotation() {
       window.setTimeout(() => annotationInput.focus(), 0);
     },
-    update({ elementId, contentEditable, contentValue, annotationValue, styleActive, styleDescriptors, styleValues, baselineStyleValues, preserveAspectRatio, canUndo, canRedo }) {
+    update({ elementId, contentEditable, contentValue, annotationValue, styleActive, styleDescriptors, styleValues, baselineStyleValues, preserveAspectRatio, canUndo, canRedo, hasCustomizations }) {
       title.textContent = elementId ?? '';
       contentEditor.style.display = contentEditable ? 'block' : 'none';
       contentInput.disabled = !contentEditable;
       contentInput.value = contentEditable ? contentValue : '';
       annotationInput.value = annotationValue ?? '';
-      styleToggleButton.textContent = styleActive ? 'Reset Style' : 'Edit Style';
+      resetStyleButton.disabled = !hasCustomizations;
       undoButton.disabled = !canUndo;
       redoButton.disabled = !canRedo;
-      styleEditor.style.display = styleActive ? 'block' : 'none';
+      styleEditor.style.display = 'block';
 
-      if (!styleActive) {
+      if (!styleDescriptors.length) {
         styleEditor.innerHTML = '';
         styleInputs = {};
         renderedStyleSignature = '';
@@ -258,7 +336,7 @@ export function createInspector({ onAnnotationFocus, onAnnotationChange, onConte
           ${(hasWidth && hasHeight) ? `<div class="pw-style-meta">Preserve aspect ratio while editing width/height</div>` : ''}
         ` : '';
 
-        styleEditor.innerHTML = `<div class="pw-style-meta">Tip: use Cmd-Z to undo.</div>${widthHeightHtml}${remaining.map((entry) => {
+        styleEditor.innerHTML = `${widthHeightHtml}${remaining.map((entry) => {
           const value = escapeHtml(styleValues[entry.property] ?? baselineStyleValues[entry.property] ?? '');
           const control = entry.control === 'select'
             ? `<select id="pw-style-${entry.property}" data-style-property="${entry.property}">${entry.options.map((option) => `<option value="${escapeHtml(option)}" ${option === styleValues[entry.property] ? 'selected' : ''}>${escapeHtml(option)}</option>`).join('')}</select>`

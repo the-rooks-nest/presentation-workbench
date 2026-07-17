@@ -15,11 +15,11 @@
     },
     "title": {
       "type": "text",
-      "value": "They wedre terrible at following instructions."
+      "value": "They were terrible at following instructions."
     },
     "problem_panel_title": {
       "type": "text",
-      "value": "Hedre was the problem"
+      "value": "Here was the problem"
     },
     "problem_bullet_1": {
       "type": "text",
@@ -56,54 +56,6 @@
     "footnote": {
       "type": "text",
       "value": "Technical problem: not enough long-horizon reliability"
-    }
-  },
-  "style": {
-    "4635f120e2.ba97c82c": {
-      "width": "700.844px",
-      "height": "331.312px",
-      "margin-top": "100px",
-      "margin-left": "0px",
-      "margin-right": "0px",
-      "margin-bottom": "0px",
-      "padding-top": "40px",
-      "padding-right": "40px",
-      "padding-bottom": "40px",
-      "padding-left": "40px",
-      "font-size": "16px",
-      "line-height": "24px",
-      "color": "rgb(245, 245, 247)",
-      "background-color": "rgba(255, 255, 255, 0.04)"
-    },
-    "4635f120e2.title": {
-      "width": "1726px",
-      "height": "86.2344px",
-      "margin-top": "20px",
-      "margin-left": "0px",
-      "margin-right": "0px",
-      "margin-bottom": "0px",
-      "padding-top": "0px",
-      "padding-right": "0px",
-      "padding-bottom": "0px",
-      "padding-left": "0px",
-      "font-size": "48px",
-      "line-height": "86.24px",
-      "color": "#ff0000"
-    },
-    "4635f120e2.8a4f6d9e": {
-      "width": "70.3984px",
-      "height": "22.5px",
-      "margin-top": "0px",
-      "margin-left": "0px",
-      "margin-right": "50px",
-      "margin-bottom": "0px",
-      "padding-top": "0px",
-      "padding-right": "0px",
-      "padding-bottom": "0px",
-      "padding-left": "0px",
-      "font-size": "15px",
-      "line-height": "22.5px",
-      "color": "rgba(245, 245, 247, 0.55)"
     }
   }
 }

@@ -15,15 +15,15 @@
     },
     "title": {
       "type": "html",
-      "value": "dIn 2023, an AI agent was just an <b>LLM wrapped in loops</b>."
+      "value": "In 2023, an AI agent was just an <b>LLM wrapped in loops</b>."
     },
     "bullet_1": {
       "type": "html",
-      "value": "On the inside was an <b>LdldlLM</b>: text in -&gt; text out."
+      "value": "On the inside was an <b>LLM</b>: text in -&gt; text out."
     },
     "bullet_2": {
       "type": "html",
-      "value": "Adddd an outer user loop and <b>now it’s a chat bot</b>. It listens and \nspeaks."
+      "value": "Add an outer user loop and <b>now it’s a chat bot</b>. It listens and speaks."
     },
     "bullet_3": {
       "type": "html",
@@ -31,11 +31,11 @@
     },
     "code_example": {
       "type": "text",
-      "value": "mdessgages = []\nwhile True:\n    messages.append(input(\"user&gt;\"))\n    resp = llm(messages)\n    print(resp)\n    messages.append(resp)"
+      "value": "messages = []\nwhile True:\n    messages.append(input(\"user&gt;\"))\n    resp = llm(messages)\n    print(resp)\n    messages.append(resp)"
     },
     "footnote": {
       "type": "text",
-      "value": "Start with the moddel. Then add loops."
+      "value": "Start with the model. Then add loops."
     },
     "diagram_image_src": {
       "type": "text",
@@ -44,23 +44,6 @@
     "diagram_image_alt": {
       "type": "text",
       "value": "Chatbot agent"
-    }
-  },
-  "style": {
-    "ba883703a6.topbar_center": {
-      "width": "93.8516px",
-      "height": "22.5px",
-      "margin-top": "0px",
-      "margin-left": "0px",
-      "margin-right": "0px",
-      "margin-bottom": "0px",
-      "padding-top": "0px",
-      "padding-right": "48px",
-      "padding-bottom": "0px",
-      "padding-left": "0px",
-      "font-size": "76px",
-      "line-height": "20.6px",
-      "color": "rgba(245, 245, 247, 0.55)"
     }
   }
 }

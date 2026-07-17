@@ -1,0 +1,41 @@
+{
+  "id": "a03ec5601d",
+  "variables": {
+    "summary_statement": {
+      "type": "html",
+      "value": "We only rarely need bespoke state-machine workflows. <b>Just give the agent the right tools and the right agent skills.</b>"
+    },
+    "topbar_left": {
+      "type": "text",
+      "value": "Harness era"
+    },
+    "topbar_center": {
+      "type": "text",
+      "value": "Overview"
+    },
+    "kicker": {
+      "type": "text",
+      "value": "... but nevertheless"
+    },
+    "title": {
+      "type": "html",
+      "value": "Agents lived on in <b>coding harnesses</b>, and improved significantly."
+    },
+    "bullet_1": {
+      "type": "html",
+      "value": "We gave them <span class=\"mono\">read</span>, <span class=\"mono\">write</span>, <span class=\"mono\">edit</span>, and <span class=\"mono\">shell</span> tools. They could write their own scripts. <b>This made them general agents.</b>"
+    },
+    "bullet_2": {
+      "type": "html",
+      "value": "When you get good at reading from the file system, agent skills become an obvious way to capture repeated instructions. <b>Skills are basically an onboarding manual for your agent “intern”.</b>"
+    },
+    "bullet_3": {
+      "type": "html",
+      "value": "Then in late 2025 <b>coding agents suddenly became much better at long-horizon work.</b>"
+    },
+    "footnote": {
+      "type": "text",
+      "value": "Tools and skills made agents broadly useful."
+    }
+  }
+}

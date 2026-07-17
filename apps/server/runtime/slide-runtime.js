@@ -30,18 +30,21 @@ function ensureVisualElementIds(slideId) {
     if (!el.id) {
       const hex = Array.from(cssPath(el)).reduce((acc, ch) => ((acc * 33) ^ ch.charCodeAt(0)) >>> 0, 5381).toString(16).slice(0, 8);
       el.id = `${slideId}.${hex}`;
+      el.dataset.pwGeneratedId = 'true';
     }
   }
 }
 
-function getInspectableElement(target, clickMenu) {
+function getInspectableElement(target, clickMenu, slide) {
   if (!(target instanceof Element)) return null;
   if (clickMenu.contains(target)) return null;
   let el = target;
   while (el && el !== document.body) {
     const rect = el.getBoundingClientRect();
     const id = el.getAttribute('id') ?? '';
-    if (rect.width > 0 && rect.height > 0 && id.includes('.') && !id.startsWith('pw-')) return el;
+    const hasSavedStyle = Boolean(slide?.style?.[id]);
+    const isGenerated = el.dataset.pwGeneratedId === 'true';
+    if (rect.width > 0 && rect.height > 0 && id.includes('.') && !id.startsWith('pw-') && (!isGenerated || hasSavedStyle)) return el;
     el = el.parentElement;
   }
   return null;
@@ -128,6 +131,7 @@ async function main() {
       preserveAspectRatio: styleState?.preserveAspectRatio ?? false,
       canUndo: styleState?.canUndo ?? false,
       canRedo: styleState?.canRedo ?? false,
+      hasCustomizations: styleState?.hasCustomizations ?? false,
     });
     syncResetStyleButton();
   }
@@ -148,14 +152,10 @@ async function main() {
       applyDraftContentToElement();
       styleEditor.notifyExternalChange();
     },
-    async onToggleStyle() {
+    async onResetStyle() {
       const state = styleEditor.getState();
       if (!state.selectedElement) return;
-      if (state.active) {
-        await styleEditor.resetSelection();
-      } else {
-        styleEditor.activateSelection();
-      }
+      await styleEditor.resetSelection();
     },
     onStyleInputFocus(property) {
       styleEditor.beginPropertyEdit(property);
@@ -257,14 +257,20 @@ async function main() {
   }
 
   document.addEventListener('mouseover', (event) => {
-    const element = getInspectableElement(event.target, inspector.clickMenu);
-    if (!element) return;
+    const element = getInspectableElement(event.target, inspector.clickMenu, slide);
+    if (!element) {
+      overlay.hideHover();
+      return;
+    }
     overlay.showHoverForElement(element, event.clientX, event.clientY);
   }, true);
 
   document.addEventListener('mousemove', (event) => {
-    const element = getInspectableElement(event.target, inspector.clickMenu);
-    if (!element) return;
+    const element = getInspectableElement(event.target, inspector.clickMenu, slide);
+    if (!element) {
+      overlay.hideHover();
+      return;
+    }
     overlay.showHoverForElement(element, event.clientX, event.clientY);
   }, true);
 
@@ -286,7 +292,7 @@ async function main() {
       return;
     }
 
-    const element = getInspectableElement(event.target, inspector.clickMenu);
+    const element = getInspectableElement(event.target, inspector.clickMenu, slide);
     if (!element) {
       void hideUi();
       return;
@@ -310,7 +316,7 @@ async function main() {
 
       styleEditor.setSelectedElement(element);
       syncInspectorFromSelection(styleEditor.getState());
-      inspector.showAt(event.clientX + 16, event.clientY + 16);
+      inspector.showAt(event.clientX + 16, event.clientY + 16, element.getBoundingClientRect());
       inspector.focusAnnotation();
       postSelection(currentElement.id);
     };

@@ -1,0 +1,81 @@
+{
+  "id": "a1932a8492",
+  "variables": {
+    "topbar_left": {
+      "type": "text",
+      "value": "Wrap-up"
+    },
+    "topbar_center": {
+      "type": "text",
+      "value": "smart agent"
+    },
+    "kicker": {
+      "type": "text",
+      "value": "Wrap-up"
+    },
+    "title": {
+      "type": "text",
+      "value": "Let’s review what we’ve learned."
+    },
+    "bullet_list": {
+      "type": "html",
+      "value": "<ul class=\"body-md muted list-disc pl-8 space-y-4\">\n<li>agents really aren’t <b>that complicated</b></li>\n<li>agent skills are programs, and <b>English is their programming language</b></li>\n<li>much of AI software is built by <b>giving an agent the right tools and skills</b> and <b>connecting it to an appropriate UI</b></li>\n</ul>"
+    },
+    "qr_1_label": {
+      "type": "text",
+      "value": "This Codebase"
+    },
+    "qr_2_label": {
+      "type": "text",
+      "value": "Arcturus Labs AI consulting"
+    },
+    "qr_3_label": {
+      "type": "text",
+      "value": "I build AI products live"
+    },
+    "qr_4_label": {
+      "type": "text",
+      "value": "O’Reilly Superstream July 23"
+    },
+    "hero_image_src": {
+      "type": "text",
+      "value": "assets/mountain_top_agent.png"
+    },
+    "hero_image_alt": {
+      "type": "text",
+      "value": "Potato on mountain summit"
+    },
+    "qr_1_src": {
+      "type": "text",
+      "value": "assets/qr_codebase.png"
+    },
+    "qr_1_alt": {
+      "type": "text",
+      "value": "QR code codebase"
+    },
+    "qr_2_src": {
+      "type": "text",
+      "value": "assets/qr_arcturus.png"
+    },
+    "qr_2_alt": {
+      "type": "text",
+      "value": "QR code Arcturus"
+    },
+    "qr_3_src": {
+      "type": "text",
+      "value": "assets/qr_live.png"
+    },
+    "qr_3_alt": {
+      "type": "text",
+      "value": "QR code live"
+    },
+    "qr_4_src": {
+      "type": "text",
+      "value": "assets/qr_superstream.png"
+    },
+    "qr_4_alt": {
+      "type": "text",
+      "value": "QR code Superstream"
+    }
+  }
+}

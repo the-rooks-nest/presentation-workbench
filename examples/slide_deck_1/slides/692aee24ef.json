@@ -1,0 +1,45 @@
+{
+  "id": "692aee24ef",
+  "variables": {
+    "topbar_left": {
+      "type": "text",
+      "value": "Approach"
+    },
+    "topbar_center": {
+      "type": "text",
+      "value": "Overview"
+    },
+    "kicker": {
+      "type": "text",
+      "value": "Here’s our approach"
+    },
+    "title": {
+      "type": "html",
+      "value": "How to build the <b>job application review app</b>"
+    },
+    "bullet_1": {
+      "type": "html",
+      "value": "Build the <b>user interface</b>"
+    },
+    "footnote": {
+      "type": "text",
+      "value": "Start with the UI. Then wire in smarter agents."
+    },
+    "queue_image_src": {
+      "type": "text",
+      "value": "assets/review_queue.png"
+    },
+    "queue_image_alt": {
+      "type": "text",
+      "value": "Review queue"
+    },
+    "review_image_src": {
+      "type": "text",
+      "value": "assets/review_page.png"
+    },
+    "review_image_alt": {
+      "type": "text",
+      "value": "Review page"
+    }
+  }
+}
