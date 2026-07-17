@@ -65,8 +65,10 @@ This includes:
 - automated summaries of source material when helpful
 - ideation / brainstorming
 - organizing ideas into an outline
-- crafting a slide-level outline beneath that outline
+- crafting a slide-level outline beneath that outline, where each item is one actual slide
+- often expressing that slide-level outline in YAML for easy review and commented back-and-forth
 - iterative commentary with the user about what the slides should actually look like
+- later separating fuller speaker notes from terser on-slide content
 - `planning/outline.md`
 - optionally `planning/automated-analysis.md`
 
