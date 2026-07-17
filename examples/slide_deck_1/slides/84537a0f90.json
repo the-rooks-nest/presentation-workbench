@@ -45,5 +45,31 @@
       "type": "text",
       "value": "Tool agent"
     }
+  },
+  "style": {
+    "84537a0f90.diagram_image_src": {
+      "width": "450px",
+      "height": "380px",
+      "margin-top": "0px",
+      "margin-left": "132px",
+      "margin-right": "0px",
+      "margin-bottom": "0px",
+      "object-fit": "contain"
+    },
+    "84537a0f90.bullet_1": {
+      "width": "777.289px",
+      "height": "109.188px",
+      "margin-top": "0px",
+      "margin-left": "0px",
+      "margin-right": "0px",
+      "margin-bottom": "0px",
+      "padding-top": "0px",
+      "padding-right": "0px",
+      "padding-bottom": "0px",
+      "padding-left": "0px",
+      "font-size": "42px",
+      "line-height": "54.6px",
+      "color": "rgba(245, 245, 247, 0.72)"
+    }
   }
 }

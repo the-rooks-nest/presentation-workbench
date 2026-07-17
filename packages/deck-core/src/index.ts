@@ -9,10 +9,19 @@ export const slideVariableSchema = z.object({
   value: z.string(),
 });
 
+export const slideLayoutEntrySchema = z.object({
+  x: z.number(),
+  y: z.number(),
+  w: z.number().positive(),
+  h: z.number().positive(),
+});
+
 export const slideDataSchema = z.object({
   id: slideIdSchema,
   title: z.string().optional(),
   variables: z.record(z.string(), slideVariableSchema).default({}),
+  layout: z.record(z.string(), slideLayoutEntrySchema).default({}),
+  style: z.record(z.string(), z.record(z.string(), z.string())).default({}),
 });
 
 export const deckManifestSchema = z.object({
@@ -29,6 +38,7 @@ export const deckManifestSchema = z.object({
 });
 
 export type SlideVariable = z.infer<typeof slideVariableSchema>;
+export type SlideLayoutEntry = z.infer<typeof slideLayoutEntrySchema>;
 export type SlideData = z.infer<typeof slideDataSchema>;
 export type DeckManifest = z.infer<typeof deckManifestSchema>;
 

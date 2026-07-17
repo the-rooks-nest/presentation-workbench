@@ -13,6 +13,7 @@ export default defineConfig({
     proxy: {
       '/api': apiTarget,
       '/deck': apiTarget,
+      '/runtime': apiTarget,
       '/slide-runtime.js': apiTarget,
       '/favicon.ico': apiTarget,
     },

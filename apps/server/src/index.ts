@@ -16,7 +16,8 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const repoRoot = path.resolve(__dirname, '../../..');
 const webDistDir = path.resolve(repoRoot, 'apps/web/dist');
-const slideRuntimePath = path.resolve(repoRoot, 'apps/server/runtime/slide-runtime.js');
+const runtimeDir = path.resolve(repoRoot, 'apps/server/runtime');
+const slideRuntimePath = path.resolve(runtimeDir, 'slide-runtime.js');
 const exampleDeckPath = path.resolve(repoRoot, 'examples/slide_deck_1');
 
 const defaultPort = Number(process.env.PORT ?? 4312);
@@ -28,6 +29,12 @@ const app = Fastify({ logger: true });
 await app.register(fastifyStatic, {
   root: path.join(webDistDir, 'assets'),
   prefix: '/assets/',
+});
+
+await app.register(fastifyStatic, {
+  root: runtimeDir,
+  prefix: '/runtime/',
+  decorateReply: false,
 });
 
 const openDeckBodySchema = z.object({
@@ -43,6 +50,42 @@ const updateSlideVariableBodySchema = z.object({
   slideId: z.string().regex(/^[0-9a-f]{10}$/),
   variableKey: z.string().min(1),
   value: z.string(),
+});
+
+const updateSlideLayoutBodySchema = z.object({
+  deckId: z.string().min(1),
+  slideId: z.string().regex(/^[0-9a-f]{10}$/),
+  elementId: z.string().min(1),
+  layout: z.object({
+    x: z.number(),
+    y: z.number(),
+    w: z.number().positive(),
+    h: z.number().positive(),
+  }),
+});
+
+const resetSlideLayoutBodySchema = z.object({
+  deckId: z.string().min(1),
+  slideId: z.string().regex(/^[0-9a-f]{10}$/),
+  elementId: z.string().min(1),
+});
+
+const updateSlideStyleBodySchema = z.object({
+  deckId: z.string().min(1),
+  slideId: z.string().regex(/^[0-9a-f]{10}$/),
+  elementId: z.string().min(1),
+  styles: z.record(z.string(), z.string()),
+});
+
+const resetSlideStyleBodySchema = z.object({
+  deckId: z.string().min(1),
+  slideId: z.string().regex(/^[0-9a-f]{10}$/),
+  elementId: z.string().min(1),
+});
+
+const resetAllSlideStylesBodySchema = z.object({
+  deckId: z.string().min(1),
+  slideId: z.string().regex(/^[0-9a-f]{10}$/),
 });
 
 const sendAnnotationsToAgentBodySchema = z.object({
@@ -219,8 +262,8 @@ async function sendDeckFile(deckId: string, relativePath: string, reply: Fastify
 
 function injectSlideRuntimeIntoHtml(html: string) {
   const $ = loadHtml(html);
-  $('script[src="slide-runtime.js"], script[src="/slide-runtime.js"], script[src="../slide-runtime.js"]').remove();
-  $('head').append('<script defer src="/slide-runtime.js"></script>');
+  $('script[src="slide-runtime.js"], script[src="/slide-runtime.js"], script[src="../slide-runtime.js"], script[src="/runtime/slide-runtime.js"]').remove();
+  $('head').append('<script type="module" src="/runtime/slide-runtime.js"></script>');
   return $.html();
 }
 
@@ -235,13 +278,11 @@ app.get('/deck/:deckId/manifest.json', async (request, reply) => {
 });
 
 app.get('/slide-runtime.js', async (_request, reply) => {
-  const fileBuffer = await fs.readFile(slideRuntimePath);
-  return reply.type('text/javascript; charset=utf-8').send(fileBuffer);
+  return reply.redirect('/runtime/slide-runtime.js');
 });
 
 app.get('/deck/:deckId/slide-runtime.js', async (_request, reply) => {
-  const fileBuffer = await fs.readFile(slideRuntimePath);
-  return reply.type('text/javascript; charset=utf-8').send(fileBuffer);
+  return reply.redirect('/runtime/slide-runtime.js');
 });
 
 app.get('/deck/:deckId/assets/:assetName', async (request, reply) => {
@@ -295,6 +336,140 @@ app.post('/api/update-slide-variable', async (request, reply) => {
   } catch (error) {
     request.log.error(error);
     return reply.code(500).send({ error: 'Could not update slide variable.' });
+  }
+});
+
+app.post('/api/update-slide-layout', async (request, reply) => {
+  const { deckId, slideId, elementId, layout } = updateSlideLayoutBodySchema.parse(request.body);
+  const deckPath = deckPathFromId(deckId);
+
+  if (!deckPath) {
+    return reply.code(404).send({ error: 'Deck not found.' });
+  }
+
+  try {
+    const slideDataPath = path.join(deckPath, 'slides', `${slideId}.json`);
+    const slideData = JSON.parse(await fs.readFile(slideDataPath, 'utf8')) as {
+      id: string;
+      layout?: Record<string, { x: number; y: number; w: number; h: number }>;
+    };
+
+    slideData.layout = slideData.layout ?? {};
+    slideData.layout[elementId] = layout;
+    await fs.writeFile(slideDataPath, `${JSON.stringify(slideData, null, 2)}\n`, 'utf8');
+    return { ok: true };
+  } catch (error) {
+    request.log.error(error);
+    return reply.code(500).send({ error: 'Could not update slide layout.' });
+  }
+});
+
+app.post('/api/reset-slide-layout', async (request, reply) => {
+  const { deckId, slideId, elementId } = resetSlideLayoutBodySchema.parse(request.body);
+  const deckPath = deckPathFromId(deckId);
+
+  if (!deckPath) {
+    return reply.code(404).send({ error: 'Deck not found.' });
+  }
+
+  try {
+    const slideDataPath = path.join(deckPath, 'slides', `${slideId}.json`);
+    const slideData = JSON.parse(await fs.readFile(slideDataPath, 'utf8')) as {
+      id: string;
+      layout?: Record<string, { x: number; y: number; w: number; h: number }>;
+    };
+
+    if (slideData.layout) {
+      delete slideData.layout[elementId];
+      if (Object.keys(slideData.layout).length === 0) {
+        delete slideData.layout;
+      }
+    }
+
+    await fs.writeFile(slideDataPath, `${JSON.stringify(slideData, null, 2)}\n`, 'utf8');
+    return { ok: true };
+  } catch (error) {
+    request.log.error(error);
+    return reply.code(500).send({ error: 'Could not reset slide layout.' });
+  }
+});
+
+app.post('/api/update-slide-style', async (request, reply) => {
+  const { deckId, slideId, elementId, styles } = updateSlideStyleBodySchema.parse(request.body);
+  const deckPath = deckPathFromId(deckId);
+
+  if (!deckPath) {
+    return reply.code(404).send({ error: 'Deck not found.' });
+  }
+
+  try {
+    const slideDataPath = path.join(deckPath, 'slides', `${slideId}.json`);
+    const slideData = JSON.parse(await fs.readFile(slideDataPath, 'utf8')) as {
+      id: string;
+      style?: Record<string, Record<string, string>>;
+    };
+
+    slideData.style = slideData.style ?? {};
+    slideData.style[elementId] = styles;
+    await fs.writeFile(slideDataPath, `${JSON.stringify(slideData, null, 2)}\n`, 'utf8');
+    return { ok: true };
+  } catch (error) {
+    request.log.error(error);
+    return reply.code(500).send({ error: 'Could not update slide style.' });
+  }
+});
+
+app.post('/api/reset-slide-style', async (request, reply) => {
+  const { deckId, slideId, elementId } = resetSlideStyleBodySchema.parse(request.body);
+  const deckPath = deckPathFromId(deckId);
+
+  if (!deckPath) {
+    return reply.code(404).send({ error: 'Deck not found.' });
+  }
+
+  try {
+    const slideDataPath = path.join(deckPath, 'slides', `${slideId}.json`);
+    const slideData = JSON.parse(await fs.readFile(slideDataPath, 'utf8')) as {
+      id: string;
+      style?: Record<string, Record<string, string>>;
+    };
+
+    if (slideData.style) {
+      delete slideData.style[elementId];
+      if (Object.keys(slideData.style).length === 0) {
+        delete slideData.style;
+      }
+    }
+
+    await fs.writeFile(slideDataPath, `${JSON.stringify(slideData, null, 2)}\n`, 'utf8');
+    return { ok: true };
+  } catch (error) {
+    request.log.error(error);
+    return reply.code(500).send({ error: 'Could not reset slide style.' });
+  }
+});
+
+app.post('/api/reset-all-slide-styles', async (request, reply) => {
+  const { deckId, slideId } = resetAllSlideStylesBodySchema.parse(request.body);
+  const deckPath = deckPathFromId(deckId);
+
+  if (!deckPath) {
+    return reply.code(404).send({ error: 'Deck not found.' });
+  }
+
+  try {
+    const slideDataPath = path.join(deckPath, 'slides', `${slideId}.json`);
+    const slideData = JSON.parse(await fs.readFile(slideDataPath, 'utf8')) as {
+      id: string;
+      style?: Record<string, Record<string, string>>;
+    };
+
+    delete slideData.style;
+    await fs.writeFile(slideDataPath, `${JSON.stringify(slideData, null, 2)}\n`, 'utf8');
+    return { ok: true };
+  } catch (error) {
+    request.log.error(error);
+    return reply.code(500).send({ error: 'Could not reset all slide styles.' });
   }
 });
 
@@ -385,7 +560,17 @@ app.post('/api/render-deck', async (request, reply) => {
         $(element).removeAttr('data-bind-alt');
       });
 
-      $('meta[name="slide-id"], script[src="slide-runtime.js"], script[src="/slide-runtime.js"], base').remove();
+      for (const [elementId, styles] of Object.entries(slide.style ?? {})) {
+        const element = $(`#${elementId}`);
+        if (!element.length) continue;
+        const existingStyle = element.attr('style') ?? '';
+        const styleSuffix = Object.entries(styles)
+          .map(([property, value]) => `${property}:${value};`)
+          .join('');
+        element.attr('style', `${existingStyle}${existingStyle && !existingStyle.trim().endsWith(';') ? ';' : ''}${styleSuffix}`);
+      }
+
+      $('meta[name="slide-id"], script[src="slide-runtime.js"], script[src="/slide-runtime.js"], script[src="/runtime/slide-runtime.js"], base').remove();
       const section = $('section.slide').first();
       section.attr('data-slide-id', slide.id);
       if (index === 0) {

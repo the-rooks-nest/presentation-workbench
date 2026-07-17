@@ -1,263 +1,77 @@
-async function loadManifest() {
-  const response = await fetch('manifest.json', { cache: 'no-store' });
-  if (!response.ok) throw new Error('Could not load manifest.json');
-  return response.json();
-}
+import { loadManifest, loadSlideData, createSlideApi } from './api.js';
+import { applyBindings } from './bindings.js';
+import { createOverlay } from './overlay.js';
+import { createInspector } from './inspector.js';
+import { applySavedStyles, createStyleEditor } from './style-editor.js';
 
-async function loadSlideData(slideId) {
-  const response = await fetch(`slides/${slideId}.json`, { cache: 'no-store' });
-  if (!response.ok) throw new Error(`Could not load slides/${slideId}.json`);
-  return response.json();
-}
-
-function renderHtmlShortcut(value) {
-  return value.replace(/<b>/g, '<span class="accent">').replace(/<\/b>/g, '</span>');
-}
-
-function variableValue(slide, key) {
-  return slide?.variables?.[key]?.value ?? '';
-}
-
-function interpolateMagicTokens(value, magic) {
-  return String(value).replace(/\{\{\s*([a-zA-Z0-9_]+)\s*\}\}/g, (_, key) => String(magic[key] ?? ''));
-}
-
-function bindValue(element, mode, key, context) {
-  if (mode === 'magic') {
-    element.textContent = String(context.magic[key] ?? '');
-    return;
+function cssPath(el) {
+  const path = [];
+  while (el && el.nodeType === Node.ELEMENT_NODE && el.tagName !== 'BODY') {
+    let selector = el.nodeName.toLowerCase();
+    let sib = el;
+    let nth = 1;
+    while ((sib = sib.previousElementSibling)) {
+      if (sib.nodeName === el.nodeName) nth += 1;
+    }
+    selector += `:nth-of-type(${nth})`;
+    path.unshift(selector);
+    el = el.parentNode;
   }
+  return path.join(' > ');
+}
 
-  const rawValue = variableValue(context.slide, key);
-  const value = interpolateMagicTokens(rawValue, context.magic);
-
-  if (mode === 'html') {
-    element.innerHTML = renderHtmlShortcut(String(value));
-    return;
+function ensureVisualElementIds(slideId) {
+  const candidates = Array.from(document.body.querySelectorAll('*'));
+  for (const el of candidates) {
+    if (['SCRIPT', 'STYLE', 'META', 'LINK', 'BASE', 'TITLE'].includes(el.tagName)) continue;
+    if (el.id && (el.id.startsWith('pw-') || el.id.includes('.'))) continue;
+    const rect = el.getBoundingClientRect();
+    if (rect.width <= 0 || rect.height <= 0) continue;
+    if (!el.id) {
+      const hex = Array.from(cssPath(el)).reduce((acc, ch) => ((acc * 33) ^ ch.charCodeAt(0)) >>> 0, 5381).toString(16).slice(0, 8);
+      el.id = `${slideId}.${hex}`;
+    }
   }
-
-  element.textContent = String(value);
 }
 
-function applyBindings(slide, manifest) {
-  const allSlides = manifest.slides ?? [];
-  const slideIndex = allSlides.findIndex((entry) => entry === slide.id);
-  const today = new Date();
-  const magic = {
-    slide_id: slide.id,
-    slide_number: slideIndex + 1,
-    slide_count: allSlides.length,
-    deck_title: manifest.name ?? '',
-    deck_date: manifest.deckDate ?? today.toLocaleDateString('en-US', { month: 'long', day: 'numeric' }),
-  };
-
-  document.querySelectorAll('[data-bind]').forEach((element) => {
-    const binding = element.getAttribute('data-bind') ?? '';
-    const [mode, key] = binding.split(':');
-    if (!mode || !key) return;
-    element.setAttribute('data-variable-key', key.trim());
-    element.setAttribute('data-variable-mode', mode.trim());
-    bindValue(element, mode.trim(), key.trim(), { slide, manifest, magic });
-  });
-
-  document.querySelectorAll('[data-bind-src]').forEach((element) => {
-    const key = element.getAttribute('data-bind-src');
-    if (!key) return;
-    element.setAttribute('data-variable-key', key);
-    element.setAttribute('data-variable-mode', 'image-src');
-    element.setAttribute('src', interpolateMagicTokens(variableValue(slide, key), magic));
-  });
-
-  document.querySelectorAll('[data-bind-alt]').forEach((element) => {
-    const key = element.getAttribute('data-bind-alt');
-    if (!key) return;
-    element.setAttribute('data-alt-variable-key', key);
-    element.setAttribute('alt', interpolateMagicTokens(variableValue(slide, key), magic));
-  });
-
-  return magic;
+function getInspectableElement(target, clickMenu) {
+  if (!(target instanceof Element)) return null;
+  if (clickMenu.contains(target)) return null;
+  let el = target;
+  while (el && el !== document.body) {
+    const rect = el.getBoundingClientRect();
+    const id = el.getAttribute('id') ?? '';
+    if (rect.width > 0 && rect.height > 0 && id.includes('.') && !id.startsWith('pw-')) return el;
+    el = el.parentElement;
+  }
+  return null;
 }
 
-function installInspector(slideId, slide, magic) {
+function getDirectEditableBinding(element) {
+  const editable = element.closest('[data-variable-key]');
+  return editable === element ? editable : null;
+}
+
+async function main() {
+  const slideId = document.querySelector('meta[name="slide-id"]')?.getAttribute('content');
+  if (!slideId) return;
+
+  const manifest = await loadManifest();
+  if (!(manifest.slides ?? []).includes(slideId)) throw new Error(`Slide ${slideId} not found in manifest`);
+
+  const slide = await loadSlideData(slideId);
+  applyBindings(slide, manifest);
+  ensureVisualElementIds(slideId);
+  applySavedStyles(slide);
+
   const deckId = window.location.pathname.split('/')[2] ?? '';
-  const style = document.createElement('style');
-  style.textContent = `
-    #pw-hover-frame {
-      position: fixed;
-      border: 2px solid #5ac8fa;
-      pointer-events: none;
-      z-index: 2147483646;
-      display: none;
-      transition: all 0.1s ease;
-      box-sizing: border-box;
-      background: rgba(90, 200, 250, 0.10);
-      box-shadow: 0 0 24px rgba(90, 200, 250, 0.25);
-      border-radius: 8px;
-    }
-    #pw-hover-label {
-      position: fixed;
-      z-index: 2147483647;
-      display: none;
-      max-width: 420px;
-      overflow-wrap: anywhere;
-      padding: 6px 8px;
-      border-radius: 10px;
-      color: white;
-      background: rgba(3, 7, 18, 0.96);
-      border: 1px solid rgba(255,255,255,0.12);
-      box-shadow: 0 10px 30px rgba(0,0,0,0.35);
-      font: 12px/1.35 ui-monospace, SFMono-Regular, Menlo, monospace;
-      pointer-events: none;
-      transition: all 0.1s ease;
-    }
-    #pw-click-menu {
-      position: fixed;
-      z-index: 2147483647;
-      display: none;
-      width: 360px;
-      padding: 10px;
-      border-radius: 12px;
-      color: white;
-      background: rgba(3, 7, 18, 0.98);
-      border: 1px solid rgba(255,255,255,0.12);
-      box-shadow: 0 10px 30px rgba(0,0,0,0.35);
-      font: 12px/1.35 ui-monospace, SFMono-Regular, Menlo, monospace;
-    }
-    #pw-click-menu .pw-title {
-      color: #8bd6ff;
-      margin-bottom: 8px;
-      overflow-wrap: anywhere;
-    }
-    #pw-click-menu label {
-      display: block;
-      margin-top: 8px;
-      margin-bottom: 4px;
-      color: rgba(255,255,255,0.8);
-    }
-    #pw-click-menu input,
-    #pw-click-menu textarea {
-      width: 100%;
-      border-radius: 8px;
-      border: 1px solid rgba(255,255,255,0.16);
-      background: rgba(255,255,255,0.04);
-      color: white;
-      padding: 8px;
-      resize: vertical;
-      font: inherit;
-      box-sizing: border-box;
-    }
-    #pw-click-menu textarea {
-      min-height: 90px;
-    }
-    #pw-click-menu button {
-      background: #70d8ff;
-      color: #04111d;
-      border: 0;
-      cursor: pointer;
-      padding: 8px 12px;
-      border-radius: 8px;
-      font: inherit;
-      font-weight: 700;
-      box-shadow: 0 6px 18px rgba(0,0,0,0.28);
-    }
-  `;
-  document.head.appendChild(style);
+  const api = createSlideApi({ deckId, slideId });
+  const overlay = createOverlay();
 
-  const hoverFrame = document.createElement('div');
-  hoverFrame.id = 'pw-hover-frame';
-  document.body.appendChild(hoverFrame);
+  const debug = (window.__pwDebug = window.__pwDebug ?? { events: [] });
 
-  const hoverLabel = document.createElement('div');
-  hoverLabel.id = 'pw-hover-label';
-  document.body.appendChild(hoverLabel);
-
-  const clickMenu = document.createElement('div');
-  clickMenu.id = 'pw-click-menu';
-  clickMenu.innerHTML = `
-    <div class="pw-title"></div>
-    <label>Add annotation</label>
-    <input type="text" placeholder="Press Return to send annotation" />
-    <div class="pw-content-editor">
-      <label>Modify content</label>
-      <textarea placeholder="Slide-data-backed content appears here"></textarea>
-    </div>
-    <div class="pw-actions" style="margin-top:8px;">
-      <button data-action="submit">Submit</button>
-    </div>
-  `;
-  document.body.appendChild(clickMenu);
-
-  const annotationInput = clickMenu.querySelector('input');
-  const contentEditor = clickMenu.querySelector('.pw-content-editor');
-  const contentInput = clickMenu.querySelector('textarea');
   let currentElement = null;
-  let currentBindingElement = null;
-  let currentId = null;
   let currentVariableKey = null;
-  let currentVariableMode = null;
-  let currentDebounce = null;
-  let pendingPersistValue = null;
-
-  function cssPath(el) {
-    const path = [];
-    while (el && el.nodeType === Node.ELEMENT_NODE && el.tagName !== 'BODY') {
-      let selector = el.nodeName.toLowerCase();
-      let sib = el;
-      let nth = 1;
-      while ((sib = sib.previousElementSibling)) {
-        if (sib.nodeName === el.nodeName) nth += 1;
-      }
-      selector += `:nth-of-type(${nth})`;
-      path.unshift(selector);
-      el = el.parentNode;
-    }
-    return path.join(' > ');
-  }
-
-  function ensureVisualElementIds() {
-    const candidates = Array.from(document.body.querySelectorAll('*'));
-    for (const el of candidates) {
-      if (['SCRIPT', 'STYLE', 'META', 'LINK', 'BASE', 'TITLE'].includes(el.tagName)) continue;
-      if (el.id && (el.id.startsWith('pw-') || el.id.includes('.'))) continue;
-      const rect = el.getBoundingClientRect();
-      if (rect.width <= 0 || rect.height <= 0) continue;
-      if (!el.id) {
-        const hex = Array.from(cssPath(el)).reduce((acc, ch) => ((acc * 33) ^ ch.charCodeAt(0)) >>> 0, 5381).toString(16).slice(0, 8);
-        el.id = `${slideId}.${hex}`;
-      }
-    }
-  }
-
-  function getInspectableElement(target) {
-    if (!(target instanceof Element)) return null;
-    if (clickMenu.contains(target)) return null;
-    let el = target;
-    while (el && el !== document.body) {
-      const rect = el.getBoundingClientRect();
-      const id = el.getAttribute('id') ?? '';
-      if (rect.width > 0 && rect.height > 0 && id.includes('.') && !id.startsWith('pw-')) return el;
-      el = el.parentElement;
-    }
-    return null;
-  }
-
-  function getEditableBinding(element) {
-    return element.closest('[data-variable-key]');
-  }
-
-  function showFrameForElement(element, clientX, clientY) {
-    const rect = element.getBoundingClientRect();
-    hoverFrame.style.display = 'block';
-    hoverFrame.style.width = `${rect.width}px`;
-    hoverFrame.style.height = `${rect.height}px`;
-    hoverFrame.style.top = `${rect.top}px`;
-    hoverFrame.style.left = `${rect.left}px`;
-
-    hoverLabel.textContent = element.getAttribute('id') ?? '';
-    hoverLabel.style.display = 'block';
-    hoverLabel.style.left = `${Math.min(clientX + 16, window.innerWidth - 440)}px`;
-    hoverLabel.style.top = `${Math.min(clientY + 16, window.innerHeight - 60)}px`;
-  }
 
   function postSelection(elementId, note = '') {
     if (window.opener && !window.opener.closed) {
@@ -269,160 +83,161 @@ function installInspector(slideId, slide, magic) {
     }
   }
 
-  function hideInspectorUi() {
-    hoverFrame.style.display = 'none';
-    hoverLabel.style.display = 'none';
-    clickMenu.style.display = 'none';
-  }
-
-  async function persistVariable(value) {
-    if (!currentVariableKey) return;
-    const response = await fetch(`${window.location.origin}/api/update-slide-variable`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        deckId,
-        slideId,
-        variableKey: currentVariableKey,
-        value,
-      }),
-    });
-    if (!response.ok) {
-      throw new Error('Failed to update manifest variable');
+  function syncResetStyleButton() {
+    if (Object.keys(slide.style ?? {}).length > 0) {
+      overlay.showResetStyleButton();
+    } else {
+      overlay.hideResetStyleButton();
     }
   }
 
-  ensureVisualElementIds();
-
-  async function submitInspectorChanges() {
-    if (!currentId) return;
-
-    const note = annotationInput.value.trim();
-    if (note) {
-      postSelection(currentId, note);
-      annotationInput.value = '';
-      hoverLabel.textContent = `${currentId} — annotation sent to control panel`;
-    }
-
-    if (currentVariableKey) {
-      const value = contentInput.value;
-      try {
-        await persistVariable(value);
-        hoverLabel.textContent = `${currentId} — slide data updated; reloading`;
-        window.setTimeout(() => window.location.reload(), 120);
-      } catch {
-        hoverLabel.textContent = `${currentId} — failed to update manifest`;
-      }
-    }
-  }
-
-  annotationInput.addEventListener('keydown', (event) => {
-    if (event.key !== 'Enter') return;
-    event.preventDefault();
-    void submitInspectorChanges();
-  });
-
-  contentInput.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') {
-      event.preventDefault();
-      hideInspectorUi();
+  function syncInspectorFromSelection(styleState = null) {
+    if (!currentElement) {
+      syncResetStyleButton();
       return;
     }
-    if (event.key !== 'Enter') return;
-    if (event.shiftKey) return;
-    event.preventDefault();
-    void submitInspectorChanges();
+    const editable = getDirectEditableBinding(currentElement);
+    currentVariableKey = editable?.getAttribute('data-variable-key') ?? null;
+    inspector.update({
+      elementId: currentElement.id,
+      contentEditable: Boolean(currentVariableKey && slide.variables?.[currentVariableKey]),
+      contentValue: currentVariableKey ? slide.variables?.[currentVariableKey]?.value ?? '' : '',
+      styleActive: styleState?.active ?? false,
+      styleDescriptors: styleState?.descriptors ?? [],
+      styleValues: styleState?.styles ?? {},
+      preserveAspectRatio: styleState?.preserveAspectRatio ?? false,
+      canUndo: styleState?.canUndo ?? false,
+      canRedo: styleState?.canRedo ?? false,
+    });
+    syncResetStyleButton();
+  }
+
+  const inspector = createInspector({
+    async onSubmit() {
+      if (!currentElement) return;
+      const note = inspector.annotationInput.value.trim();
+      if (note) {
+        postSelection(currentElement.id, note);
+        inspector.annotationInput.value = '';
+      }
+      if (currentVariableKey) {
+        await api.updateVariable(currentVariableKey, inspector.contentInput.value);
+        window.setTimeout(() => window.location.reload(), 80);
+      }
+    },
+    async onToggleStyle() {
+      const state = styleEditor.getState();
+      if (!state.selectedElement) return;
+      if (state.active) {
+        await styleEditor.resetSelection();
+      } else {
+        styleEditor.activateSelection();
+      }
+    },
+    onStyleInputFocus(property) {
+      styleEditor.beginPropertyEdit(property);
+    },
+    onStyleInputChange(property, value) {
+      styleEditor.updateSingleProperty(property, value);
+    },
+    onStyleInputCommit() {
+      styleEditor.commitPropertyChange();
+    },
+    onStyleWheel(event, property, input) {
+      event.preventDefault();
+      styleEditor.nudgeProperty(property, event.deltaY < 0 ? 1 : -1);
+      const state = styleEditor.getState();
+      if (state.styles[property] != null) {
+        input.value = state.styles[property];
+      }
+    },
+    onUndo() {
+      styleEditor.undo();
+    },
+    onRedo() {
+      styleEditor.redo();
+    },
+    onToggleAspectLock() {
+      const state = styleEditor.getState();
+      styleEditor.setPreserveAspectRatio(!state.preserveAspectRatio);
+    },
+    onHide() {
+      hideUi();
+    },
   });
 
+  overlay.resetStyleButton.addEventListener('click', async (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+    await api.resetAllStyles();
+    window.location.reload();
+  });
+
+  syncResetStyleButton();
+
+  const styleEditor = createStyleEditor({
+    slide,
+    api,
+    overlay,
+    debug,
+    onStateChange(state) {
+      debug.state = state;
+      if (currentElement && state.selectedElement === currentElement) {
+        syncInspectorFromSelection(state);
+      }
+    },
+  });
+
+  function hideUi() {
+    inspector.hide();
+    overlay.hideHover();
+    overlay.hideSelection();
+    styleEditor.setSelectedElement(null);
+    currentElement = null;
+    currentVariableKey = null;
+  }
+
   document.addEventListener('mouseover', (event) => {
-    const element = getInspectableElement(event.target);
+    const element = getInspectableElement(event.target, inspector.clickMenu);
     if (!element) return;
-    currentElement = element;
-    currentId = element.getAttribute('id') ?? null;
-    showFrameForElement(element, event.clientX, event.clientY);
+    overlay.showHoverForElement(element, event.clientX, event.clientY);
   }, true);
 
   document.addEventListener('mousemove', (event) => {
-    const element = getInspectableElement(event.target);
-    if (element) {
-      currentElement = element;
-      currentId = element.getAttribute('id') ?? null;
-      showFrameForElement(element, event.clientX, event.clientY);
-    }
+    const element = getInspectableElement(event.target, inspector.clickMenu);
+    if (!element) return;
+    overlay.showHoverForElement(element, event.clientX, event.clientY);
   }, true);
 
   document.addEventListener('mouseleave', () => {
-    hoverFrame.style.display = 'none';
-    hoverLabel.style.display = 'none';
+    overlay.hideHover();
   }, true);
 
   document.addEventListener('keydown', (event) => {
     if (event.key !== 'Escape') return;
-    hideInspectorUi();
+    hideUi();
   }, true);
 
   document.addEventListener('click', (event) => {
-    if (event.target instanceof Element && clickMenu.contains(event.target)) {
+    if (event.target instanceof Element && (inspector.clickMenu.contains(event.target) || overlay.resetStyleButton.contains(event.target))) {
       return;
     }
 
-    const element = getInspectableElement(event.target);
+    const element = getInspectableElement(event.target, inspector.clickMenu);
     if (!element) {
-      clickMenu.style.display = 'none';
+      hideUi();
       return;
     }
 
     event.preventDefault();
     event.stopPropagation();
     currentElement = element;
-    currentId = element.getAttribute('id') ?? null;
-
-    const editable = getEditableBinding(element);
-    const isDirectlyEditable = editable === element;
-    currentBindingElement = isDirectlyEditable ? editable : null;
-    currentVariableKey = isDirectlyEditable ? editable?.getAttribute('data-variable-key') ?? null : null;
-    currentVariableMode = isDirectlyEditable ? editable?.getAttribute('data-variable-mode') ?? null : null;
-    pendingPersistValue = null;
-
-    clickMenu.querySelector('.pw-title').textContent = currentId ?? '';
-    annotationInput.value = '';
-
-    if (currentVariableKey && slide.variables?.[currentVariableKey]) {
-      contentEditor.style.display = 'block';
-      contentInput.disabled = false;
-      contentInput.value = slide.variables[currentVariableKey].value;
-    } else {
-      contentEditor.style.display = 'none';
-      contentInput.disabled = true;
-      contentInput.value = '';
-    }
-
-    clickMenu.style.display = 'block';
-    clickMenu.style.left = `${Math.min(event.clientX + 16, window.innerWidth - 380)}px`;
-    clickMenu.style.top = `${Math.min(event.clientY + 16, window.innerHeight - 260)}px`;
-    postSelection(currentId ?? '');
-    window.setTimeout(() => annotationInput.focus(), 0);
+    styleEditor.setSelectedElement(element);
+    syncInspectorFromSelection(styleEditor.getState());
+    inspector.showAt(event.clientX + 16, event.clientY + 16);
+    inspector.focusAnnotation();
+    postSelection(currentElement.id);
   }, true);
-
-  clickMenu.addEventListener('click', (event) => {
-    const button = event.target instanceof Element ? event.target.closest('[data-action="submit"]') : null;
-    if (!button) return;
-    event.preventDefault();
-    event.stopPropagation();
-    void submitInspectorChanges();
-  }, true);
-}
-
-async function main() {
-  const slideId = document.querySelector('meta[name="slide-id"]')?.getAttribute('content');
-  if (!slideId) return;
-
-  const manifest = await loadManifest();
-  if (!(manifest.slides ?? []).includes(slideId)) throw new Error(`Slide ${slideId} not found in manifest`);
-
-  const slide = await loadSlideData(slideId);
-  const magic = applyBindings(slide, manifest);
-  installInspector(slideId, slide, magic);
 }
 
 void main();
