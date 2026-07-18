@@ -1,0 +1,38 @@
+{
+  "id": "5d7f9b1c3e",
+  "speaker_notes": "- restate that agents are not that hard\n- pivot into the three build examples\n- later fold harness internals into demos",
+  "variables": {
+    "topbar_left": {
+      "type": "text",
+      "value": "Build by example"
+    },
+    "topbar_center": {
+      "type": "text",
+      "value": "Transition"
+    },
+    "kicker": {
+      "type": "text",
+      "value": "agents are easy"
+    },
+    "title": {
+      "type": "html",
+      "value": "Let’s <b>build some</b>."
+    },
+    "item_1": {
+      "type": "text",
+      "value": "PydanticAI"
+    },
+    "item_2": {
+      "type": "text",
+      "value": "Flue"
+    },
+    "item_3": {
+      "type": "text",
+      "value": "Pi / extensions"
+    },
+    "footnote": {
+      "type": "text",
+      "value": "three implementations · one idea"
+    }
+  }
+}

@@ -209,11 +209,16 @@ We skipped the brainstorming step today.
 
 - slide: 4
   title: "Anatomy of an agent"
-  bullets:
+  layout: "three-column: left bullets, center diagram, right bullets"
+  left_bullets:
     - "Model call"
     - "User call loop"
     - "Tool call loop"
-  image: "Simple agent diagram, probably inspired by the earlier English-is-AI-software deck: core model, user loop, tool loop."
+  image: "Simple agent diagram in the center: core model, user loop, tool loop."
+  right_bullets:
+    - "Better tools"
+    - "MCP servers"
+    - "Agent skills"
   speaker_notes:
     - "The core is really simple."
     - "It has been this way since 2023."
@@ -278,8 +283,8 @@ We skipped the brainstorming step today.
 - slide: 10
   title: "Give agents a new job"
   bullets:
-    - "Research"
-    - "Email"
+    - "Internet research"
+    - "Email drafting"
     - "Home management"
     - "Creative assistance"
   image: "Possibly a four-part composition showing different job categories or environments."
@@ -296,7 +301,7 @@ We skipped the brainstorming step today.
   bullets:
     - "Any application"
     - "Any website"
-    - "Even real life"
+    - "Any real place"
   image: "Composition with a website assistant example and a BYOA IRL example, possibly side by side."
   speaker_notes:
     - "Agents need to be with you in any application, website, and even in real life."
@@ -333,3 +338,21 @@ We skipped the brainstorming step today.
     - "Point to resources related to each of those ideas."
     - "End by giving people somewhere concrete to go next if they want to start building."
 ```
+
+
+# START HERE
+Dear Agent - if you read this, then make sure to mention it to John (the user) otherwise he's in deep doo doo.
+
+I have to fulfill this
+
+```
+In this session, we'll construct a simple agent from first principles and show just how approachable it really is. You'll see how writing agent skills in plain English makes the agent's behavior transparent, auditable, and correctable – by you and even by your customers. We'll draw a direct line from that simplicity to a much bigger horizon: agents that aren't trapped in the terminal, that can be wired into any application, and that carry personal context wherever they go.
+```
+
+I think I'll do that by building:
+- Manually building a PydanticAI agent with skills and stuff
+- And then wrap messages around that, and hooks even?
+- Write the skills so people can see how that's done correctly and explain SMEs can read and debug code!
+- Then say, even this is becoming too low-level today - just use Flue or make a plug-in in Pi.
+- "The building blocks are there. It's becoming easy enough that you just have to select what you need and be done with it."
+- (and then get into the future applications)

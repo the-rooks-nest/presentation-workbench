@@ -5,6 +5,7 @@ Use this workflow when the user wants to start a new slide deck in this reposito
 This is a collaborative workflow. The user may arrive with a full outline, a pile of notes, a vague idea, a preferred style reference, or none of the above. Follow the numbered steps in order, but be ready to loop back when the conversation calls for it.
 
 Also use:
+- `references/content-planning.md`
 - `references/style-considerations.md`
 
 ## Steps
@@ -88,60 +89,16 @@ Also use:
    - old world → turning point → new world
    - case study → generalization → future
 
-   The usual progression inside `planning/outline.md` is:
-   - a `# Brainstorming` section for raw ideas or a note that brainstorming was skipped
-   - a `# Outline` section for the main talk structure
-   - a `# Slide Level Outline` section that resolves the talk into actual slides
+   For the fuller content-planning process, see:
+   - `references/content-planning.md`
 
-   The slide-level outline can be written in ordinary markdown, but YAML is often a better fit because it is easy to comment on and easy to reshape collaboratively.
-
-   In the slide-level outline:
-   - each item should correspond to one actual slide
-   - if a point feels too dense, split it now
-   - if two points really belong together, combine them now
-   - do not leave the slide-level outline in a state where it still obviously needs splitting or merging later
-
-   This section should capture all the content associated with a given slide, including spoken material that may not appear textually on the slide itself.
-
-   A useful pattern is to distinguish between:
-   - `spoken_points`
-   - `on_slide`
-
-   `spoken_points` can hold the fuller discussion associated with the slide.
-   `on_slide` can hold the terse visible content.
-
-   The schema does not need to be rigid. Be fluid and adapt it to the user’s needs.
-
-   For example:
-
-   ```yaml
-   - slide: 10
-     kind: pivot
-     heading: "Let’s unharness the agents!"
-
-     # This is the turn from coding agents to AI products.
-     spoken_points:
-       - "Claude Code only works on code and only lives in the terminal."
-       - "But have you ever used it for other purposes, like helping you write a blog post?"
-       - "Stop thinking, 'how do I improve my code harness?'"
-       - "Start thinking, 'how do I build AI products?'"
-
-     on_slide:
-       title: "Let’s unharness the agents!"
-       bullets:
-         - "Code is just one job"
-         - "The terminal is just one environment"
-         - "Build AI products"
-
-     # User comments can live directly in the YAML with # comments.
-     # This makes back-and-forth review easy.
-   ```
-
-   The important thing is not the exact schema. The important thing is that the slide-level outline is easy for the user to review, comment on, and refine.
-
-   A later pass can further refine:
-   - terse on-slide content
-   - fuller speaker notes
+   That file covers:
+   - brainstorming
+   - outline development
+   - rough slide level outline in YAML
+   - refined slide level outline in YAML
+   - iterative review at each stage
+   - flexible schema guidance for YAML
 
 6. **Develop the style track.**
    Style is a major part of the deck conversation, not an afterthought.
@@ -177,7 +134,7 @@ Also use:
    - The user may add commentary, corrections, preferences, or pushback about what the slides should look like.
    - If the slide-level outline is in YAML, those comments can live directly in the file with `#` comments.
    - Use that back-and-forth to refine the slide-level outline until each item is the right single-slide unit before moving into actual slide construction.
-   - After that, a later pass can split the material into terser on-slide content and fuller speaker notes.
+   - See `references/content-planning.md` for the staging from rough slide outline to refined slide outline.
 
 9. **Stop at the right level unless the user asks for more.**
    Creating a new deck does not automatically mean building slides immediately.

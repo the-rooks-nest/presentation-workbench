@@ -27,6 +27,7 @@ Important modeling rules:
 - Per-slide image paths and alt text belong in `slides/<id>.json`.
 - Slide HTML files should be valid standalone documents.
 - Text- and image-bearing elements should have stable DOM ids.
+- Fit-to-screen behavior is owned by the shared runtime. Do not rely on per-slide custom scaling logic.
 
 ## Main workflow: creating a new slide deck
 
@@ -65,12 +66,15 @@ This includes:
 - automated summaries of source material when helpful
 - ideation / brainstorming
 - organizing ideas into an outline
-- crafting a slide-level outline beneath that outline, where each item is one actual slide
-- often expressing that slide-level outline in YAML for easy review and commented back-and-forth
+- drafting a rough slide level outline
+- refining that into a more slide-shaped plan
 - iterative commentary with the user about what the slides should actually look like
 - later separating fuller speaker notes from terser on-slide content
 - `planning/outline.md`
 - optionally `planning/automated-analysis.md`
+
+For the detailed content-planning workflow, see:
+- `references/content-planning.md`
 
 ### 2. Style
 This includes:
@@ -116,10 +120,16 @@ The following workflows belong in this skill but are only placeholders for now:
   - improve hierarchy and consistency
   - prepare for render / export / rehearsal
 
+## Writing rule
+
+- Do not use em dashes in slide copy, planning docs, speaker notes, or skill examples.
+- Prefer commas, periods, parentheses, colons, or a simple hyphen when needed.
+
 ## References
 
 - Manifest format: `references/manifest-format.md`
 - Magic variables: `references/magic-variables.md`
 - Slide runtime / templating JavaScript snippet: `references/slide-runtime-pattern.md`
 - New deck workflow: `references/creating-a-new-deck.md`
+- Content planning workflow: `references/content-planning.md`
 - Style workflow and philosophy: `references/style-considerations.md`

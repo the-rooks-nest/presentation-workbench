@@ -1,0 +1,70 @@
+{
+  "id": "ce4a6c8d0f",
+  "speaker_notes": "- restate the key points\n- point to resources\n- give people something concrete to do next",
+  "variables": {
+    "topbar_left": {
+      "type": "text",
+      "value": "Wrap-up"
+    },
+    "topbar_center": {
+      "type": "text",
+      "value": "What to do next"
+    },
+    "kicker": {
+      "type": "text",
+      "value": "wrap-up"
+    },
+    "title": {
+      "type": "html",
+      "value": "Agents are simpler than they seem — and the horizon is <b>much bigger</b> than coding tools."
+    },
+    "bullet_list": {
+      "type": "html",
+      "value": "<li>The harness framing is too narrow.</li><li>Understand agents well enough to build or adapt them.</li><li>Think beyond coding and beyond the terminal.</li></ul>"
+    },
+    "qr_1_src": {
+      "type": "text",
+      "value": "assets/qr_codebase.png"
+    },
+    "qr_1_alt": {
+      "type": "text",
+      "value": "QR code for codebase"
+    },
+    "qr_1_label": {
+      "type": "text",
+      "value": "The codebase"
+    },
+    "qr_2_src": {
+      "type": "text",
+      "value": "assets/qr_live.png"
+    },
+    "qr_2_alt": {
+      "type": "text",
+      "value": "QR code for live streams"
+    },
+    "qr_2_label": {
+      "type": "text",
+      "value": "Rook live streams"
+    },
+    "qr_3_src": {
+      "type": "text",
+      "value": "assets/qr_arcturus.png"
+    },
+    "qr_3_alt": {
+      "type": "text",
+      "value": "QR code for Arcturus Labs"
+    },
+    "qr_3_label": {
+      "type": "text",
+      "value": "Arcturus Labs blog"
+    },
+    "resource_note": {
+      "type": "text",
+      "value": "Take a QR code, read something, and go build an agent."
+    },
+    "footnote": {
+      "type": "text",
+      "value": "simpler · broader · buildable"
+    }
+  }
+}

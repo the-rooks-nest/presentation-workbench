@@ -1,0 +1,46 @@
+{
+  "id": "bd3f5b7c9e",
+  "speaker_notes": "- agents need to be with you in any application, website, and real place\n- website assistants are weak because they are not your assistant\n- BYOA and Kroger example",
+  "variables": {
+    "topbar_left": {
+      "type": "text",
+      "value": "Beyond the terminal"
+    },
+    "topbar_center": {
+      "type": "text",
+      "value": "Environment-aware agents"
+    },
+    "kicker": {
+      "type": "text",
+      "value": "let them roam outside the terminal"
+    },
+    "title": {
+      "type": "html",
+      "value": "Your agent should be able to go with you into <b>applications</b>, <b>websites</b>, and <b>real places</b>."
+    },
+    "left_list": {
+      "type": "html",
+      "value": "<li>Any application</li><li>Any website</li><li>Any real place</li></ul>"
+    },
+    "web_chip": {
+      "type": "text",
+      "value": "BYOA on the web"
+    },
+    "web_body": {
+      "type": "html",
+      "value": "Ordinary website assistants are weak because they are not <b>your</b> assistant. BYOA means bringing the assistant that already knows you and letting it interact with the site on your behalf."
+    },
+    "irl_chip": {
+      "type": "text",
+      "value": "BYOA in real life"
+    },
+    "irl_body": {
+      "type": "html",
+      "value": "Walk into Kroger. Your agent downloads vetted skills, already knows your shopping list and preferences, finds the best deals, makes substitutions, and helps you navigate the aisles quickly."
+    },
+    "footnote": {
+      "type": "text",
+      "value": "website assistant · kroger example"
+    }
+  }
+}

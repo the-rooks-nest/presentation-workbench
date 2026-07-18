@@ -1,0 +1,42 @@
+{
+  "id": "7f9b1d3e5a",
+  "speaker_notes": "- lego blocks and composable pieces\n- assemble what you need\n- emphasize modularity and composition",
+  "variables": {
+    "topbar_left": {
+      "type": "text",
+      "value": "Build example"
+    },
+    "topbar_center": {
+      "type": "text",
+      "value": "Flue"
+    },
+    "kicker": {
+      "type": "text",
+      "value": "build example 2"
+    },
+    "title": {
+      "type": "html",
+      "value": "<b>Flue</b> feels like assembling agent lego blocks."
+    },
+    "bullet_list": {
+      "type": "html",
+      "value": "<li>Lego blocks / composable pieces</li><li>Assemble what you need</li><li>Modularity and composition</li></ul>"
+    },
+    "visual_chip": {
+      "type": "text",
+      "value": "Visual direction"
+    },
+    "visual_title": {
+      "type": "html",
+      "value": "Reusable parts, not a mystery box"
+    },
+    "visual_brief": {
+      "type": "text",
+      "value": "A composition of parts or components laid out as reusable building blocks would reinforce the point."
+    },
+    "footnote": {
+      "type": "text",
+      "value": "composition · modularity"
+    }
+  }
+}

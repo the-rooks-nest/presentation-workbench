@@ -1,9 +1,10 @@
 {
   "id": "1c3b5a7e9d",
+  "speaker_notes": "- open the talk\n- establish the title and framing\n- note that this is the O'Reilly version",
   "variables": {
     "event_line": {
       "type": "text",
-      "value": "O\u2019Reilly Superstream \u00b7 {{deck_date}}"
+      "value": "O’Reilly Superstream · {{deck_date}}"
     },
     "frame_label": {
       "type": "text",
@@ -19,7 +20,7 @@
     },
     "card_brand": {
       "type": "text",
-      "value": "O\u2019Reilly"
+      "value": "O’Reilly"
     },
     "card_chip": {
       "type": "text",
@@ -35,11 +36,11 @@
     },
     "org_line": {
       "type": "text",
-      "value": "AI product consulting \u00b7 applied agent systems"
+      "value": "AI product consulting · applied agent systems"
     },
     "footnote": {
       "type": "text",
-      "value": "The harness is the agent \u2014 and you can build one."
+      "value": "The harness is the agent — and you can build one."
     },
     "speaker_photo_src": {
       "type": "text",

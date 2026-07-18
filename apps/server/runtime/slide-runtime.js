@@ -44,7 +44,7 @@ function getInspectableElement(target, clickMenu, slide) {
     const id = el.getAttribute('id') ?? '';
     const hasSavedStyle = Boolean(slide?.style?.[id]);
     const isGenerated = el.dataset.pwGeneratedId === 'true';
-    if (rect.width > 0 && rect.height > 0 && id.includes('.') && !id.startsWith('pw-') && (!isGenerated || hasSavedStyle)) return el;
+    if (rect.width > 0 && rect.height > 0 && id.includes('.') && !id.startsWith('pw-')) return el;
     el = el.parentElement;
   }
   return null;
@@ -55,12 +55,48 @@ function getDirectEditableBinding(element) {
   return editable === element ? editable : null;
 }
 
+function enableAutoFit(manifest) {
+  const width = manifest?.slideSize?.width ?? 1920;
+  const height = manifest?.slideSize?.height ?? 1080;
+  const scaleTarget = document.getElementById('deckScale') ?? document.querySelector('.deck-scale') ?? document.querySelector('section.slide');
+  const shell = document.querySelector('.deck-shell');
+
+  if (shell instanceof HTMLElement) {
+    Object.assign(shell.style, {
+      width: '100vw',
+      height: '100vh',
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      overflow: 'hidden',
+    });
+  }
+
+  if (!(scaleTarget instanceof HTMLElement)) return;
+
+  Object.assign(scaleTarget.style, {
+    width: `${width}px`,
+    height: `${height}px`,
+    transformOrigin: 'center center',
+  });
+
+  function fit() {
+    const s = Math.min(window.innerWidth / width, window.innerHeight / height);
+    scaleTarget.style.transform = `scale(${s})`;
+  }
+
+  window.addEventListener('resize', fit);
+  fit();
+}
+
 async function main() {
   const slideId = document.querySelector('meta[name="slide-id"]')?.getAttribute('content');
   if (!slideId) return;
 
   const manifest = await loadManifest();
   if (!(manifest.slides ?? []).includes(slideId)) throw new Error(`Slide ${slideId} not found in manifest`);
+
+  enableAutoFit(manifest);
 
   const slide = await loadSlideData(slideId);
   applyBindings(slide, manifest);

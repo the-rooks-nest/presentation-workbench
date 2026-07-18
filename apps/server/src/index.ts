@@ -18,7 +18,7 @@ const repoRoot = path.resolve(__dirname, '../../..');
 const webDistDir = path.resolve(repoRoot, 'apps/web/dist');
 const runtimeDir = path.resolve(repoRoot, 'apps/server/runtime');
 const slideRuntimePath = path.resolve(runtimeDir, 'slide-runtime.js');
-const exampleDeckPath = path.resolve(repoRoot, 'examples/english-is-ai-software');
+const exampleDeckPath = path.resolve(repoRoot, 'examples/build-your-own-agent');
 
 const defaultPort = Number(process.env.PORT ?? 4312);
 const defaultHost = process.env.HOST ?? '127.0.0.1';
@@ -38,6 +38,10 @@ await app.register(fastifyStatic, {
 });
 
 const openDeckBodySchema = z.object({
+  deckPath: z.string().min(1),
+});
+
+const validateProjectStructureBodySchema = z.object({
   deckPath: z.string().min(1),
 });
 
@@ -176,6 +180,17 @@ app.post('/api/open-deck', async (request, reply) => {
   }
 });
 
+app.post('/api/validate-project-structure', async (request, reply) => {
+  const { deckPath } = validateProjectStructureBodySchema.parse(request.body);
+
+  try {
+    return await validateProjectStructure(deckPath);
+  } catch (error) {
+    request.log.error(error);
+    return reply.code(400).send({ error: 'Could not validate project structure.' });
+  }
+});
+
 app.get('/api/decks/:deckId', async (request, reply) => {
   const paramsSchema = z.object({ deckId: z.string().min(1) });
   const { deckId } = paramsSchema.parse(request.params);
@@ -258,6 +273,136 @@ async function sendDeckFile(deckId: string, relativePath: string, reply: Fastify
     request.log.error(error);
     return reply.code(404).send({ error: 'Deck file not found.' });
   }
+}
+
+async function validateProjectStructure(deckPath: string) {
+  const normalizedDeckPath = path.resolve(deckPath);
+  const errors: string[] = [];
+  const warnings: string[] = [];
+  const requiredDirs = ['assets', 'planning', 'rendered-slides', 'slides'];
+  const requiredFiles = ['manifest.json', 'styles.css'];
+
+  for (const dirName of requiredDirs) {
+    try {
+      const stat = await fs.stat(path.join(normalizedDeckPath, dirName));
+      if (!stat.isDirectory()) {
+        errors.push(`${dirName} exists but is not a directory.`);
+      }
+    } catch {
+      errors.push(`Missing required directory: ${dirName}`);
+    }
+  }
+
+  for (const fileName of requiredFiles) {
+    try {
+      const stat = await fs.stat(path.join(normalizedDeckPath, fileName));
+      if (!stat.isFile()) {
+        errors.push(`${fileName} exists but is not a file.`);
+      }
+    } catch {
+      errors.push(`Missing required file: ${fileName}`);
+    }
+  }
+
+  let manifestSlides: string[] = [];
+  try {
+    const { manifest } = await readDeckManifest(normalizedDeckPath);
+    manifestSlides = manifest.slides;
+  } catch (error) {
+    errors.push(`Invalid manifest.json: ${error instanceof Error ? error.message : 'Unknown error.'}`);
+  }
+
+  const slidesDir = path.join(normalizedDeckPath, 'slides');
+  const htmlIds = new Set<string>();
+  const jsonIds = new Set<string>();
+  const slideReports: Array<{ slideId: string; ok: boolean; errors: string[]; warnings: string[] }> = [];
+
+  try {
+    const slideEntries = await fs.readdir(slidesDir, { withFileTypes: true });
+    for (const entry of slideEntries) {
+      if (!entry.isFile()) continue;
+      const ext = path.extname(entry.name);
+      const base = path.basename(entry.name, ext);
+      if (!/^[0-9a-f]{10}$/.test(base)) {
+        warnings.push(`Ignoring slide file with unexpected name: ${entry.name}`);
+        continue;
+      }
+      if (ext === '.html') htmlIds.add(base);
+      if (ext === '.json') jsonIds.add(base);
+    }
+  } catch {
+    // already handled by missing slides dir above
+  }
+
+  const allSlideIds = Array.from(new Set([...manifestSlides, ...htmlIds, ...jsonIds])).sort();
+
+  for (const slideId of allSlideIds) {
+    const slideErrors: string[] = [];
+    const slideWarnings: string[] = [];
+
+    if (!manifestSlides.includes(slideId)) {
+      slideWarnings.push('Slide exists on disk but is not referenced in manifest.json.');
+    }
+    if (!htmlIds.has(slideId)) {
+      slideErrors.push('Missing slides/<id>.html file.');
+    }
+    if (!jsonIds.has(slideId)) {
+      slideErrors.push('Missing slides/<id>.json file.');
+    }
+
+    if (jsonIds.has(slideId)) {
+      try {
+        await readSlideData(normalizedDeckPath, slideId);
+      } catch (error) {
+        slideErrors.push(`Invalid slide JSON: ${error instanceof Error ? error.message : 'Unknown error.'}`);
+      }
+    }
+
+    if (htmlIds.has(slideId)) {
+      try {
+        const htmlPath = path.join(slidesDir, `${slideId}.html`);
+        const htmlText = await fs.readFile(htmlPath, 'utf8');
+        const $ = loadHtml(htmlText);
+        const metaSlideId = $('meta[name="slide-id"]').attr('content');
+        const sectionSlideId = $('section.slide').first().attr('data-slide-id');
+        const baseHref = $('base').attr('href');
+        const stylesheetHref = $('link[rel="stylesheet"]').attr('href');
+        const runtimeSrc = $('script[src="slide-runtime.js"]').attr('src');
+
+        if (metaSlideId !== slideId) {
+          slideErrors.push(`HTML meta slide-id does not match file name (${metaSlideId ?? 'missing'}).`);
+        }
+        if (sectionSlideId !== slideId) {
+          slideErrors.push(`HTML section data-slide-id does not match file name (${sectionSlideId ?? 'missing'}).`);
+        }
+        if (baseHref !== '../') {
+          slideErrors.push(`HTML base href must be ../ (found ${baseHref ?? 'missing'}).`);
+        }
+        if (stylesheetHref !== 'styles.css') {
+          slideErrors.push(`HTML stylesheet href must be styles.css (found ${stylesheetHref ?? 'missing'}).`);
+        }
+        if (runtimeSrc !== 'slide-runtime.js') {
+          slideErrors.push(`HTML runtime script must be slide-runtime.js (found ${runtimeSrc ?? 'missing'}).`);
+        }
+        if ($('section.slide').length === 0) {
+          slideErrors.push('HTML must contain a top-level section.slide element.');
+        }
+      } catch (error) {
+        slideErrors.push(`Invalid slide HTML: ${error instanceof Error ? error.message : 'Unknown error.'}`);
+      }
+    }
+
+    slideReports.push({ slideId, ok: slideErrors.length === 0, errors: slideErrors, warnings: slideWarnings });
+  }
+
+  return {
+    ok: errors.length === 0 && slideReports.every((report) => report.errors.length === 0),
+    deckPath: normalizedDeckPath,
+    manifestSlides,
+    errors,
+    warnings,
+    slideReports,
+  };
 }
 
 function injectSlideRuntimeIntoHtml(html: string) {

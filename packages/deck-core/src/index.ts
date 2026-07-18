@@ -19,6 +19,7 @@ export const slideLayoutEntrySchema = z.object({
 export const slideDataSchema = z.object({
   id: slideIdSchema,
   title: z.string().optional(),
+  speaker_notes: z.string().optional(),
   variables: z.record(z.string(), slideVariableSchema).default({}),
   layout: z.record(z.string(), slideLayoutEntrySchema).default({}),
   style: z.record(z.string(), z.record(z.string(), z.string())).default({}),

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="8a0c2e4f6b" name="slide-id"/>
+<title id="8a0c2e4f6b.title_tag">Slide 8</title>
+<base href="../"/>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="styles.css" rel="stylesheet"/>
+<script defer="" src="slide-runtime.js"></script>
+</head>
+<body>
+<div class="deck-shell">
+<div class="deck-scale" id="deckScale">
+<section class="slide grain active" data-slide-id="8a0c2e4f6b">
+
+<div class="absolute inset-0 p-[96px]">
+<div class="note topbar"><span data-bind="text:topbar_left" id="8a0c2e4f6b.topbar_left"></span><span data-bind="text:topbar_center" id="8a0c2e4f6b.topbar_center"></span><span>№<span data-bind="magic:slide_number" id="8a0c2e4f6b.slide_number"></span> / <span data-bind="magic:slide_count" id="8a0c2e4f6b.slide_count"></span></span></div>
+<div class="pt-[130px] grid grid-cols-[0.95fr_1.05fr] gap-10 items-start">
+  <div>
+    <div class="eyebrow" data-bind="text:kicker" id="8a0c2e4f6b.kicker"></div>
+    <h1 class="h-lg mt-4" data-bind="html:title" id="8a0c2e4f6b.title"></h1>
+    <ul class="bullet-lg mt-10" data-bind="html:bullet_list" id="8a0c2e4f6b.bullet_list"></ul>
+  </div>
+  <div class="panel rounded-[28px] p-10 min-h-[620px] flex flex-col justify-between">
+    <div>
+      <div class="chip mb-6" data-bind="text:visual_chip" id="8a0c2e4f6b.visual_chip"></div>
+      <div class="body-lg" data-bind="html:visual_title" id="8a0c2e4f6b.visual_title"></div>
+    </div>
+    <div class="body-md muted whitespace-pre-wrap" data-bind="text:visual_brief" id="8a0c2e4f6b.visual_brief"></div>
+  </div>
+</div>
+<div class="footer-note" data-bind="text:footnote" id="8a0c2e4f6b.footnote"></div>
+</div>
+</section>
+</div>
+</div>
+<script>
+  function fit() {
+    const s = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+    document.getElementById('deckScale').style.transform = `scale(${s})`;
+  }
+  window.addEventListener('resize', fit);
+  fit();
+</script>
+</body>
+</html>

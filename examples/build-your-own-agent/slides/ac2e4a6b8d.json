@@ -1,0 +1,42 @@
+{
+  "id": "ac2e4a6b8d",
+  "speaker_notes": "- agents can do any job addressable via APIs\n- give examples beyond coding\n- coding is one job among many",
+  "variables": {
+    "topbar_left": {
+      "type": "text",
+      "value": "Think bigger"
+    },
+    "topbar_center": {
+      "type": "text",
+      "value": "New jobs"
+    },
+    "kicker": {
+      "type": "text",
+      "value": "give agents a new job"
+    },
+    "title": {
+      "type": "html",
+      "value": "Coding is just <b>one job</b> among many."
+    },
+    "card_1": {
+      "type": "html",
+      "value": "<div class=\"chip mb-4\">01</div><div class=\"h-md mb-4\">Internet research</div><div class=\"muted\">Research from the internet or accessible documentation.</div>"
+    },
+    "card_2": {
+      "type": "html",
+      "value": "<div class=\"chip mb-4\">02</div><div class=\"h-md mb-4\">Email drafting</div><div class=\"muted\">Review messages and prepare better drafts.</div>"
+    },
+    "card_3": {
+      "type": "html",
+      "value": "<div class=\"chip mb-4\">03</div><div class=\"h-md mb-4\">Home management</div><div class=\"muted\">Shopping lists, todos, planning, and household workflows.</div>"
+    },
+    "card_4": {
+      "type": "html",
+      "value": "<div class=\"chip mb-4\">04</div><div class=\"h-md mb-4\">Creative assistance</div><div class=\"muted\">Writing, editing, and video help.</div>"
+    },
+    "footnote": {
+      "type": "text",
+      "value": "research · email · home · creative"
+    }
+  }
+}
