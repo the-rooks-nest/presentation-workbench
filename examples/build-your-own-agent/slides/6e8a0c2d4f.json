@@ -30,6 +30,14 @@
       "type": "html",
       "value": "Small embedded agent inside an application flow"
     },
+    "visual_image_src": {
+      "type": "text",
+      "value": "assets/slide-placeholder.svg"
+    },
+    "visual_image_alt": {
+      "type": "text",
+      "value": "Placeholder image for embedded agent architecture screenshot"
+    },
     "visual_brief": {
       "type": "text",
       "value": "Use a code or architecture screenshot here. The point is to show an agent living inside a product, not inside a terminal."

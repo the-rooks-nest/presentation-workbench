@@ -30,6 +30,14 @@
       "type": "html",
       "value": "Extension surface and agent modularity"
     },
+    "visual_image_src": {
+      "type": "text",
+      "value": "assets/slide-placeholder.svg"
+    },
+    "visual_image_alt": {
+      "type": "text",
+      "value": "Placeholder image for agent extension surface"
+    },
     "visual_brief": {
       "type": "text",
       "value": "Show how the agent can be extended through a real interface rather than treated as a sealed product."

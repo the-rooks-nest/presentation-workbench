@@ -26,6 +26,14 @@
       "type": "text",
       "value": "BYOA on the web"
     },
+    "web_image_src": {
+      "type": "text",
+      "value": "assets/slide-placeholder.svg"
+    },
+    "web_image_alt": {
+      "type": "text",
+      "value": "Placeholder image for website agent interaction"
+    },
     "web_body": {
       "type": "html",
       "value": "Ordinary website assistants are weak because they are not <b>your</b> assistant. BYOA means bringing the assistant that already knows you and letting it interact with the site on your behalf."
@@ -33,6 +41,14 @@
     "irl_chip": {
       "type": "text",
       "value": "BYOA in real life"
+    },
+    "irl_image_src": {
+      "type": "text",
+      "value": "assets/slide-placeholder.svg"
+    },
+    "irl_image_alt": {
+      "type": "text",
+      "value": "Placeholder image for real-world agent assistance"
     },
     "irl_body": {
       "type": "html",

@@ -1,0 +1,10 @@
+{
+  "name": "Build Your Own Agent – Escaping the Harness",
+  "slideSize": {
+    "width": 1920,
+    "height": 1080
+  },
+  "styles": "styles.css",
+  "assetsDir": "assets",
+  "slides": []
+}

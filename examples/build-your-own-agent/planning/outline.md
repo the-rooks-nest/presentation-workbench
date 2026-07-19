@@ -356,3 +356,99 @@ I think I'll do that by building:
 - Then say, even this is becoming too low-level today - just use Flue or make a plug-in in Pi.
 - "The building blocks are there. It's becoming easy enough that you just have to select what you need and be done with it."
 - (and then get into the future applications)
+
+
+
+# Outline
+
+Intro stuff
+- Right now we're skating to where the puck is not where it's going. We're using AI to build traditional software. But in 5 years, AI will be built INTO our existing products (name several), and many people aren't prepared. The ability to build AI product will be the killer skillset in 5 years. But if you have that skillset now, you have a major leg-up on competition.
+- Goal for today: Give you that leg up
+  - Want to show you how we're thinking about AI all wrong (We're thinking about agents in way too constrained way (code and terminals)) – Everything will soon be agents
+  - Want to show you how easy it is to make an agent (we'll make 6 today)
+  - Want to open your eyes to how your new ability to build agents is going to work its way into products
+
+Demos - Making agents isn't all that complicated
+- list out all the complex capabilities of claude code and exclaim "this is so complex"
+
+1. just a model - text in, text out; we don't talk about this much any more, but you need to see the prompt going in! prompt engineering still has a place
+2. add tools and now it can get some work done
+3. that's clumsy, all this has been standardized - see how simple this is with pydantic ai
+4. with the right tools (read, write, shell) we actually have a full-fledged agent
+  a. Let's treat it like a coding agent "In /Users/johnberryman/projects/github/arcturus-labs/agents-showcase/scratch_space, create a cli tool in rust that generates the first N primes (N provided as argument), make standard rust package, build it, tell me how to run it as a one-liner (use absolute paths)"
+  b. review code and run it
+5. skills - if you can read files, that's all you need need to read skill files
+  a. also note the nice packaging of all this stuff - "capabilities" tools, and instructions, and hooks
+  b. "Research this: Why did the Roman Republic turn into the Roman Empire?"
+  c. show skill file
+  d. show results
+  e. MAJOR POINT - by providing the right instructions as skills and the right set of tools (web search in this case) you can make an agent to anything
+    - Where's the program to be a researcher? It's in the skill file.
+    - What's the language? It's English.
+    - What is the runtime? It's not python, it's the agent that we just assembled
+    - YOU CAN PROGRAM IN ENGLISH AND MAKE THE AGENT ACCOMPLISH ANYTHING - SUBJECT MATTER EXPERTS CAN READ THE CODE, DEBUG, PROGRAM!
+    - This opens up so many possibities
+  f. BUT - ask it what it just did, and it has no memory 
+6. missing user input, memory, and compaction
+  a. introducing sessions and hooks
+  b. here again - really simple, we just add another loop
+7. (maybe back in slides) but ALL of this is being standardized at this point
+  a. I've fallen in love w/ Pi (show site and show extension example)
+    - Opensource
+    - The agent knows it's own documentation and codebase
+    - The agent will help you write extensions
+  b. Flue (show site and show extension example) - list lego blocks
+
+Mind expansion
+- Hopefully I've dispelled the magic. Of making agents. But I want to expand your mental horizons about what agents can do and where they can live.
+- First is when agents live inside the application
+  - Agents don't have to work on code, they can do anything when given access to the proper tools, instructions, and data. – They can review job applications.
+  - Agents don't have to live in a terminal, they can be embedded inside other applications.
+  - Dig into ai-reviewer example (/Users/johnberryman/projects/github/arcturus-labs/agents-showcase/pydantic-ai-reviewer/src/pydantic_ai_reviewer/ai_reviewer.py)
+    - Just the same old PydanticAI but with a skill (how to review applications) and a tool (linkedin lookups) and a structured output
+  - English is the language of AI - skills are the new software - SMEs can read and debug stuff on their own. No need to translate from SME to Product Manager to Engineer to QA and back again
+  - QR code to last talk which covered this in detail
+- Next is agents will ALSO live outside of all applications ("unharness the agents")
+  - BYOA - Rook advertisement
+  - BYOA IRL - Rook advertisement
+
+End lesson review
+- Agents / Agent Harnesses are not magic at all. They are simple to understand.
+  - Today building them is like assembling lego blocks.
+  - English is the programming language of AI software. This means that the distinction between users and programmers gets blurry - and that's great. No more need for translating.
+- Agents can do anything. All they need are the right tools and (English) programming. - So think past software development!
+- Agents can live anywhere – burried inside a traditional application or interacting with a traditional application from the outside.
+- Hopefully you have the start of a skill that will make you in demand in the coming years. But I have homework for you: YOU MUST GO MAKE YOUR OWN – Do it today. It will take 1 hour, and it will make all of this stick.
+
+
+### Pi extensions
+• tools
+• skills
+• instructions
+• event hooks
+• context files
+• compaction
+• sessions
+• models/providers
+• commands
+
+### Flue building blocks
+• Agents — stateful, continuing workers
+• Workflows — finite, structured runs
+• Models — the LLM/provider choice
+• Instructions — core behavior/prompt
+• Tools — typed actions/functions
+• Skills — reusable packaged guidance
+• Actions — reusable bounded operations
+• Sandboxes — execution environments
+• Sessions — persistent conversation/working context
+• Agent IDs / instances — scoped long-lived agent identities
+• Channels — Slack, GitHub, Linear, Discord, etc.
+• Subagents — delegated specialist roles
+• Durable execution — resume after crashes/restarts
+• Database / persistence — stored conversations, runs, state
+• Runs — workflow execution records
+• Routing / HTTP exposure — make agents/workflows callable
+• SDK / client — consume agents from apps
+• Observability — tracing/telemetry
+• Attachments / image inputs — richer inputs to agents

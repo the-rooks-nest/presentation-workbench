@@ -57,9 +57,25 @@ OUTLINE_TEMPLATE = """# Brainstorming
 ## Current outline
 1. 
 
-# Slide Level Outline
+# Rough Slide Level Outline
 
-> Start mapping the outline above into likely slides here. This is a draft, not a strict one-bullet-to-one-slide rule.
+> One YAML item should correspond to one actual slide, even at this rough stage.
+> The point here is to capture the content you expect to speak to on that slide, before locking the visible slide content or detailed speaker notes.
+> Iterate until the slide breakdown feels right.
+
+```yaml
+[]
+```
+
+# Refined Slide Level Outline
+
+> Keep one YAML item per slide.
+> Now begin separating visible slide content, layout intent, image ideas, and fuller speaker notes.
+> Iterate until you agree on what belongs on each slide.
+
+```yaml
+[]
+```
 """
 
 

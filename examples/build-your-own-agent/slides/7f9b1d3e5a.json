@@ -30,6 +30,14 @@
       "type": "html",
       "value": "Reusable parts, not a mystery box"
     },
+    "visual_image_src": {
+      "type": "text",
+      "value": "assets/slide-placeholder.svg"
+    },
+    "visual_image_alt": {
+      "type": "text",
+      "value": "Placeholder image for composable agent building blocks"
+    },
     "visual_brief": {
       "type": "text",
       "value": "A composition of parts or components laid out as reusable building blocks would reinforce the point."

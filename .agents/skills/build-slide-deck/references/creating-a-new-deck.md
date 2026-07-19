@@ -130,6 +130,10 @@ Also use:
    - Keep `planning/outline.md` current as the main working narrative document.
    - Create `planning/automated-analysis.md` only when it is useful.
    - When creating automated analysis, clearly mark that it is automated and may be incomplete or wrong.
+   - Work through the content stages strictly in order: brainstorming, outline, rough slide level outline, refined slide level outline.
+   - At each stage, ask clarifying questions until you understand the universe of discourse well enough to help shape that stage.
+   - Before moving to the next stage, explicitly confirm with the user that the current stage is ready.
+   - Do not fill out later stages prematurely just because there is enough material to speculate.
    - After drafting the slide-level outline, expect the user to interact with that document.
    - The user may add commentary, corrections, preferences, or pushback about what the slides should look like.
    - If the slide-level outline is in YAML, those comments can live directly in the file with `#` comments.

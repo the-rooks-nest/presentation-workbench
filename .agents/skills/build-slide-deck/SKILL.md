@@ -9,6 +9,10 @@ This skill covers the house workflow for working on slide decks in this reposito
 
 The most developed workflow right now is **creating a new slide deck**.
 
+This workflow must be handled as a slow, collaborative, stage-by-stage process.
+Do not race ahead by filling out later planning stages prematurely.
+At each stage, ask questions, build a strong mental model of the subject matter, and confirm with the user before moving to the next stage.
+
 ## Core format
 
 A deck lives in one directory and follows this pattern:
@@ -59,6 +63,13 @@ That script deterministically creates the starter directory structure and starte
 ## Planning guidance
 
 Planning usually splits into two parallel threads:
+
+Important process rule for the content track:
+- work through the planning stages one at a time
+- the stages are: brainstorming, outline, rough slide level outline, refined slide level outline
+- at each stage, ask clarifying questions about meaning, intent, examples, and scope
+- do not draft the next stage until the user confirms the current stage is ready
+- do not auto-populate all later stages just because earlier raw material exists
 
 ### 1. Content
 This includes:

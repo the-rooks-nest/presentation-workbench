@@ -4,6 +4,11 @@ This file describes the content-development process that typically happens befor
 
 This process is collaborative and iterative. The user and agent should ask questions, react to drafts, and reshape the material together. The stages below are useful, but they are not rigid. You may loop back at any time.
 
+Process rule:
+- move through the stages one at a time
+- do not draft the next stage until the current stage is understood well and the user agrees it is ready
+- at each stage, ask questions to clarify meaning, examples, boundaries, and intent before reshaping the material
+
 Writing rule:
 - do not use em dashes in planning documents, YAML outlines, slide copy, or speaker notes
 - prefer commas, periods, parentheses, colons, or a simple hyphen when needed
@@ -44,7 +49,9 @@ Iterative review:
 - ask what is most important
 - ask what the speaker wants attention drawn to
 - ask what the audience should leave believing, feeling, or doing
+- ask what key terms, examples, or claims need clarification
 - prune weak ideas and strengthen promising ones
+- explicitly confirm with the user before moving on to the outline stage
 
 ## 2. Outline
 
@@ -89,6 +96,7 @@ Iterative review:
 - improve transitions
 - combine or split major sections
 - make sure the outline actually supports the goals of the talk
+- explicitly confirm with the user before moving on to the rough slide level outline
 
 ## 3. Rough Slide Level Outline
 
@@ -97,20 +105,20 @@ This is where the talk becomes slide-by-slide.
 Typical characteristics:
 - one item corresponds to one actual slide
 - written in YAML inside the planning document
-- gathers together the thoughts associated with each card/slide
-- does not yet worry too much about what appears on screen versus what is spoken
+- gathers together the content you expect to speak to on that slide
+- does not yet force a final decision about the exact visible slide copy, layout, or fully written speaker notes
 
 Formatting guidance:
 - use a YAML block
-- each slide gets one item
+- each slide gets one item, no exceptions
 - the schema is flexible
 - do not force a rigid structure if a looser one works better
-- at this stage, prioritize grouping the right thoughts with the right slide
+- at this stage, prioritize getting the slide breakdown right and capturing the content associated with each slide
 
 Common fields might include:
 - `slide`
 - `heading` or `title`
-- `speaker_notes`
+- `spoken_content`
 - `note`
 - `hidden`
 
@@ -120,7 +128,7 @@ Example shape:
 - slide: 9
   heading: "Let's unharness the agents!"
   note: "pivot slide"
-  speaker_notes:
+  spoken_content:
     - "Claude Code only works on code and only lives in the terminal."
     - "But have you ever used it for other purposes, like helping you write a blog post?"
     - "Stop thinking, 'how do I improve my code harness?'"
@@ -133,6 +141,7 @@ Iterative review:
 - combine thin slides
 - reorder slides for better pacing
 - let the user comment directly in or around the YAML
+- explicitly confirm with the user before moving on to the refined slide level outline
 
 ## 4. Refined Slide Level Outline
 
@@ -140,6 +149,7 @@ This is still planning, but it becomes more slide-shaped.
 
 Typical characteristics:
 - still YAML
+- still one item per actual slide
 - still flexible schema
 - now begins distinguishing the major visible parts of the slide
 - moves closer to actual slide construction
@@ -186,6 +196,7 @@ Iterative review:
 - refine image ideas
 - clarify which content belongs visibly on the slide
 - keep speaker notes fuller where useful
+- explicitly confirm with the user before moving on to actual slide construction
 
 ## YAML flexibility
 
