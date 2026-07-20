@@ -35,6 +35,7 @@ const validateProjectStructureBodySchema = z.object({
 
 const renderDeckBodySchema = z.object({
   deckId: z.string().min(1),
+  format: z.enum(['html', 'pdf', 'pptx', 'all']).default('all'),
 });
 
 const updateSlideVariableBodySchema = z.object({
@@ -653,7 +654,7 @@ app.post('/api/send-annotations-to-agent', async (request, reply) => {
 });
 
 app.post('/api/render-deck', async (request, reply) => {
-  const { deckId } = renderDeckBodySchema.parse(request.body);
+  const { deckId, format } = renderDeckBodySchema.parse(request.body);
   const deckPath = deckPathFromId(deckId);
 
   if (!deckPath) {
@@ -786,6 +787,10 @@ app.post('/api/render-deck', async (request, reply) => {
     const outputPath = path.join(renderedSlidesDir, 'slides.html');
     await fs.writeFile(outputPath, outputHtml, 'utf8');
 
+    if (format === 'html') {
+      return { ok: true, format, outputPath };
+    }
+
     const chromeExecutable = findChromeExecutable();
     const browser = await puppeteer.launch({
       executablePath: chromeExecutable,
@@ -824,50 +829,56 @@ app.post('/api/render-deck', async (request, reply) => {
         await page.close();
       }
 
-      const pdfDoc = await PDFDocument.create();
-      for (const [index, screenshot] of screenshotBuffers.entries()) {
-        const image = await pdfDoc.embedPng(screenshot);
-        const page = pdfDoc.addPage([1920, 1080]);
-        page.drawImage(image, { x: 0, y: 0, width: 1920, height: 1080 });
+      let pdfPath: string | undefined;
+      if (format === 'pdf' || format === 'all') {
+        const pdfDoc = await PDFDocument.create();
+        for (const [index, screenshot] of screenshotBuffers.entries()) {
+          const image = await pdfDoc.embedPng(screenshot);
+          const page = pdfDoc.addPage([1920, 1080]);
+          page.drawImage(image, { x: 0, y: 0, width: 1920, height: 1080 });
 
-        for (const link of slideLinks[index] ?? []) {
-          const annotation = pdfDoc.context.obj({
-            Type: PDFName.of('Annot'),
-            Subtype: PDFName.of('Link'),
-            Rect: [link.left, 1080 - (link.top + link.height), link.left + link.width, 1080 - link.top],
-            Border: [0, 0, 0],
-            A: pdfDoc.context.obj({
-              S: PDFName.of('URI'),
-              URI: PDFString.of(link.href),
-            }),
-          });
-          const annotationRef = pdfDoc.context.register(annotation);
-          page.node.addAnnot(annotationRef);
+          for (const link of slideLinks[index] ?? []) {
+            const annotation = pdfDoc.context.obj({
+              Type: PDFName.of('Annot'),
+              Subtype: PDFName.of('Link'),
+              Rect: [link.left, 1080 - (link.top + link.height), link.left + link.width, 1080 - link.top],
+              Border: [0, 0, 0],
+              A: pdfDoc.context.obj({
+                S: PDFName.of('URI'),
+                URI: PDFString.of(link.href),
+              }),
+            });
+            const annotationRef = pdfDoc.context.register(annotation);
+            page.node.addAnnot(annotationRef);
+          }
         }
-      }
-      const pdfBytes = await pdfDoc.save();
-      const pdfPath = path.join(renderedSlidesDir, 'slides.pdf');
-      await fs.writeFile(pdfPath, pdfBytes);
-
-      const PptxGenJS = (PptxGenJSModule as unknown as { default?: new () => PptxGenJSModule }).default ?? (PptxGenJSModule as unknown as new () => PptxGenJSModule);
-      const pptx = new PptxGenJS();
-      pptx.layout = 'LAYOUT_WIDE';
-      pptx.author = 'presentation-workbench';
-      pptx.subject = manifest.name;
-      pptx.title = manifest.name;
-      pptx.company = 'presentation-workbench';
-
-      for (const screenshotPath of screenshotPaths) {
-        const slidePage = pptx.addSlide();
-        slidePage.background = { color: '030712' };
-        slidePage.addImage({ path: screenshotPath, x: 0, y: 0, w: 13.333, h: 7.5 });
+        const pdfBytes = await pdfDoc.save();
+        pdfPath = path.join(renderedSlidesDir, 'slides.pdf');
+        await fs.writeFile(pdfPath, pdfBytes);
       }
 
-      const pptxPath = path.join(renderedSlidesDir, 'slides.pptx');
-      await pptx.writeFile({ fileName: pptxPath });
+      let pptxPath: string | undefined;
+      if (format === 'pptx' || format === 'all') {
+        const PptxGenJS = (PptxGenJSModule as unknown as { default?: new () => PptxGenJSModule }).default ?? (PptxGenJSModule as unknown as new () => PptxGenJSModule);
+        const pptx = new PptxGenJS();
+        pptx.layout = 'LAYOUT_WIDE';
+        pptx.author = 'presentation-workbench';
+        pptx.subject = manifest.name;
+        pptx.title = manifest.name;
+        pptx.company = 'presentation-workbench';
+
+        for (const screenshotPath of screenshotPaths) {
+          const slidePage = pptx.addSlide();
+          slidePage.background = { color: '030712' };
+          slidePage.addImage({ path: screenshotPath, x: 0, y: 0, w: 13.333, h: 7.5 });
+        }
+
+        pptxPath = path.join(renderedSlidesDir, 'slides.pptx');
+        await pptx.writeFile({ fileName: pptxPath });
+      }
+
       await fs.rm(tempImageDir, { recursive: true, force: true });
-
-      return { ok: true, outputPath, pdfPath, pptxPath };
+      return { ok: true, format, outputPath, pdfPath, pptxPath };
     } finally {
       await browser.close();
     }

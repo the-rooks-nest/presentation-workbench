@@ -40,11 +40,11 @@
     },
     "artifact_1": {
       "type": "html",
-      "value": "<a class=\"link\" href=\"https://github.com/arcturus-labs/agents-showcase/blob/main/src/5-pydantic-ai-research-skills.py\">A skills-enabled research agent</a>"
+      "value": "<a class=\"link\" href=\"{{code_uri_prefix}}src/5-pydantic-ai-research-skills.py\">A skills-enabled research agent</a>"
     },
     "artifact_2": {
       "type": "html",
-      "value": "<a class=\"link\" href=\"https://github.com/arcturus-labs/agents-showcase/blob/main/skills/screen-candidate/SKILL.md\">The screen-candidate skill file</a>"
+      "value": "<a class=\"link\" href=\"{{code_uri_prefix}}scratch_space/.agents/skills/wikipedia-researcher/SKILL.md\">The wikipedia-research skill</a>"
     },
     "command_label": {
       "type": "text",
@@ -60,7 +60,7 @@
     },
     "prompt": {
       "type": "html",
-      "value": "Research this: Why did the Roman Republic turn into the Roman Empire?"
+      "value": "Why did the Roman Republic turn into the Roman Empire?"
     },
     "footnote": {
       "type": "text",

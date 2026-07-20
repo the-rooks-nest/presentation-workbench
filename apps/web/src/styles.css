@@ -42,7 +42,7 @@ code { background: rgba(255,255,255,0.08); padding: 0.2rem 0.4rem; border-radius
 .controls-header { display: flex; justify-content: space-between; gap: 16px; align-items: center; }
 .current-slide-box { padding: 14px; border-radius: 14px; background: rgba(255,255,255,0.04); border: 1px solid var(--line); }
 .inline-note { margin: 0; }
-.render-row { display: flex; justify-content: flex-start; }
+.render-row { display: flex; justify-content: flex-start; gap: 12px; flex-wrap: wrap; }
 .slide-list, .annotation-panel { grid-column: 1 / -1; }
 .slide-buttons { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; margin-top: 12px; }
 .slide-button { text-align: left; background: rgba(255,255,255,0.04); color: var(--text); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 6px; }

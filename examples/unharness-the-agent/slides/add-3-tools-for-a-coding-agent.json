@@ -32,7 +32,7 @@
     },
     "artifact_1": {
       "type": "html",
-      "value": "<a class=\"link\" href=\"https://github.com/arcturus-labs/agents-showcase/blob/main/src/4-pydantic-ai-read-write-edit.py\">A read/write/shell agent</a>"
+      "value": "<a class=\"link\" href=\"{{code_uri_prefix}}src/4-pydantic-ai-read-write-edit.py\">A read/write/shell agent</a>"
     },
     "command_label": {
       "type": "text",

@@ -25,7 +25,7 @@ function App() {
   const [error, setError] = useState<string | null>(null);
   const [popupBlocked, setPopupBlocked] = useState(false);
   const [renderStatus, setRenderStatus] = useState<string | null>(null);
-  const [rendering, setRendering] = useState(false);
+  const [renderingFormat, setRenderingFormat] = useState<'html' | 'pdf' | 'pptx' | null>(null);
   const [annotationsText, setAnnotationsText] = useState('');
   const [annotationStatus, setAnnotationStatus] = useState<string | null>(null);
   const [submittingAnnotations, setSubmittingAnnotations] = useState(false);
@@ -172,9 +172,9 @@ function App() {
     }
   }
 
-  async function renderDeck() {
+  async function renderDeck(format: 'html' | 'pdf' | 'pptx') {
     if (!deck) return;
-    setRendering(true);
+    setRenderingFormat(format);
     setRenderStatus(null);
     setError(null);
 
@@ -182,15 +182,16 @@ function App() {
       const response = await fetch('/api/render-deck', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ deckId: deck.deckId }),
+        body: JSON.stringify({ deckId: deck.deckId, format }),
       });
       const data = await response.json();
-      if (!response.ok) throw new Error(data.error || 'Could not render deck.');
-      setRenderStatus(`Rendered slides.html, slides.pdf, and slides.pptx in ${deck.deckPath}/rendered-slides`);
+      if (!response.ok) throw new Error(data.error || `Could not render ${format}.`);
+      const outputFile = format === 'html' ? 'slides.html' : format === 'pdf' ? 'slides.pdf' : 'slides.pptx';
+      setRenderStatus(`Rendered ${outputFile} in ${deck.deckPath}/rendered-slides`);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Could not render deck.');
+      setError(err instanceof Error ? err.message : `Could not render ${format}.`);
     } finally {
-      setRendering(false);
+      setRenderingFormat(null);
     }
   }
 
@@ -275,8 +276,14 @@ function App() {
                 : 'This deck is scaffolded but has no slides yet. Start from planning and then add slide HTML/JSON pairs.'}
             </p>
             <div className="render-row">
-              <button onClick={() => void renderDeck()} disabled={rendering}>
-                {rendering ? 'Rendering…' : 'Render'}
+              <button onClick={() => void renderDeck('html')} disabled={renderingFormat !== null}>
+                {renderingFormat === 'html' ? 'Rendering HTML…' : 'Render HTML'}
+              </button>
+              <button onClick={() => void renderDeck('pdf')} disabled={renderingFormat !== null}>
+                {renderingFormat === 'pdf' ? 'Rendering PDF…' : 'Render PDF'}
+              </button>
+              <button onClick={() => void renderDeck('pptx')} disabled={renderingFormat !== null}>
+                {renderingFormat === 'pptx' ? 'Rendering PPTX…' : 'Render PPTX'}
               </button>
             </div>
             {renderStatus ? <div className="render-status">{renderStatus}</div> : null}

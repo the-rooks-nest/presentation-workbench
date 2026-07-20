@@ -32,7 +32,7 @@
     },
     "artifact_1": {
       "type": "html",
-      "value": "<a class=\"link\" href=\"https://github.com/arcturus-labs/agents-showcase/blob/main/src/6-pydantic-ai-assistant-w-compaction.py\">An assistant with history compaction</a>"
+      "value": "<a class=\"link\" href=\"{{code_uri_prefix}}src/6-pydantic-ai-assistant-w-compaction.py\">An assistant with history compaction</a>"
     },
     "command_label": {
       "type": "text",

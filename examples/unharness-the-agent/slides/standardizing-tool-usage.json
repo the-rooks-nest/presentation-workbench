@@ -32,7 +32,7 @@
     },
     "artifact_1": {
       "type": "html",
-      "value": "<a class=\"link\" href=\"https://github.com/arcturus-labs/agents-showcase/blob/main/src/3-pydantic-ai.py\">A PydanticAI version of the same pattern</a>"
+      "value": "<a class=\"link\" href=\"{{code_uri_prefix}}src/3-pydantic-ai.py\">A PydanticAI version of the same pattern</a>"
     },
     "command_label": {
       "type": "text",
@@ -48,7 +48,7 @@
     },
     "prompt": {
       "type": "html",
-      "value": "what is Hacker News saying about John Berryman?"
+      "value": "Does Hacker News have any book recommendations about building AI Assistants?"
     },
     "footnote": {
       "type": "text",

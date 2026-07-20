@@ -40,11 +40,11 @@
     },
     "artifact_1": {
       "type": "html",
-      "value": "<a class=\"link\" href=\"https://github.com/arcturus-labs/agents-showcase/blob/main/src/7-pydantic-ai-reviewer.py\">The AI reviewer agent implementation</a>"
+      "value": "<a class=\"link\" href=\"{{code_uri_prefix}}src/7-pydantic-ai-reviewer.py\">The AI reviewer agent implementation</a>"
     },
     "artifact_2": {
       "type": "html",
-      "value": "<a class=\"link\" href=\"https://github.com/arcturus-labs/agents-showcase/blob/main/skills/screen-candidate/SKILL.md\">The screen-candidate skill file</a>"
+      "value": "<a class=\"link\" href=\"{{code_uri_prefix}}skills/screen-candidate/SKILL.md\">The screen-candidate skill file</a>"
     },
     "command_label": {
       "type": "text",
