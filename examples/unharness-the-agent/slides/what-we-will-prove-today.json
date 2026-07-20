@@ -12,19 +12,19 @@
     },
     "title": {
       "type": "html",
-      "value": "What we will <b>prove</b> today"
+      "value": "Today <b>we will demonstrate</b> that"
     },
     "proof_1": {
       "type": "html",
-      "value": "Agents are <b>simpler</b> than you think"
+      "value": "Agents are <b>way simpler</b> than you think"
     },
     "proof_2": {
       "type": "html",
-      "value": "Agents can do <b>more</b> than coding work"
+      "value": "Agents can do <b>way more</b> than software development"
     },
     "proof_3": {
       "type": "html",
-      "value": "Agents can live <b>far beyond</b> the terminal"
+      "value": "Agents can are useful in places besides <b>just the terminal</b>"
     },
     "footnote": {
       "type": "text",

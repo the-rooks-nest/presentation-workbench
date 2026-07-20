@@ -10,21 +10,21 @@
       "type": "text",
       "value": "The harness trap"
     },
-    "main_statement": {
+    "title": {
       "type": "html",
-      "value": "We have mistaken the <b>harness</b> for the <b>agent</b>."
+      "value": "The way we're thinking about agents is <b> way too narrow</b>."
     },
     "assumption_1": {
       "type": "html",
-      "value": "Agents only work on <b>code</b>"
+      "value": "Agents are <b>too complex</b> for normal developers to build"
     },
     "assumption_2": {
       "type": "html",
-      "value": "Agents only live in <b>terminals</b>"
+      "value": "Agents are mostly just good at <b>software development</b>"
     },
     "assumption_3": {
       "type": "html",
-      "value": "Agents are too <b>complex</b> for normal builders"
+      "value": "The main way to use agents are from <b>within a  terminal</b>"
     },
     "footnote": {
       "type": "text",

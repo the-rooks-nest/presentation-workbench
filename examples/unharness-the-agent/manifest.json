@@ -12,6 +12,13 @@
     "constrained-harness-view",
     "what-we-will-prove-today",
     "agents-are-way-simpler-than-you-think",
-    "this-all-looks-insanely-complex"
+    "this-all-looks-insanely-complex",
+    "just-a-prompt-and-a-model",
+    "introduce-the-tool-loop",
+    "standardizing-tool-usage",
+    "add-3-tools-for-a-coding-agent",
+    "introducing-agent-skills",
+    "sessions-hooks-and-compaction",
+    "ecosystem-is-standardizing"
   ]
 }

@@ -12,7 +12,7 @@
     },
     "title": {
       "type": "html",
-      "value": "This all looks <b>insanely complex</b>"
+      "value": "Today's <b>coding agents</b> look insanely complex"
     },
     "left_panel_title": {
       "type": "text",
@@ -45,26 +45,6 @@
     "item_7": {
       "type": "html",
       "value": "MCP / extensions / integrations"
-    },
-    "right_panel_title": {
-      "type": "text",
-      "value": "What this makes you assume"
-    },
-    "assumption_1": {
-      "type": "html",
-      "value": "This must be <b>wildly complicated</b>"
-    },
-    "assumption_2": {
-      "type": "html",
-      "value": "This must require <b>frontier-lab magic</b>"
-    },
-    "assumption_3": {
-      "type": "html",
-      "value": "I probably <b>cannot build</b> one myself"
-    },
-    "bottom_line": {
-      "type": "html",
-      "value": "So what is the minimal core underneath all of this?"
     },
     "footnote": {
       "type": "text",

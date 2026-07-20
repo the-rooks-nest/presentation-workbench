@@ -98,6 +98,15 @@ async function main() {
 
   enableAutoFit(manifest);
 
+  const slideIndex = (manifest.slides ?? []).indexOf(slideId);
+
+  function goToSlide(nextIndex) {
+    if (nextIndex < 0 || nextIndex >= (manifest.slides?.length ?? 0)) return;
+    const nextSlideId = manifest.slides[nextIndex];
+    if (!nextSlideId || nextSlideId === slideId) return;
+    window.location.replace(`/deck/${deckId}/slides/${nextSlideId}.html`);
+  }
+
   const slide = await loadSlideData(slideId);
   applyBindings(slide, manifest);
   ensureVisualElementIds(slideId);
@@ -344,6 +353,27 @@ async function main() {
   });
 
   document.addEventListener('keydown', (event) => {
+    const target = event.target;
+    const tagName = target instanceof HTMLElement ? target.tagName.toLowerCase() : null;
+    if (tagName === 'input' || tagName === 'textarea' || tagName === 'select') {
+      if (event.key === 'Escape') {
+        void hideUi();
+      }
+      return;
+    }
+
+    if (event.key === 'ArrowLeft') {
+      event.preventDefault();
+      void hideUi({ reloadAfterSave: false }).finally(() => goToSlide(slideIndex - 1));
+      return;
+    }
+
+    if (event.key === 'ArrowRight') {
+      event.preventDefault();
+      void hideUi({ reloadAfterSave: false }).finally(() => goToSlide(slideIndex + 1));
+      return;
+    }
+
     if (event.key !== 'Escape') return;
     void hideUi();
   }, true);

@@ -153,6 +153,7 @@ Typical characteristics:
 - still flexible schema
 - now begins distinguishing the major visible parts of the slide
 - moves closer to actual slide construction
+- should usually name the actual visible text and fields that will appear on the slide
 
 Formatting guidance:
 - use more explicit slide-like fields when helpful
@@ -196,6 +197,10 @@ Iterative review:
 - refine image ideas
 - clarify which content belongs visibly on the slide
 - keep speaker notes fuller where useful
+- treat the refined slide level outline as the source of truth during initial slide construction, when first making the slides, copy the text from the refined slide level outline to the slides
+- keep field names aligned too, if the refined outline says `title`, prefer `title` in the slide JSON and HTML bindings rather than renaming it to something else
+- once the user is happy with the refined slide level outline and implementation work is underway, subsequent edits normally happen in the slide files, not back in the refined outline
+- only sync later slide edits back into the refined outline if the user explicitly asks for that
 - explicitly confirm with the user before moving on to actual slide construction
 
 ## YAML flexibility
@@ -234,5 +239,6 @@ After the refined slide level outline, the next step is usually turning those sl
 
 That means:
 - creating or refining slide HTML / JSON pairs
-- deciding what visible content actually goes on each card
+- carrying visible text, layout, and named content fields forward from the refined outline into the slide files
 - carrying forward the image, layout, and speaker-note ideas from the refined outline
+- updating the refined outline if approved implementation wording improves on the planning draft

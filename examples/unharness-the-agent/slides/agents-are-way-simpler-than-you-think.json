@@ -10,13 +10,29 @@
       "type": "text",
       "value": "Demo ladder"
     },
-    "main_statement": {
+    "title_top": {
       "type": "html",
-      "value": "Let’s strip the harness down to its core, and then build it back up."
+      "value": "Let’s strip the harness <b>down to its core.</b>"
+    },
+    "title_bottom": {
+      "type": "html",
+      "value": "Then let's <br><b>build it back up.</b>"
     },
     "footnote": {
       "type": "text",
       "value": "The next slides are the core, with the harness stripped away."
+    }
+  },
+  "style": {
+    "agents-are-way-simpler-than-you-think.title_bottom": {
+      "font-size": "140px"
+    },
+    "agents-are-way-simpler-than-you-think.7cc4495d": {
+      "font-size": "126px"
+    },
+    "agents-are-way-simpler-than-you-think.title_top": {
+      "font-size": "150px",
+      "width": "1496px"
     }
   }
 }

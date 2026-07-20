@@ -154,6 +154,31 @@ End lesson review
   - Agents can live inside products, outside products, and eventually across physical environments.
   - The audience should go build one immediately so the mental model becomes real.
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 # Rough Slide Level Outline
 
 ```yaml
@@ -347,53 +372,75 @@ End lesson review
 ```yaml
 - slide: 1
   title: "Build Your Own Agent – Escaping the Harness"
-  layout: "clean title slide, keep only the main text for now"
+  layout: "title slide modeled closely after english-is-ai-software, with header row, speaker card, logo, and footer note"
   visible_content:
-    hero_title: "Build Your Own Agent"
-    hero_subtitle: "Escaping the Harness"
-    supporting_line: "Agents are simpler than they look, and they can live almost anywhere."
+    event_line: "Greg Ceccarelli · Lightning Talk · July 20, 2026"
+    frame_label: "Opening frame"
+    kicker: "Opening thesis"
+    hero_title: "Build Your <b>Own Agent</b>"
+    hero_subtitle: "Escaping the <b>Harness</b>"
+    supporting_line: "Agents are <b>simpler</b> than they look, and they can live <b>almost anywhere</b>."
+    card_brand: "Greg Ceccarelli"
+    card_chip: "Lightning Talk"
+    speaker_name: "John Berryman"
+    speaker_org: "Arcturus Labs"
+    org_line: "AI product consulting · applied agent systems"
+    footnote: "We are going to strip the harness down to its core, then build it back up."
   speaker_notes:
     - "Open with energy, frame the talk as practical and forward-looking."
     - "Say we are going to demystify agents by building them and then expand the frame."
 
 - slide: 2
   title: "The constrained harness view"
-  layout: "editorial statement slide with one dominant claim and three constrained assumptions"
+  layout: "editorial statement slide with one dominant claim, three constrained assumptions, top header row, and footer note"
   visible_content:
-    main_statement: "We have mistaken the harness for the agent."
+    topbar_left: "The old frame"
+    topbar_center: "The harness trap"
+    title: "We have mistaken the <b>harness</b> for the <b>agent</b>."
     supporting_bullets:
-      - "Agents only work on code"
-      - "Agents only live in terminals"
-      - "Agents are too complex for normal builders"
+      - "Agents are too <b>complex</b> for normal builders"
+      - "Agents only work on <b>code</b>"
+      - "Agents only live in <b>terminals</b>"
+    footnote: "The visible harness has distorted the mental model."
   speaker_notes:
     - "Start from the familiar frame, AI helping us build traditional software."
     - "Explain that the visible harness complexity has distorted how we think about the core idea."
 
 - slide: 3
   title: "What we will prove today"
-  layout: "three-part proof slide"
+  layout: "three-part proof slide with top header row and footer note"
   visible_content:
+    topbar_left: "What you get"
+    topbar_center: "Three proofs"
+    title: "What we will <b>prove</b> today"
     proof_points:
-      - "Agents are simpler than you think"
-      - "Agents can do more than coding work"
-      - "Agents can live far beyond the terminal"
+      - "Agents are <b>simpler</b> than you think"
+      - "Agents can do <b>more</b> than coding work"
+      - "Agents can live <b>far beyond</b> the terminal"
+    footnote: "Understand this early, and you gain a real edge."
   speaker_notes:
     - "Connect the proof points back to the opportunity."
     - "Make the career / marketability point briefly, then move on."
 
 - slide: 4
   title: "Agents are WAY simpler than you think"
-  layout: "terse transition slide"
+  layout: "terse transition slide with top header row and footer note"
   visible_content:
-    main_statement: "Let’s strip the harness down to its core, and then build it back up."
+    topbar_left: "The reveal"
+    topbar_center: "Demo ladder"
+    title: "Let’s strip the harness down to its core, and then build it back up."
+    footnote: "The next slides are the core, with the harness stripped away."
   speaker_notes:
     - "Very short transition."
     - "This is the doorway into the demo ladder."
 
 - slide: 5
   title: "This all looks insanely complex"
-  layout: "two-column reveal, command/capability density on one side and complexity labels on the other"
+  layout: "two-column reveal, command/capability density on one side and complexity labels on the other, plus top header row and footer note"
   visible_content:
+    topbar_left: "What people see"
+    topbar_center: "The intimidating surface"
+    title: "This all looks <b>insanely complex</b>"
     left_panel:
       title: "The visible product surface"
       items:
@@ -407,9 +454,11 @@ End lesson review
     right_panel:
       title: "What this makes you assume"
       items:
-        - "This must be wildly complicated"
-        - "This must require frontier-lab magic"
-        - "I probably cannot build one myself"
+        - "This must be <b>wildly complicated</b>"
+        - "This must require <b>frontier-lab magic</b>"
+        - "I probably <b>cannot build</b> one myself"
+      bottom_line: "So what is the minimal core underneath all of this?"
+    footnote: "We are about to pull the harness apart and look at the core."
   speaker_notes:
     - "You can use a real screenshot, a stylized list, or both when we build the actual slide."
     - "The point is to surface the intimidation before we dismantle it."

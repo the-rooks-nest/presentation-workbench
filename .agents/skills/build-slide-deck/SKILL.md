@@ -121,6 +121,12 @@ The following workflows belong in this skill but are only placeholders for now:
   - turn an outline into a sequence of slides
   - create a slide-level outline that maps ideas to likely slides
   - use user commentary in that planning document to refine what each slide should look like
+  - treat the refined slide-level outline as the source of truth while initially building the slides
+  - when first building slides, the visible text that appears in slide HTML/JSON should match the refined slide-level outline unless the user explicitly asks for a change
+  - preserve field-name alignment between the refined outline and the slide JSON / HTML bindings whenever practical
+  - prefer semantic names from the outline such as `title`, `kicker`, `footnote`, `left_panel.title`, `right_panel.items`, etc., instead of inventing alternate names like `main_statement` unless the user specifically wants that distinction
+  - once the user is happy with the refined slide-level outline and slide construction begins, treat the actual slide files as the source of truth for subsequent revisions
+  - after that point, do not keep the refined slide-level outline in sync with slide edits unless the user explicitly asks for outline updates
   - create individual slide HTML/JSON pairs
   - iterate with the user on pacing and transitions
 
