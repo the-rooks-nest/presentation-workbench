@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import Fastify, { type FastifyReply, type FastifyRequest } from 'fastify';
 import fastifyStatic from '@fastify/static';
 import { load as loadHtml } from 'cheerio';
-import { PDFDocument } from 'pdf-lib';
+import { PDFDocument, PDFName, PDFString } from 'pdf-lib';
 import PptxGenJSModule from 'pptxgenjs';
 import puppeteer from 'puppeteer-core';
 import { z } from 'zod';
@@ -793,6 +793,7 @@ app.post('/api/render-deck', async (request, reply) => {
     try {
       const screenshotBuffers: Buffer[] = [];
       const screenshotPaths: string[] = [];
+      const slideLinks: Array<Array<{ href: string; left: number; top: number; width: number; height: number }>> = [];
       const tempImageDir = path.join(deckPath, '.render-cache');
       await fs.mkdir(tempImageDir, { recursive: true });
 
@@ -800,8 +801,20 @@ app.post('/api/render-deck', async (request, reply) => {
         const page = await browser.newPage();
         await page.setViewport({ width: 1920, height: 1080, deviceScaleFactor: 1 });
         await page.goto(`${serverOrigin}/deck/${deckId}/slides/${slideId}.html`, { waitUntil: 'networkidle0' });
+        const links = await page.evaluate(() => Array.from(document.querySelectorAll('a[href]')).map((anchor) => {
+          const link = anchor as HTMLAnchorElement;
+          const rect = link.getBoundingClientRect();
+          return {
+            href: link.href,
+            left: rect.left,
+            top: rect.top,
+            width: rect.width,
+            height: rect.height,
+          };
+        }).filter((link) => link.href && link.width > 0 && link.height > 0));
         const screenshot = await page.screenshot({ type: 'png' }) as Buffer;
         screenshotBuffers.push(screenshot);
+        slideLinks.push(links);
         const screenshotPath = path.join(tempImageDir, `${slideId}.png`);
         await fs.writeFile(screenshotPath, screenshot);
         screenshotPaths.push(screenshotPath);
@@ -809,10 +822,25 @@ app.post('/api/render-deck', async (request, reply) => {
       }
 
       const pdfDoc = await PDFDocument.create();
-      for (const screenshot of screenshotBuffers) {
+      for (const [index, screenshot] of screenshotBuffers.entries()) {
         const image = await pdfDoc.embedPng(screenshot);
         const page = pdfDoc.addPage([1920, 1080]);
         page.drawImage(image, { x: 0, y: 0, width: 1920, height: 1080 });
+
+        for (const link of slideLinks[index] ?? []) {
+          const annotation = pdfDoc.context.obj({
+            Type: PDFName.of('Annot'),
+            Subtype: PDFName.of('Link'),
+            Rect: [link.left, 1080 - (link.top + link.height), link.left + link.width, 1080 - link.top],
+            Border: [0, 0, 0],
+            A: pdfDoc.context.obj({
+              S: PDFName.of('URI'),
+              URI: PDFString.of(link.href),
+            }),
+          });
+          const annotationRef = pdfDoc.context.register(annotation);
+          page.node.addAnnot(annotationRef);
+        }
       }
       const pdfBytes = await pdfDoc.save();
       const pdfPath = path.join(renderedSlidesDir, 'slides.pdf');
