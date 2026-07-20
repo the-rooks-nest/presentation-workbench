@@ -221,14 +221,14 @@ End lesson review
     - "One-liner: `cd /Users/johnberryman/projects/github/arcturus-labs/agents-showcase/agents-from-simple-to-complex && uv run src/4-pydantic-ai-read-write-edit.py`"
     - "Prompt: In /Users/johnberryman/projects/github/arcturus-labs/agents-showcase/scratch_space, create a cli tool in rust that generates the first N primes (N provided as argument), make standard rust package, build it, tell me how to run it as a one-liner (use absolute paths)."
     - "Then review the code and run it."
-    - Point - by giving a model the right tools, it can become quite general
+    - "Point: by giving a model the right tools, it can become quite general."
 
 - slide: 10
   title: "Demo 5 - agent skills"
   spoken_content:
     - "If an agent can read files, that is enough to read skill files (`5-pydantic-ai-search-skills.py`)."
     - "One-liner: `cd /Users/johnberryman/projects/github/arcturus-labs/agents-showcase/agents-from-simple-to-complex && uv run src/5-pydantic-ai-search-skills.py`"
-    - Prompt: "Research this: Why did the Roman Republic turn into the Roman Empire?"
+    - "Prompt: Research this: Why did the Roman Republic turn into the Roman Empire?"
     - "Show the skill file, show the results, and make the point that with the right instructions, tools, and data, an agent can do almost anything."
     - "Hint here that English is starting to act like the programming language."
 
@@ -295,40 +295,35 @@ End lesson review
     - "Revisit the same pattern with slightly more structure in the AI reviewer example (`pydantic-ai-reviewer/src/pydantic_ai_reviewer/ai_reviewer.py`)."
     - "Change directory first: `cd /Users/johnberryman/projects/github/arcturus-labs/agents-showcase/pydantic-ai-reviewer && uv run python -m pydantic_ai_reviewer`"
     - "Point out that this is still the same basic recipe, model, skills, tools, instructions – we've added structured output, and a review_job_application function that allows normal code to interface with the agent."
-    - "key point: its not doing software development, it's executing a job application review workflow; it doesn't live in a terminal, it is embedded inside an app"
+    - "Key point: it is not doing software development, it is executing a job application review workflow, and it is embedded inside an app."
+    - "Review `/Users/johnberryman/projects/github/arcturus-labs/agents-showcase/pydantic-ai-reviewer/skills/screen-candidate/SKILL.md`."
+    - "Skills are the new programs, and the behavior of AI software is increasingly written in natural language."
+    - "Huge impact: subject matter experts and users can read it, inspect it, and even debug it themselves. The line between user, SME, and developer starts to blur."
+    - "Point to the prior talk with a QR code."
 
 - slide: 16
-  title: "English is the language of AI software"
-  spoken_content:
-    - review /Users/johnberryman/projects/github/arcturus-labs/agents-showcase/pydantic-ai-reviewer/skills/screen-candidate/SKILL.md
-    - "Skills are the new programs."
-    - "The behavior of AI software is increasingly written in natural language."
-    - "Huge impact: subject matter experts/users can read it, inspect it, and even debug it themselves. The line between user, SME, and developer starts to blur."
-    - "(Point to the prior talk with a QR code.)"
-
-- slide: 17
   title: "Agents can live outside products too – BYOA"
   spoken_content:
     - "Now move from embedded agents to external agents."
     - "The next step is not just an agent inside the app, but your own agent interacting with applications and websites from the outside."
     - "Introducing the notion of 'Bring your own agent'."
-    - Consider GitHub's agent which I worked on while I was at GitHub. It's a nice product, but it suffers from what any built-in website agent does – it may have useful tools and information, but they do not have *your* information - the context of what you're working on right now. To make it most useful you would need to copy paste content from your machine and that's too much work, not to mention a little dangerous"
+    - "Consider GitHub's built-in agent, which I helped work on while I was at GitHub. It is a nice product, but it suffers from what any built-in website agent does: it may have useful tools and information, but it does not have your information, the context of what you are working on right now."
+    - "To make it most useful, you would need to copy-paste content from your machine, which is too much work and a little dangerous."
     - "Your own agent already knows your machine, your files, your history, and your current work."
     - "The exciting future is your personal agent gaining the tools, instructions, and skills needed for each environment you enter, like GitHub."
-    - Examples on GitHub, you could create an issue and see it being created. You could modify text and tags and your agent could see it. You could go to a project board and move tasks around together.
-    - "Imaging how much more engaging and complete the experience would be in any application or website."
-    
+    - "Examples on GitHub: create an issue and watch it being created, modify text and tags together, or go to a project board and move tasks around together."
+    - "Imagine how much more engaging and complete the experience would be in any application or website."
 
-- slide: 19
+- slide: 17
   title: "BYOA IRL"
   spoken_content:
     - "Why stop at websites and software applications?"
     - "The same idea extends into physical environments."
     - "If your phone-hosted agent understands where you are, what environment you entered, and what tools/data are relevant there, it can help you act in the real world."
-    - "Use the grocery store example: I go to a grocery store with MY agent, adn so it has my shopping list. But when I show up to the story, my agent gains access to live inventory, discounts, store map, and understands how to do route planning through the store and get me out of there efficiently"
-    - "All of this is still the same core pattern we demod in the beginning, just in a richer environment." # good point!
+    - "Use the grocery store example: I go to a grocery store with MY agent, and so it has my shopping list. But when I show up to the store, my agent gains access to live inventory, discounts, the store map, and understands how to do route planning through the store and get me out of there efficiently."
+    - "All of this is still the same core pattern we demoed in the beginning, just in a richer environment."
 
-- slide: 20
+- slide: 18
   title: "What should you remember?"
   spoken_content:
     - "Agents and agent harnesses are not magic."
@@ -336,7 +331,7 @@ End lesson review
     - "Agents can do any task with the right instructions, tools, and data. - and even programming them is easier - they speak English!"
     - "Agents can live inside products, outside products, and eventually across physical environments."
 
-- slide: 21
+- slide: 19
   title: "Homework"
   spoken_content:
     - "Go make your own today."
