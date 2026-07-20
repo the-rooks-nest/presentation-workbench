@@ -282,14 +282,6 @@ End lesson review
     - "Now let’s expand where agents can live and what they can do."
 
 - slide: 14
-  title: "Agents can live inside products"
-  spoken_content:
-    - "Now start the progression outward from the demo ladder."
-    - "The first step is that agents do not have to live in a terminal at all."
-    - "They can live inside traditional applications, doing work on behalf of users."
-    - "And they do not have to work on code, they can do anything with the right instructions, tools, and data."
-
-- slide: 15
   title: "Agents can live inside products - AI reviewer"
   spoken_content:
     - "Revisit the same pattern with slightly more structure in the AI reviewer example (`pydantic-ai-reviewer/src/pydantic_ai_reviewer/ai_reviewer.py`)."
@@ -301,7 +293,7 @@ End lesson review
     - "Huge impact: subject matter experts and users can read it, inspect it, and even debug it themselves. The line between user, SME, and developer starts to blur."
     - "Point to the prior talk with a QR code."
 
-- slide: 16
+- slide: 15
   title: "Agents can live outside products too – BYOA"
   spoken_content:
     - "Now move from embedded agents to external agents."
@@ -314,7 +306,7 @@ End lesson review
     - "Examples on GitHub: create an issue and watch it being created, modify text and tags together, or go to a project board and move tasks around together."
     - "Imagine how much more engaging and complete the experience would be in any application or website."
 
-- slide: 17
+- slide: 16
   title: "BYOA IRL"
   spoken_content:
     - "Why stop at websites and software applications?"
@@ -323,7 +315,7 @@ End lesson review
     - "Use the grocery store example: I go to a grocery store with MY agent, and so it has my shopping list. But when I show up to the store, my agent gains access to live inventory, discounts, the store map, and understands how to do route planning through the store and get me out of there efficiently."
     - "All of this is still the same core pattern we demoed in the beginning, just in a richer environment."
 
-- slide: 18
+- slide: 17
   title: "What should you remember?"
   spoken_content:
     - "Agents and agent harnesses are not magic."
@@ -331,7 +323,7 @@ End lesson review
     - "Agents can do any task with the right instructions, tools, and data. - and even programming them is easier - they speak English!"
     - "Agents can live inside products, outside products, and eventually across physical environments."
 
-- slide: 19
+- slide: 18
   title: "Homework"
   spoken_content:
     - "Go make your own today."
@@ -414,103 +406,125 @@ End lesson review
 
 - slide: 6
   title: "Demo 1 - just a prompt and a model"
-  layout: "large terminal screenshot or code-plus-terminal slide"
+  layout: "two-column demo slide, polished bullets on the left and practical reference details on the right"
   visible_content:
-    primary_artifact: "[The smallest possible agent script](https://github.com/arcturus-labs/agents-showcase/blob/main/agents-from-simple-to-complex/src/1-just-a-model.py)"
-    command: "cd /Users/johnberryman/projects/github/arcturus-labs/agents-showcase/agents-from-simple-to-complex && uv run src/1-just-a-model.py"
-    prompt: "tell me a joke"
-    takeaway: "Prompt + model = useful behavior – EASY"
+    left_side:
+      bullets:
+        - "Smallest possible useful agent"
+        - "Just a prompt plus a model call"
+        - "The prompt is still part of the program"
+    right_side:
+      artifacts:
+        - "[The smallest possible agent script](https://github.com/arcturus-labs/agents-showcase/blob/main/agents-from-simple-to-complex/src/1-just-a-model.py)"
+      command: "cd /Users/johnberryman/projects/github/arcturus-labs/agents-showcase/agents-from-simple-to-complex && uv run src/1-just-a-model.py"
+      prompt: "tell me a joke"
   speaker_notes:
-    - "Keep this visual simple."
     - "These code-heavy demo slides are mostly practical references, not beauty slides."
     - "During the talk, I will copy commands from the slide into the terminal and run them."
     - "Future readers should be able to click through to the code and reproduce the demo."
-    - "The point is that the prompt is still part of the program."
 
 - slide: 7
   title: "Demo 2 - introduce the tool loop"
-  layout: "same overall composition as slide 6, but now emphasize the tool call / loop"
+  layout: "two-column demo slide, polished bullets on the left and practical reference details on the right"
   visible_content:
-    primary_artifact: "[A manual tool loop example](https://github.com/arcturus-labs/agents-showcase/blob/main/agents-from-simple-to-complex/src/2-tool-loop.py)"
-    command: "cd /Users/johnberryman/projects/github/arcturus-labs/agents-showcase/agents-from-simple-to-complex && uv run src/2-tool-loop.py"
-    prompt: "what is Hacker News saying about John Berryman?"
-    takeaway: "A tool lets the model see outside itself – EASY"
+    left_side:
+      bullets:
+        - "A tool lets the model see outside itself"
+        - "The implementation is still just a loop"
+        - "No magic, just one new capability"
+    right_side:
+      artifacts:
+        - "[A manual tool loop example](https://github.com/arcturus-labs/agents-showcase/blob/main/agents-from-simple-to-complex/src/2-tool-loop.py)"
+      command: "cd /Users/johnberryman/projects/github/arcturus-labs/agents-showcase/agents-from-simple-to-complex && uv run src/2-tool-loop.py"
+      prompt: "what is Hacker News saying about John Berryman?"
   speaker_notes:
     - "These code-heavy demo slides are mostly practical references, not beauty slides."
     - "During the talk, I will copy commands from the slide into the terminal and run them."
     - "Future readers should be able to click through to the code and reproduce the demo."
-    - "Stress how little code this actually takes."
-    - "It is just a loop, nothing mystical."
 
 - slide: 8
   title: "Demo 3 - standardizing tool usage"
-  layout: "code-centric slide, simpler and cleaner than slide 7"
+  layout: "two-column demo slide, polished bullets on the left and practical reference details on the right"
   visible_content:
-    primary_artifact: "[A PydanticAI version of the same pattern](https://github.com/arcturus-labs/agents-showcase/blob/main/agents-from-simple-to-complex/src/3-pydantic-ai.py)"
-    command: "cd /Users/johnberryman/projects/github/arcturus-labs/agents-showcase/agents-from-simple-to-complex && uv run src/3-pydantic-ai.py"
-    prompt: "what is Hacker News saying about John Berryman?"
-    takeaway: "Same core pattern, better ergonomics – EASY"
+    left_side:
+      bullets:
+        - "Same tool calling pattern"
+        - "Better developer ergonomics"
+    right_side:
+      artifacts:
+        - "[A PydanticAI version of the same pattern](https://github.com/arcturus-labs/agents-showcase/blob/main/agents-from-simple-to-complex/src/3-pydantic-ai.py)"
+      command: "cd /Users/johnberryman/projects/github/arcturus-labs/agents-showcase/agents-from-simple-to-complex && uv run src/3-pydantic-ai.py"
+      prompt: "what is Hacker News saying about John Berryman?"
   speaker_notes:
     - "These code-heavy demo slides are mostly practical references, not beauty slides."
     - "During the talk, I will copy commands from the slide into the terminal and run them."
     - "Future readers should be able to click through to the code and reproduce the demo."
-    - "This is where the audience should start seeing standardization."
 
 - slide: 9
   title: "Demo 4 - add 3 tools for a coding agent"
-  layout: "code + terminal + maybe output summary"
+  layout: "two-column demo slide, polished bullets on the left and practical reference details on the right"
   visible_content:
-    primary_artifact: "[A read/write/shell agent](https://github.com/arcturus-labs/agents-showcase/blob/main/agents-from-simple-to-complex/src/4-pydantic-ai-read-write-edit.py)"
-    command: "cd /Users/johnberryman/projects/github/arcturus-labs/agents-showcase/agents-from-simple-to-complex && uv run src/4-pydantic-ai-read-write-edit.py"
-    prompt: "In /Users/johnberryman/projects/github/arcturus-labs/agents-showcase/scratch_space, create a cli tool in rust that generates the first N primes (N provided as argument), make standard rust package, build it, tell me how to run it as a one-liner (use absolute paths)."
-    follow_up: "Review the code and run it."
-    takeaway: "With the right tools, the agent becomes quite general – EASY"
+    left_side:
+      bullets:
+        - "Read, write, and shell are enough to feel like a coding agent"
+        - "The model can now create, inspect, and run code"
+        - "With the right tools, the agent becomes quite general"
+    right_side:
+      artifacts:
+        - "[A read/write/shell agent](https://github.com/arcturus-labs/agents-showcase/blob/main/agents-from-simple-to-complex/src/4-pydantic-ai-read-write-edit.py)"
+      command: "cd /Users/johnberryman/projects/github/arcturus-labs/agents-showcase/agents-from-simple-to-complex && uv run src/4-pydantic-ai-read-write-edit.py"
+      prompt: "In /Users/johnberryman/projects/github/arcturus-labs/agents-showcase/scratch_space, create a cli tool in rust that generates the first N primes (N provided as argument), make standard rust package, build it, tell me how to run it as a one-liner (use absolute paths)."
+      follow_up: "Review the code and run it."
   speaker_notes:
     - "These code-heavy demo slides are mostly practical references, not beauty slides."
     - "During the talk, I will copy commands from the slide into the terminal and run them."
     - "Future readers should be able to click through to the code and reproduce the demo."
-    - "This is the first moment that really feels like a coding agent. Obviously you'd want to add more stuff to make it efficient."
+    - "This is the first moment that really feels like a coding agent."
 
 - slide: 10
   title: "Demo 5 - introducing agent skills"
-  layout: "split between code/tooling on one side and the skill idea on the other"
+  layout: "two-column demo slide, polished bullets on the left and practical reference details on the right"
   visible_content:
-    primary_artifacts:
-      - "[A skills-enabled research agent](https://github.com/arcturus-labs/agents-showcase/blob/main/agents-from-simple-to-complex/src/5-pydantic-ai-search-skills.py)"
-      - "[The screen-candidate skill file](https://github.com/arcturus-labs/agents-showcase/blob/main/pydantic-ai-reviewer/skills/screen-candidate/SKILL.md)"
-    command: "cd /Users/johnberryman/projects/github/arcturus-labs/agents-showcase/agents-from-simple-to-complex && uv run src/5-pydantic-ai-search-skills.py"
-    prompt: "Research this: Why did the Roman Republic turn into the Roman Empire?"
-    takeaway: "Agent skills are AI programs, and the language is English. – EASY"
+    left_side:
+      bullets:
+        - "If an agent can `read`, you can create instruction files"
+        - "English starts acting like the programming language"
+        - "Agent skills are the programs"
+        - "Agents are the runtime"
+    right_side:
+      artifacts:
+        - "[A skills-enabled research agent](https://github.com/arcturus-labs/agents-showcase/blob/main/agents-from-simple-to-complex/src/5-pydantic-ai-search-skills.py)"
+        - "[The screen-candidate skill file](https://github.com/arcturus-labs/agents-showcase/blob/main/pydantic-ai-reviewer/skills/screen-candidate/SKILL.md)"
+      command: "cd /Users/johnberryman/projects/github/arcturus-labs/agents-showcase/agents-from-simple-to-complex && uv run src/5-pydantic-ai-search-skills.py"
+      prompt: "Research this: Why did the Roman Republic turn into the Roman Empire?"
   speaker_notes:
     - "These code-heavy demo slides are mostly practical references, not beauty slides."
     - "During the talk, I will copy commands from the slide into the terminal and run them."
     - "Future readers should be able to click through to the code and reproduce the demo."
-    - "Since the agent can `read`, you can leave it files on disk that contain instructions. That's all agent skills are."
     - "Show the skill."
-    - "English is acting like the programming language. Skills are the programs. Agents are the runtime."
-    - "Still just a loop around model and tool calling."
 
 - slide: 11
   title: "Demo 6 - sessions, hooks, and compaction"
-  layout: "terminal-focused slide with a simple progression of prompts"
+  layout: "two-column demo slide, polished bullets on the left and practical reference details on the right"
   visible_content:
-    primary_artifact: "[An assistant with history compaction](https://github.com/arcturus-labs/agents-showcase/blob/main/agents-from-simple-to-complex/src/6-pydantic-ai-assistant-w-compaction.py)"
-    command: "cd /Users/johnberryman/projects/github/arcturus-labs/agents-showcase/agents-from-simple-to-complex && uv run src/6-pydantic-ai-assistant-w-compaction.py"
-    prompt_flow:
-      - "Tell me a joke"
-      - "Explain the joke"
-      - "Why?"
-      - "Why?"
-      - "Why? (keep going until compaction happens)"
-    takeaways: 
-      - "User input is just another loop – EASY"
-      - "Hooks – EASY"
+    left_side:
+      bullets:
+        - "User input is just another loop"
+        - "Hooks are functions at specific lifecycle points"
+    right_side:
+      artifacts:
+        - "[An assistant with history compaction](https://github.com/arcturus-labs/agents-showcase/blob/main/agents-from-simple-to-complex/src/6-pydantic-ai-assistant-w-compaction.py)"
+      command: "cd /Users/johnberryman/projects/github/arcturus-labs/agents-showcase/agents-from-simple-to-complex && uv run src/6-pydantic-ai-assistant-w-compaction.py"
+      prompt_flow:
+        - "Tell me a joke"
+        - "Explain the joke"
+        - "Why?"
+        - "Why?"
+        - "Why? (keep going until compaction happens)"
   speaker_notes:
     - "These code-heavy demo slides are mostly practical references, not beauty slides."
     - "During the talk, I will copy commands from the slide into the terminal and run them."
     - "Future readers should be able to click through to the code and reproduce the demo."
-    - "User hooks just require a loop outside of the tool-calling agent."
-    - "Hooks are just functions called at a different place in the agent lifecycle."
     - "These are not hard ideas."
 
 - slide: 12
@@ -582,26 +596,30 @@ End lesson review
     - "Very short transition out of the demo ladder."
 
 - slide: 14
-  title: "Agents can live inside products - AI reviewer"
-  layout: "code-and-product bridge slide, still practical rather than polished"
+  kicker: Agents can live inside software products
+  title: "AI reviewer"
+  layout: "two-column demo slide, polished bullets on the left and practical reference details on the right"
   visible_content:
-    primary_artifacts:
-      - "[The AI reviewer agent implementation](https://github.com/arcturus-labs/agents-showcase/blob/main/pydantic-ai-reviewer/src/pydantic_ai_reviewer/ai_reviewer.py)"
-      - "[The screen-candidate skill file](https://github.com/arcturus-labs/agents-showcase/blob/main/pydantic-ai-reviewer/skills/screen-candidate/SKILL.md)"
-    command: "cd /Users/johnberryman/projects/github/arcturus-labs/agents-showcase/pydantic-ai-reviewer && uv run python -m pydantic_ai_reviewer"
-    key_points:
-      - "Same recipe: model, skills, tools, instructions"
-      - "Adds structured output"
-      - "Normal application code can call into the agent"
-      - "This is a job-application review workflow, not software development"
+    left_side:
+      bullets:
+        - "Same basic recipe: model, skills, tools, instructions"
+        - "Adds structured output"
+        - "Normal application code can call into the agent"
+        - "The behavior is written in English"
+    right_side:
+      artifacts:
+        - "[The AI reviewer agent implementation](https://github.com/arcturus-labs/agents-showcase/blob/main/pydantic-ai-reviewer/src/pydantic_ai_reviewer/ai_reviewer.py)"
+        - "[The screen-candidate skill file](https://github.com/arcturus-labs/agents-showcase/blob/main/pydantic-ai-reviewer/skills/screen-candidate/SKILL.md)"
+      command: "cd /Users/johnberryman/projects/github/arcturus-labs/agents-showcase/pydantic-ai-reviewer && uv run python -m pydantic_ai_reviewer"
   speaker_notes:
-    - "This code-heavy slide is mostly a practical reference, not a beauty slide."
+    - "This one gets a little more polish, but it still works as a practical reference slide."
     - "During the talk, I will use it as a navigation and command reference."
     - "The key point is that the agent is embedded inside an application and performs a product task."
     - "Review the skill file and emphasize that the behavior is written in English."
 
 - slide: 15
-  title: "Agents can live outside products too – BYOA"
+  kicker: "Agents can live outside software products too"
+  title: "B.Y.O.A. – Bring Your Own Agent"
   layout: "idea slide with one strong product thesis and a concrete GitHub example"
   visible_content:
     main_statement: "The dominant interface may become your own agent."
@@ -616,7 +634,8 @@ End lesson review
     - "The emotional point is how much more complete and engaging that experience becomes."
 
 - slide: 16
-  title: "BYOA IRL"
+  kicker: "Agents can live way outside of software products actually"
+  title: "B.Y.O.A. I.R.L. – Bring your agent into the physical world"
   layout: "concept slide with one vivid real-world example"
   visible_content:
     main_statement: "Why stop at websites and software applications?"
@@ -629,7 +648,8 @@ End lesson review
     - "Keep this grounded in one concrete example rather than too many possibilities."
 
 - slide: 17
-  title: "What should you remember?"
+  kicker: "What should you remember?"
+  title: "Wrap-up time"
   layout: "clean recap slide"
   visible_content:
     recap_points:
@@ -637,11 +657,13 @@ End lesson review
       - "Building them increasingly looks like assembling Lego blocks"
       - "Agents can do any task with the right instructions, tools, and data"
       - "Programming them is getting easier, they speak English"
-      - "Agents can live inside products, outside products, and across physical environments"
+      - "Agents can perform functions embedded inside of traditional software"
+      - Agents can exist outside of traditional software products and even in physical environments as universal assistants"
   speaker_notes:
     - "This should feel like a calm consolidation of the talk."
 
 - slide: 18
+  kicker: "What should you remember?"
   title: "Homework"
   layout: "final call-to-action slide"
   visible_content:
