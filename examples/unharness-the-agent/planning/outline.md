@@ -311,16 +311,13 @@ End lesson review
   spoken_content:
     - "Now move from embedded agents to external agents."
     - "The next step is not just an agent inside the app, but your own agent interacting with applications and websites from the outside."
-    - "This is the beginning of the unharness-the-agent idea."
-
-- slide: 18
-  title: "BYOA"
-  spoken_content:
-    - "Bring your own agent."
-    - "The problem with built-in website agents is that they may have tools, but they do not have your full context."
+    - "Introducing the notion of 'Bring your own agent'."
+    - Consider GitHub's agent which I worked on while I was at GitHub. It's a nice product, but it suffers from what any built-in website agent does – it may have useful tools and information, but they do not have *your* information - the context of what you're working on right now. To make it most useful you would need to copy paste content from your machine and that's too much work, not to mention a little dangerous"
     - "Your own agent already knows your machine, your files, your history, and your current work."
     - "The exciting future is your personal agent gaining the tools, instructions, and skills needed for each environment you enter, like GitHub."
-    - "Then you and the agent can interact with the same surface together, almost like pair programming inside the website."
+    - Examples on GitHub, you could create an issue and see it being created. You could modify text and tags and your agent could see it. You could go to a project board and move tasks around together.
+    - "Imaging how much more engaging and complete the experience would be in any application or website."
+    
 
 - slide: 19
   title: "BYOA IRL"
@@ -328,15 +325,15 @@ End lesson review
     - "Why stop at websites and software applications?"
     - "The same idea extends into physical environments."
     - "If your phone-hosted agent understands where you are, what environment you entered, and what tools/data are relevant there, it can help you act in the real world."
-    - "Use the grocery store example: shopping list, live inventory, discounts, store map, and route planning through the store."
-    - "This is still the same core pattern, just in a richer environment."
+    - "Use the grocery store example: I go to a grocery store with MY agent, adn so it has my shopping list. But when I show up to the story, my agent gains access to live inventory, discounts, store map, and understands how to do route planning through the store and get me out of there efficiently"
+    - "All of this is still the same core pattern we demod in the beginning, just in a richer environment." # good point!
 
 - slide: 20
   title: "What should you remember?"
   spoken_content:
     - "Agents and agent harnesses are not magic."
     - "Today, building them increasingly looks like assembling standardized Lego blocks."
-    - "Agents can do anything with the right instructions, tools, and data."
+    - "Agents can do any task with the right instructions, tools, and data. - and even programming them is easier - they speak English!"
     - "Agents can live inside products, outside products, and eventually across physical environments."
 
 - slide: 21
