@@ -2,61 +2,18 @@
   "id": "standardizing-tool-usage",
   "speaker_notes": "- These code-heavy demo slides are mostly practical references, not beauty slides.\n- During the talk, I will copy commands from the slide into the terminal and run them.\n- Future readers should be able to click through to the code and reproduce the demo.",
   "variables": {
-    "topbar_left": {
-      "type": "text",
-      "value": "Demo 3"
-    },
-    "topbar_center": {
-      "type": "text",
-      "value": "PydanticAI"
-    },
-    "title": {
-      "type": "html",
-      "value": "Demo 3 - tool usage <b>standardized</b> "
-    },
-    "left_label": {
-      "type": "text",
-      "value": "What improves"
-    },
-    "bullet_1": {
-      "type": "html",
-      "value": "Same <b>tool-calling pattern</b>"
-    },
-    "bullet_2": {
-      "type": "html",
-      "value": "Much better <b>developer ergonomics</b>"
-    },
-    "left_footer": {
-      "type": "html",
-      "value": "The core idea did not change, only the developer experience got cleaner."
-    },
-    "right_label": {
-      "type": "text",
-      "value": "Run it"
-    },
-    "artifact_1": {
-      "type": "html",
-      "value": "<a class=\"link\" href=\"https://github.com/arcturus-labs/agents-showcase/blob/main/agents-from-simple-to-complex/src/3-pydantic-ai.py\">A PydanticAI version of the same pattern</a>"
-    },
-    "command_label": {
-      "type": "text",
-      "value": "Command"
-    },
-    "command": {
-      "type": "text",
-      "value": "cd /Users/johnberryman/projects/github/arcturus-labs/agents-showcase/agents-from-simple-to-complex && uv run src/3-pydantic-ai.py"
-    },
-    "prompt_label": {
-      "type": "text",
-      "value": "Prompt"
-    },
-    "prompt": {
-      "type": "html",
-      "value": "what is Hacker News saying about John Berryman?"
-    },
-    "footnote": {
-      "type": "text",
-      "value": "This is where the pieces start feeling like standard Lego blocks."
-    }
+    "topbar_left": { "type": "text", "value": "Demo 3" },
+    "topbar_center": { "type": "text", "value": "PydanticAI" },
+    "title": { "type": "html", "value": "Demo 3 - tool usage <b>standardized</b>" },
+    "left_label": { "type": "text", "value": "What Matters" },
+    "bullet_1": { "type": "html", "value": "Same <b>tool-calling pattern</b>" },
+    "bullet_2": { "type": "html", "value": "Much better <b>developer ergonomics</b>" },
+    "right_label": { "type": "text", "value": "Run it" },
+    "artifact_1": { "type": "html", "value": "<a class=\"link\" href=\"https://github.com/arcturus-labs/agents-showcase/blob/main/agents-from-simple-to-complex/src/3-pydantic-ai.py\">A PydanticAI version of the same pattern</a>" },
+    "command_label": { "type": "text", "value": "Command" },
+    "command": { "type": "text", "value": "cd /Users/johnberryman/projects/github/arcturus-labs/agents-showcase/agents-from-simple-to-complex && uv run src/3-pydantic-ai.py" },
+    "prompt_label": { "type": "text", "value": "Prompt" },
+    "prompt": { "type": "html", "value": "what is Hacker News saying about John Berryman?" },
+    "footnote": { "type": "text", "value": "This is where the pieces start feeling like standard Lego blocks." }
   }
 }

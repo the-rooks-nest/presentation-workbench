@@ -12,11 +12,11 @@
     },
     "title": {
       "type": "html",
-      "value": "Demo 6 - sessions, hooks, and <b>compaction</b>"
+      "value": "Demo 6 - <b>sessions/hooks/compaction</b>"
     },
     "left_label": {
       "type": "text",
-      "value": "What changes"
+      "value": "What Matters"
     },
     "bullet_1": {
       "type": "html",
@@ -25,10 +25,6 @@
     "bullet_2": {
       "type": "html",
       "value": "Hooks are callback functions executed at <b>specific lifecycle points</b>"
-    },
-    "left_footer": {
-      "type": "html",
-      "value": "Again, the idea is simple, you just add another loop and a few deterministic controls."
     },
     "right_label": {
       "type": "text",

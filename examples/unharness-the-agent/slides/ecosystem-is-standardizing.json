@@ -1,166 +1,22 @@
 {
   "id": "ecosystem-is-standardizing",
-  "speaker_notes": "- This should feel like the Lego-block reveal.\n- The point is not framework tribalism.\n- Soon people will assemble their own harnesses a la carte.",
+  "speaker_notes": "- First show only the code.\n- Let the audience absorb that both sides already look like understandable developer artifacts.\n- Then advance to the overlay version on the next slide.",
   "variables": {
-    "topbar_left": {
-      "type": "text",
-      "value": "The standardization moment"
-    },
-    "topbar_center": {
-      "type": "text",
-      "value": "Pi and Flue"
-    },
-    "title": {
-      "type": "html",
-      "value": "The ecosystem is <b>standardizing</b>"
-    },
-    "left_label": {
-      "type": "text",
-      "value": "Pi"
-    },
-    "left_chip": {
-      "type": "text",
-      "value": "Extension-first"
-    },
+    "topbar_left": { "type": "text", "value": "The standardization moment" },
+    "topbar_center": { "type": "text", "value": "Pi and Flue" },
+    "title": { "type": "html", "value": "The ecosystem is <b>standardizing</b>" },
+    "left_label": { "type": "text", "value": "Pi" },
+    "left_chip": { "type": "text", "value": "Extension-first" },
     "left_code": {
       "type": "text",
       "value": "export default (pi: ExtensionAPI) => {\n  pi.registerTool({\n    name: \"search_docs\",\n    description: \"Search company docs\",\n    parameters: Type.Object({ query: Type.String() }),\n    async execute(_id, { query }, signal) {\n      return {\n        content: [{ type: \"text\", text: await searchDocs(query, signal) }],\n        details: {},\n      };\n    },\n  });\n\n  pi.registerCommand(\"dashboard\", {\n    description: \"Open the dashboard\",\n    handler: (_args, ctx) => openDashboard(ctx.cwd),\n  });\n};"
     },
-    "left_list_label": {
-      "type": "text",
-      "value": "Building blocks"
-    },
-    "left_item_1": {
-      "type": "html",
-      "value": "tools"
-    },
-    "left_item_2": {
-      "type": "html",
-      "value": "skills"
-    },
-    "left_item_3": {
-      "type": "html",
-      "value": "instructions"
-    },
-    "left_item_4": {
-      "type": "html",
-      "value": "event hooks"
-    },
-    "left_item_5": {
-      "type": "html",
-      "value": "context files"
-    },
-    "left_item_6": {
-      "type": "html",
-      "value": "compaction"
-    },
-    "left_item_7": {
-      "type": "html",
-      "value": "sessions"
-    },
-    "left_item_8": {
-      "type": "html",
-      "value": "models/providers"
-    },
-    "left_item_9": {
-      "type": "html",
-      "value": "commands"
-    },
-    "right_label": {
-      "type": "text",
-      "value": "Flue"
-    },
-    "right_chip": {
-      "type": "text",
-      "value": "App building blocks"
-    },
+    "right_label": { "type": "text", "value": "Flue" },
+    "right_chip": { "type": "text", "value": "App building blocks" },
     "right_code": {
       "type": "text",
       "value": "const instructions = `\nTriage a bug report end-to-end: reproduce the bug,\ndiagnose the root cause, verify whether the behavior is\nintentional, and attempt a fix.`\n\nexport default defineAgent(() => ({\n  model: 'anthropic/claude-sonnet-4-6',\n  tools: [replyToIssue],\n  skills: [triage, verify],\n  sandbox: local(),\n  instructions,\n}))"
     },
-    "right_list_label": {
-      "type": "text",
-      "value": "Building blocks"
-    },
-    "right_item_1": {
-      "type": "html",
-      "value": "Agents"
-    },
-    "right_item_2": {
-      "type": "html",
-      "value": "Workflows"
-    },
-    "right_item_3": {
-      "type": "html",
-      "value": "Models"
-    },
-    "right_item_4": {
-      "type": "html",
-      "value": "Instructions"
-    },
-    "right_item_5": {
-      "type": "html",
-      "value": "Tools"
-    },
-    "right_item_6": {
-      "type": "html",
-      "value": "Skills"
-    },
-    "right_item_7": {
-      "type": "html",
-      "value": "Actions"
-    },
-    "right_item_8": {
-      "type": "html",
-      "value": "Sandboxes"
-    },
-    "right_item_9": {
-      "type": "html",
-      "value": "Sessions"
-    },
-    "right_item_10": {
-      "type": "html",
-      "value": "Agent IDs / instances"
-    },
-    "right_item_11": {
-      "type": "html",
-      "value": "Channels"
-    },
-    "right_item_12": {
-      "type": "html",
-      "value": "Subagents"
-    },
-    "right_item_13": {
-      "type": "html",
-      "value": "Durable execution"
-    },
-    "right_item_14": {
-      "type": "html",
-      "value": "Database / persistence"
-    },
-    "right_item_15": {
-      "type": "html",
-      "value": "Runs"
-    },
-    "right_item_16": {
-      "type": "html",
-      "value": "Routing / HTTP exposure"
-    },
-    "right_item_17": {
-      "type": "html",
-      "value": "SDK / client"
-    },
-    "right_item_18": {
-      "type": "html",
-      "value": "Observability"
-    },
-    "right_item_19": {
-      "type": "html",
-      "value": "Attachments / image inputs"
-    },
-    "footnote": {
-      "type": "text",
-      "value": "Soon, instead of borrowing frontier-company harnesses, you will assemble your own a la carte."
-    }
+    "footnote": { "type": "text", "value": "First, just notice that both sides already look like normal developer Lego blocks." }
   }
 }
