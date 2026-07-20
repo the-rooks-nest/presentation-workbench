@@ -1,0 +1,17 @@
+{
+  "id": "bring-your-agent-into-the-physical-world",
+  "speaker_notes": "- Keep this grounded in one concrete example rather than too many possibilities.",
+  "variables": {
+    "topbar_left": { "type": "text", "value": "Beyond software" },
+    "topbar_center": { "type": "text", "value": "B.Y.O.A. I.R.L." },
+    "kicker": { "type": "text", "value": "Agents can live way outside of software products actually" },
+    "title": { "type": "html", "value": "Bring your agent into the <b>physical world</b>" },
+    "main_statement": { "type": "html", "value": "Why stop at <b>websites</b> and <b>software applications</b>?" },
+    "right_label": { "type": "text", "value": "One vivid example" },
+    "point_1": { "type": "html", "value": "The same pattern extends into <b>physical environments</b>" },
+    "point_2": { "type": "html", "value": "Your phone-hosted agent can gain <b>environment-specific tools and data</b>" },
+    "point_3": { "type": "html", "value": "Grocery store example, shopping list, live inventory, discounts, store map, route planning" },
+    "point_4": { "type": "html", "value": "Same <b>core pattern</b>, richer environment" },
+    "footnote": { "type": "text", "value": "The agent did not become magical, the environment just got richer." }
+  }
+}

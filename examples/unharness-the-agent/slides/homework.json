@@ -1,0 +1,14 @@
+{
+  "id": "homework",
+  "speaker_notes": "- End with a direct challenge.",
+  "variables": {
+    "topbar_left": { "type": "text", "value": "Call to action" },
+    "topbar_center": { "type": "text", "value": "Do it today" },
+    "kicker": { "type": "text", "value": "What should you remember?" },
+    "title": { "type": "html", "value": "Go make your <b>own</b> today." },
+    "point_1": { "type": "html", "value": "Do <b>not wait</b>" },
+    "point_2": { "type": "html", "value": "An hour of building will <b>change how you think</b> forever" },
+    "point_3": { "type": "html", "value": "That is how this mental model becomes <b>real</b> and <b>sticks</b>" },
+    "footnote": { "type": "text", "value": "The fastest way to understand this talk is to build your own agent tonight." }
+  }
+}
