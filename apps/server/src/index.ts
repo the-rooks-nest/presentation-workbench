@@ -7,7 +7,7 @@ import Fastify, { type FastifyReply, type FastifyRequest } from 'fastify';
 import fastifyStatic from '@fastify/static';
 import { load as loadHtml } from 'cheerio';
 import { PDFDocument } from 'pdf-lib';
-import PptxGenJS from 'pptxgenjs';
+import PptxGenJSModule from 'pptxgenjs';
 import puppeteer from 'puppeteer-core';
 import { z } from 'zod';
 import { isDeckDirectory, readDeckManifest, readSlideData, resolveDeckFilePath, slideIdSchema } from './deck-core.js';
@@ -818,6 +818,7 @@ app.post('/api/render-deck', async (request, reply) => {
       const pdfPath = path.join(renderedSlidesDir, 'slides.pdf');
       await fs.writeFile(pdfPath, pdfBytes);
 
+      const PptxGenJS = (PptxGenJSModule as unknown as { default?: new () => PptxGenJSModule }).default ?? (PptxGenJSModule as unknown as new () => PptxGenJSModule);
       const pptx = new PptxGenJS();
       pptx.layout = 'LAYOUT_WIDE';
       pptx.author = 'presentation-workbench';

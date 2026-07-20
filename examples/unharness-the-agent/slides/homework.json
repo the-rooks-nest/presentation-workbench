@@ -28,7 +28,7 @@
     },
     "resource_2_label": {
       "type": "text",
-      "value": "Blog"
+      "value": "My Blog"
     },
     "resource_2_text": {
       "type": "html",
