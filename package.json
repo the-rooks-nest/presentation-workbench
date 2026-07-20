@@ -10,7 +10,9 @@
     "dev": "pnpm --filter @presentation-workbench/web dev",
     "dev:server": "pnpm --filter @presentation-workbench/server dev",
     "start": "pnpm --filter @presentation-workbench/server start",
-    "typecheck": "pnpm -r typecheck"
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm --filter @presentation-workbench/server test",
+    "reconcile-generated-ids": "pnpm --filter @presentation-workbench/server exec tsx src/reconcile-generated-ids.ts"
   },
   "devDependencies": {
     "@types/node": "^24.3.0",

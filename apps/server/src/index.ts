@@ -10,7 +10,8 @@ import { PDFDocument } from 'pdf-lib';
 import PptxGenJS from 'pptxgenjs';
 import puppeteer from 'puppeteer-core';
 import { z } from 'zod';
-import { isDeckDirectory, readDeckManifest, readSlideData, resolveDeckFilePath, slideIdSchema } from '@presentation-workbench/deck-core';
+import { isDeckDirectory, readDeckManifest, readSlideData, resolveDeckFilePath, slideIdSchema } from './deck-core.js';
+import { reconcileGeneratedIdsWithSlideHtml } from './generated-id-reconciliation.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -23,19 +24,6 @@ const exampleDeckPath = path.resolve(repoRoot, 'examples/unharness-the-agent');
 const defaultPort = Number(process.env.PORT ?? 4312);
 const defaultHost = process.env.HOST ?? '127.0.0.1';
 const serverOrigin = `http://${defaultHost}:${defaultPort}`;
-
-const app = Fastify({ logger: true });
-
-await app.register(fastifyStatic, {
-  root: path.join(webDistDir, 'assets'),
-  prefix: '/assets/',
-});
-
-await app.register(fastifyStatic, {
-  root: runtimeDir,
-  prefix: '/runtime/',
-  decorateReply: false,
-});
 
 const openDeckBodySchema = z.object({
   deckPath: z.string().min(1),
@@ -119,7 +107,21 @@ function toDeckResponse(loadedDeck: Awaited<ReturnType<typeof readDeckManifest>>
   };
 }
 
-app.get('/api/health', async () => ({ ok: true }));
+export async function buildApp() {
+  const app = Fastify({ logger: true });
+
+  await app.register(fastifyStatic, {
+    root: path.join(webDistDir, 'assets'),
+    prefix: '/assets/',
+  });
+
+  await app.register(fastifyStatic, {
+    root: runtimeDir,
+    prefix: '/runtime/',
+    decorateReply: false,
+  });
+
+  app.get('/api/health', async () => ({ ok: true }));
 
 app.get('/api/defaults', async () => ({
   exampleDeckPath,
@@ -259,6 +261,7 @@ function contentTypeForFile(filePath: string): string {
       return 'application/octet-stream';
   }
 }
+
 
 async function sendDeckFile(deckId: string, relativePath: string, reply: FastifyReply, request: FastifyRequest) {
   try {
@@ -502,6 +505,7 @@ app.post('/api/update-slide-layout', async (request, reply) => {
     slideData.layout = slideData.layout ?? {};
     slideData.layout[elementId] = layout;
     await fs.writeFile(slideDataPath, `${JSON.stringify(slideData, null, 2)}\n`, 'utf8');
+    await reconcileGeneratedIdsWithSlideHtml(deckPath, slideId, slideData, (message) => request.log.warn(message));
     return { ok: true };
   } catch (error) {
     request.log.error(error);
@@ -532,6 +536,7 @@ app.post('/api/reset-slide-layout', async (request, reply) => {
     }
 
     await fs.writeFile(slideDataPath, `${JSON.stringify(slideData, null, 2)}\n`, 'utf8');
+    await reconcileGeneratedIdsWithSlideHtml(deckPath, slideId, slideData, (message) => request.log.warn(message));
     return { ok: true };
   } catch (error) {
     request.log.error(error);
@@ -552,11 +557,13 @@ app.post('/api/update-slide-style', async (request, reply) => {
     const slideData = JSON.parse(await fs.readFile(slideDataPath, 'utf8')) as {
       id: string;
       style?: Record<string, Record<string, string>>;
+      layout?: Record<string, unknown>;
     };
 
     slideData.style = slideData.style ?? {};
     slideData.style[elementId] = styles;
     await fs.writeFile(slideDataPath, `${JSON.stringify(slideData, null, 2)}\n`, 'utf8');
+    await reconcileGeneratedIdsWithSlideHtml(deckPath, slideId, slideData, (message) => request.log.warn(message));
     return { ok: true };
   } catch (error) {
     request.log.error(error);
@@ -577,6 +584,7 @@ app.post('/api/reset-slide-style', async (request, reply) => {
     const slideData = JSON.parse(await fs.readFile(slideDataPath, 'utf8')) as {
       id: string;
       style?: Record<string, Record<string, string>>;
+      layout?: Record<string, unknown>;
     };
 
     if (slideData.style) {
@@ -587,6 +595,7 @@ app.post('/api/reset-slide-style', async (request, reply) => {
     }
 
     await fs.writeFile(slideDataPath, `${JSON.stringify(slideData, null, 2)}\n`, 'utf8');
+    await reconcileGeneratedIdsWithSlideHtml(deckPath, slideId, slideData, (message) => request.log.warn(message));
     return { ok: true };
   } catch (error) {
     request.log.error(error);
@@ -607,10 +616,13 @@ app.post('/api/reset-all-slide-styles', async (request, reply) => {
     const slideData = JSON.parse(await fs.readFile(slideDataPath, 'utf8')) as {
       id: string;
       style?: Record<string, Record<string, string>>;
+      layout?: Record<string, unknown>;
     };
 
     delete slideData.style;
+
     await fs.writeFile(slideDataPath, `${JSON.stringify(slideData, null, 2)}\n`, 'utf8');
+    await reconcileGeneratedIdsWithSlideHtml(deckPath, slideId, slideData, (message) => request.log.warn(message));
     return { ok: true };
   } catch (error) {
     request.log.error(error);
@@ -833,7 +845,7 @@ app.post('/api/render-deck', async (request, reply) => {
   }
 });
 
-app.get('/', async (request, reply) => {
+app.get('/', async (_request, reply) => {
   return reply.sendFile('index.html', webDistDir);
 });
 
@@ -845,7 +857,18 @@ app.setNotFoundHandler(async (request, reply) => {
   return reply.type('text/html; charset=utf-8').send(await fs.readFile(path.join(webDistDir, 'index.html'), 'utf8'));
 });
 
-app.listen({ port: defaultPort, host: defaultHost }).catch((error) => {
-  app.log.error(error);
-  process.exit(1);
-});
+  return app;
+}
+
+export async function startServer() {
+  const app = await buildApp();
+  await app.listen({ port: defaultPort, host: defaultHost });
+  return app;
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === __filename) {
+  startServer().catch((error) => {
+    console.error(error);
+    process.exit(1);
+  });
+}
