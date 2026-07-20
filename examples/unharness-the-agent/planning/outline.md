@@ -572,4 +572,84 @@ End lesson review
     - "This should feel like the Lego-block reveal."
     - "The point is not framework tribalism."
     - "Soon people will assemble their own harnesses a la carte."
+
+- slide: 13
+  title: "Now let’s unharness the agent"
+  layout: "terse transition slide"
+  visible_content:
+    main_statement: "Now let’s expand where agents can live and what they can do."
+  speaker_notes:
+    - "Very short transition out of the demo ladder."
+
+- slide: 14
+  title: "Agents can live inside products - AI reviewer"
+  layout: "code-and-product bridge slide, still practical rather than polished"
+  visible_content:
+    primary_artifacts:
+      - "[The AI reviewer agent implementation](https://github.com/arcturus-labs/agents-showcase/blob/main/pydantic-ai-reviewer/src/pydantic_ai_reviewer/ai_reviewer.py)"
+      - "[The screen-candidate skill file](https://github.com/arcturus-labs/agents-showcase/blob/main/pydantic-ai-reviewer/skills/screen-candidate/SKILL.md)"
+    command: "cd /Users/johnberryman/projects/github/arcturus-labs/agents-showcase/pydantic-ai-reviewer && uv run python -m pydantic_ai_reviewer"
+    key_points:
+      - "Same recipe: model, skills, tools, instructions"
+      - "Adds structured output"
+      - "Normal application code can call into the agent"
+      - "This is a job-application review workflow, not software development"
+  speaker_notes:
+    - "This code-heavy slide is mostly a practical reference, not a beauty slide."
+    - "During the talk, I will use it as a navigation and command reference."
+    - "The key point is that the agent is embedded inside an application and performs a product task."
+    - "Review the skill file and emphasize that the behavior is written in English."
+
+- slide: 15
+  title: "Agents can live outside products too – BYOA"
+  layout: "idea slide with one strong product thesis and a concrete GitHub example"
+  visible_content:
+    main_statement: "The dominant interface may become your own agent."
+    supporting_points:
+      - "Built-in website agents have tools, but not your full context"
+      - "Your own agent already knows your machine, files, and current work"
+      - "The exciting future is your personal agent entering environments like GitHub with the right tools and instructions"
+      - "You and the agent can work on the same surface together"
+  speaker_notes:
+    - "Use the GitHub example heavily here."
+    - "Talk about creating issues, editing text and tags, and moving tasks on boards together."
+    - "The emotional point is how much more complete and engaging that experience becomes."
+
+- slide: 16
+  title: "BYOA IRL"
+  layout: "concept slide with one vivid real-world example"
+  visible_content:
+    main_statement: "Why stop at websites and software applications?"
+    supporting_points:
+      - "The same pattern extends into physical environments"
+      - "Your phone-hosted agent can gain environment-specific tools and data"
+      - "Grocery store example: shopping list, live inventory, discounts, store map, route planning"
+      - "Same core pattern, richer environment"
+  speaker_notes:
+    - "Keep this grounded in one concrete example rather than too many possibilities."
+
+- slide: 17
+  title: "What should you remember?"
+  layout: "clean recap slide"
+  visible_content:
+    recap_points:
+      - "Agents and agent harnesses are not magic"
+      - "Building them increasingly looks like assembling Lego blocks"
+      - "Agents can do any task with the right instructions, tools, and data"
+      - "Programming them is getting easier, they speak English"
+      - "Agents can live inside products, outside products, and across physical environments"
+  speaker_notes:
+    - "This should feel like a calm consolidation of the talk."
+
+- slide: 18
+  title: "Homework"
+  layout: "final call-to-action slide"
+  visible_content:
+    main_statement: "Go make your own today."
+    supporting_points:
+      - "Do not wait"
+      - "An hour of building will change how you think forever"
+      - "That is how this mental model becomes real and sticks"
+  speaker_notes:
+    - "End with a direct challenge."
 ```
