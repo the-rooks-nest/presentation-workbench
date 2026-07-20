@@ -10,13 +10,27 @@
       "type": "text",
       "value": "{{header_center}}"
     },
-    "title": {
+    "title_top": {
       "type": "html",
-      "value": "It's time to <b>unharness the agent</b>"
+      "value": "Great, building agents <b>isn't that hard.</b>"
+    },
+    "title_bottom": {
+      "type": "html",
+      "value": "Now it's time to <br><b>unharness them.</b>"
     },
     "footnote": {
       "type": "text",
       "value": "{{footer}}"
+    }
+  },
+  "style": {
+    "now-lets-unharness-the-agent.title_bottom": {
+      "width": "1188px",
+      "margin-top": "0px"
+    },
+    "now-lets-unharness-the-agent.title_top": {
+      "width": "1092px",
+      "transform": "translateY(-100px)"
     }
   }
 }

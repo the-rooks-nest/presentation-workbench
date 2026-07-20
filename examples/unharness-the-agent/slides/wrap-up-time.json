@@ -12,7 +12,7 @@
     },
     "kicker": {
       "type": "text",
-      "value": "What should you remember?"
+      "value": "the takeaways from this talk"
     },
     "title": {
       "type": "html",

@@ -25,8 +25,8 @@ slides:
   - wrap-up-time
   - homework
 globals:
-  event_line: Greg Ceccarelli · Lightning Talk · July 20, 2026
+  event_line: John Berryman · O'Reilly Superstream · July 23, 2026
   footer: https://arcturus-labs.com
   header_center: ""
-  code_uri_prefix: zed://file//Users/johnberryman/projects/github/arcturus-labs/agents-showcase/
-  # code_uri_prefix: https://github.com/arcturus-labs/agents-showcase/blob/main/
+  # code_uri_prefix: zed://file//Users/johnberryman/projects/github/arcturus-labs/agents-showcase/
+  code_uri_prefix: https://github.com/arcturus-labs/agents-showcase/blob/main/
