@@ -662,6 +662,7 @@ app.post('/api/render-deck', async (request, reply) => {
         slide_count: manifest.slides.length,
         deck_title: manifest.name ?? '',
         deck_date: manifest.deckDate ?? new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric' }),
+        ...(manifest.globals ?? {}),
       };
 
       if (!svgDefs) {

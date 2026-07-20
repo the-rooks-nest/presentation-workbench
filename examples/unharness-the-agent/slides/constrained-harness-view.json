@@ -4,11 +4,11 @@
   "variables": {
     "topbar_left": {
       "type": "text",
-      "value": "The old frame"
+      "value": "{{event_line}}"
     },
     "topbar_center": {
       "type": "text",
-      "value": "The harness trap"
+      "value": "{{header_center}}"
     },
     "title": {
       "type": "html",
@@ -28,7 +28,12 @@
     },
     "footnote": {
       "type": "text",
-      "value": "The visible harness has distorted the mental model."
+      "value": "{{footer}}"
+    }
+  },
+  "style": {
+    "constrained-harness-view.348fd260": {
+      "margin-bottom": "30px"
     }
   }
 }

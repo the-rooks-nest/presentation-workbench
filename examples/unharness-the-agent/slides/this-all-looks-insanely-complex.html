@@ -22,18 +22,28 @@
           </div>
           <div class="h-[24px]"></div>
           <h1 class="h-lg max-w-[1200px]" id="this-all-looks-insanely-complex.title" data-bind="html:title"></h1>
-          <div class="mt-12 max-w-[980px]">
-            <div class="panel rounded-[28px] p-8">
-              <div class="eyebrow mb-5" id="this-all-looks-insanely-complex.left_panel_title" data-bind="text:left_panel_title"></div>
-              <ul class="bullet-lg space-y-5">
-                <li id="this-all-looks-insanely-complex.item_1" data-bind="html:item_1"></li>
-                <li id="this-all-looks-insanely-complex.item_2" data-bind="html:item_2"></li>
-                <li id="this-all-looks-insanely-complex.item_3" data-bind="html:item_3"></li>
-                <li id="this-all-looks-insanely-complex.item_4" data-bind="html:item_4"></li>
-                <li id="this-all-looks-insanely-complex.item_5" data-bind="html:item_5"></li>
-                <li id="this-all-looks-insanely-complex.item_6" data-bind="html:item_6"></li>
-                <li id="this-all-looks-insanely-complex.item_7" data-bind="html:item_7"></li>
-              </ul>
+          <div class="grid grid-cols-[0.9fr_1.1fr] gap-8 mt-12 mb-[140px] items-start">
+            <div class="max-w-[980px]">
+              <div class="panel rounded-[28px] p-8">
+                <div class="eyebrow mb-5" id="this-all-looks-insanely-complex.left_panel_title" data-bind="text:left_panel_title"></div>
+                <ul class="bullet-lg space-y-5">
+                  <li id="this-all-looks-insanely-complex.item_1" data-bind="html:item_1"></li>
+                  <li id="this-all-looks-insanely-complex.item_2" data-bind="html:item_2"></li>
+                  <li id="this-all-looks-insanely-complex.item_3" data-bind="html:item_3"></li>
+                  <li id="this-all-looks-insanely-complex.item_4" data-bind="html:item_4"></li>
+                  <li id="this-all-looks-insanely-complex.item_5" data-bind="html:item_5"></li>
+                  <li id="this-all-looks-insanely-complex.item_6" data-bind="html:item_6"></li>
+                  <li id="this-all-looks-insanely-complex.item_7" data-bind="html:item_7"></li>
+                </ul>
+              </div>
+            </div>
+            <div class="relative h-[620px]">
+              <video class="absolute left-[0px] top-[-40px] w-[470px]" id="this-all-looks-insanely-complex.video_1" autoplay muted loop playsinline>
+                <source src="assets/agent-demo-1.mp4" type="video/mp4" />
+              </video>
+              <video class="absolute left-[210px] top-[130px] w-[470px]" id="this-all-looks-insanely-complex.video_2" autoplay muted loop playsinline>
+                <source src="assets/agent-demo-2.mp4" type="video/mp4" />
+              </video>
             </div>
           </div>
           <div class="footer-note" data-bind="text:footnote" id="this-all-looks-insanely-complex.footnote"></div>

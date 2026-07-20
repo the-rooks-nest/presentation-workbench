@@ -4,11 +4,11 @@
   "variables": {
     "topbar_left": {
       "type": "text",
-      "value": "Embedded agents"
+      "value": "{{event_line}}"
     },
     "topbar_center": {
       "type": "text",
-      "value": "Inside products"
+      "value": "{{header_center}}"
     },
     "kicker": {
       "type": "text",
@@ -40,11 +40,11 @@
     },
     "artifact_1": {
       "type": "html",
-      "value": "<a class=\"link\" href=\"https://github.com/arcturus-labs/agents-showcase/blob/main/pydantic-ai-reviewer/src/pydantic_ai_reviewer/ai_reviewer.py\">The AI reviewer agent implementation</a>"
+      "value": "<a class=\"link\" href=\"https://github.com/arcturus-labs/agents-showcase/blob/main/src/7-pydantic-ai-reviewer.py\">The AI reviewer agent implementation</a>"
     },
     "artifact_2": {
       "type": "html",
-      "value": "<a class=\"link\" href=\"https://github.com/arcturus-labs/agents-showcase/blob/main/pydantic-ai-reviewer/skills/screen-candidate/SKILL.md\">The screen-candidate skill file</a>"
+      "value": "<a class=\"link\" href=\"https://github.com/arcturus-labs/agents-showcase/blob/main/skills/screen-candidate/SKILL.md\">The screen-candidate skill file</a>"
     },
     "command_label": {
       "type": "text",
@@ -52,11 +52,11 @@
     },
     "command": {
       "type": "text",
-      "value": "cd /Users/johnberryman/projects/github/arcturus-labs/agents-showcase/pydantic-ai-reviewer && uv run python -m pydantic_ai_reviewer"
+      "value": "cd /Users/johnberryman/projects/github/arcturus-labs/agents-showcase && uv run src/7-pydantic-ai-reviewer.py"
     },
     "footnote": {
       "type": "text",
-      "value": "Same pattern, new task, embedded inside a product."
+      "value": "{{footer}}"
     }
   }
 }

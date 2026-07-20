@@ -4,11 +4,11 @@
   "variables": {
     "topbar_left": {
       "type": "text",
-      "value": "Agents outside products"
+      "value": "{{event_line}}"
     },
     "topbar_center": {
       "type": "text",
-      "value": "B.Y.O.A."
+      "value": "{{header_center}}"
     },
     "kicker": {
       "type": "text",
@@ -44,7 +44,7 @@
     },
     "footnote": {
       "type": "text",
-      "value": "The future is not just agents inside apps, but your agent moving across apps with you."
+      "value": "{{footer}}"
     }
   },
   "style": {

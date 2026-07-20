@@ -4,11 +4,11 @@
   "variables": {
     "topbar_left": {
       "type": "text",
-      "value": "What you get"
+      "value": "{{event_line}}"
     },
     "topbar_center": {
       "type": "text",
-      "value": "Three proofs"
+      "value": "{{header_center}}"
     },
     "title": {
       "type": "html",
@@ -24,11 +24,19 @@
     },
     "proof_3": {
       "type": "html",
-      "value": "Agents can are useful in places besides <b>just the terminal</b>"
+      "value": "Agents can are useful in <b>many more places</b> besides the terminal"
     },
     "footnote": {
       "type": "text",
-      "value": "Understand this early, and you gain a real edge."
+      "value": "{{footer}}"
+    }
+  },
+  "style": {
+    "what-we-will-prove-today.348fd2c7": {
+      "margin-bottom": "44px"
+    },
+    "what-we-will-prove-today.title": {
+      "width": "1920px"
     }
   }
 }

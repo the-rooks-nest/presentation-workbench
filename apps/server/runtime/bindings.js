@@ -37,6 +37,7 @@ export function applyBindings(slide, manifest) {
     slide_count: allSlides.length,
     deck_title: manifest.name ?? '',
     deck_date: manifest.deckDate ?? today.toLocaleDateString('en-US', { month: 'long', day: 'numeric' }),
+    ...(manifest.globals ?? {}),
   };
 
   document.querySelectorAll('[data-bind]').forEach((element) => {

@@ -29,6 +29,7 @@ export const deckManifestSchema = z.object({
   name: z.string().min(1),
   source: z.string().optional(),
   deckDate: z.string().optional(),
+  globals: z.record(z.string(), z.string()).default({}),
   slideSize: z.object({
     width: z.number().positive(),
     height: z.number().positive(),

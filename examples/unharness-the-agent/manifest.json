@@ -26,5 +26,10 @@
     "bring-your-agent-into-the-physical-world",
     "wrap-up-time",
     "homework"
-  ]
+  ],
+  "globals": {
+    "event_line": "Greg Ceccarelli · Lightning Talk · July 20, 2026",
+    "footer": "https://arcturus-labs.com",
+    "header_center": ""
+  }
 }

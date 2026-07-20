@@ -4,15 +4,11 @@
   "variables": {
     "event_line": {
       "type": "text",
-      "value": "Greg Ceccarelli · Lightning Talk · {{deck_date}}"
+      "value": "{{event_line}}"
     },
     "frame_label": {
       "type": "text",
       "value": "Opening frame"
-    },
-    "kicker": {
-      "type": "text",
-      "value": "hey look! the title slide"
     },
     "hero_title": {
       "type": "html",
@@ -24,7 +20,7 @@
     },
     "supporting_line": {
       "type": "html",
-      "value": "Agents are <b>way simpler</b> than they look,<br>and they can live <b>almost anywhere</b>."
+      "value": "Agents are <b>way simpler</b> than they look,<br>they can do <b>far more</b> than software development,<br>and we can take them  <b>almost anywhere</b>."
     },
     "card_brand": {
       "type": "text",
@@ -48,7 +44,7 @@
     },
     "footnote": {
       "type": "text",
-      "value": "We are going to strip the harness down to its core, then build it back up."
+      "value": "{{footer}}"
     },
     "speaker_photo_src": {
       "type": "text",
@@ -65,6 +61,11 @@
     "org_logo_alt": {
       "type": "text",
       "value": "Arcturus Labs logo"
+    }
+  },
+  "style": {
+    "build-your-own-agent.348fd2c7": {
+      "margin-top": "92px"
     }
   }
 }

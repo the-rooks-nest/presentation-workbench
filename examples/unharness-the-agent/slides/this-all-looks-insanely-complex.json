@@ -4,11 +4,11 @@
   "variables": {
     "topbar_left": {
       "type": "text",
-      "value": "What people see"
+      "value": "{{event_line}}"
     },
     "topbar_center": {
       "type": "text",
-      "value": "The intimidating surface"
+      "value": "{{header_center}}"
     },
     "title": {
       "type": "html",
@@ -24,31 +24,41 @@
     },
     "item_2": {
       "type": "html",
-      "value": "Tool calling"
+      "value": "Tons of built-in tools"
     },
     "item_3": {
       "type": "html",
-      "value": "Context files"
+      "value": "MCP / extensions / integrations"
     },
     "item_4": {
       "type": "html",
-      "value": "Compaction"
+      "value": "Permission systems"
     },
     "item_5": {
       "type": "html",
-      "value": "Sessions"
+      "value": "Complex TUI"
     },
     "item_6": {
       "type": "html",
-      "value": "Editor / UI affordances"
+      "value": "Numerous hooks"
     },
     "item_7": {
       "type": "html",
-      "value": "MCP / extensions / integrations"
+      "value": "Subagents / Agent Teams"
     },
     "footnote": {
       "type": "text",
-      "value": "We are about to pull the harness apart and look at the core."
+      "value": "{{footer}}"
+    }
+  },
+  "style": {
+    "this-all-looks-insanely-complex.video_2": {
+      "height": "592.09px",
+      "width": "766px"
+    },
+    "this-all-looks-insanely-complex.video_1": {
+      "height": "620.09px",
+      "width": "654px"
     }
   }
 }

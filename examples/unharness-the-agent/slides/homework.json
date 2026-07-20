@@ -1,14 +1,58 @@
 {
   "id": "homework",
-  "speaker_notes": "- End with a direct challenge.",
+  "speaker_notes": "- End with a direct challenge.\n- Mention the four follow-up resources as ways to keep learning immediately after the talk.",
   "variables": {
-    "topbar_left": { "type": "text", "value": "Call to action" },
-    "topbar_center": { "type": "text", "value": "Do it today" },
-    "kicker": { "type": "text", "value": "What should you remember?" },
-    "title": { "type": "html", "value": "Go make your <b>own</b> today." },
-    "point_1": { "type": "html", "value": "Do <b>not wait</b>" },
-    "point_2": { "type": "html", "value": "An hour of building will <b>change how you think</b> forever" },
-    "point_3": { "type": "html", "value": "That is how this mental model becomes <b>real</b> and <b>sticks</b>" },
-    "footnote": { "type": "text", "value": "The fastest way to understand this talk is to build your own agent tonight." }
+    "topbar_left": {
+      "type": "text",
+      "value": "{{event_line}}"
+    },
+    "topbar_center": {
+      "type": "text",
+      "value": "{{header_center}}"
+    },
+    "kicker": {
+      "type": "text",
+      "value": "How can you learn it?"
+    },
+    "title": {
+      "type": "html",
+      "value": "Make your <b>own agent</b> today."
+    },
+    "resource_1_label": {
+      "type": "text",
+      "value": "Code examples"
+    },
+    "resource_1_text": {
+      "type": "html",
+      "value": "The <b>agents-showcase</b> repository with the examples from this talk."
+    },
+    "resource_2_label": {
+      "type": "text",
+      "value": "Blog"
+    },
+    "resource_2_text": {
+      "type": "html",
+      "value": "My blog, where I regularly write about <b>AI Product Engineering</b>."
+    },
+    "resource_3_label": {
+      "type": "text",
+      "value": "Videos and streams"
+    },
+    "resource_3_text": {
+      "type": "html",
+      "value": "My <b>YouTube channel</b>, where I post videos and live streams building <b>AI Products.</b>"
+    },
+    "resource_4_label": {
+      "type": "text",
+      "value": "Rook"
+    },
+    "resource_4_text": {
+      "type": "html",
+      "value": "My environment-aware <b>personal assistant.</b>"
+    },
+    "footnote": {
+      "type": "text",
+      "value": "{{footer}}"
+    }
   }
 }

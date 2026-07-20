@@ -4,11 +4,11 @@
   "variables": {
     "topbar_left": {
       "type": "text",
-      "value": "Beyond software"
+      "value": "{{event_line}}"
     },
     "topbar_center": {
       "type": "text",
-      "value": "B.Y.O.A. I.R.L."
+      "value": "{{header_center}}"
     },
     "kicker": {
       "type": "text",
@@ -44,7 +44,7 @@
     },
     "footnote": {
       "type": "text",
-      "value": "The agent did not become magical, the environment just got richer."
+      "value": "{{footer}}"
     }
   },
   "style": {

@@ -4,11 +4,11 @@
   "variables": {
     "topbar_left": {
       "type": "text",
-      "value": "The reveal"
+      "value": "{{event_line}}"
     },
     "topbar_center": {
       "type": "text",
-      "value": "Demo ladder"
+      "value": "{{header_center}}"
     },
     "title_top": {
       "type": "html",
@@ -20,19 +20,7 @@
     },
     "footnote": {
       "type": "text",
-      "value": "The next slides are the core, with the harness stripped away."
-    }
-  },
-  "style": {
-    "agents-are-way-simpler-than-you-think.title_bottom": {
-      "font-size": "140px"
-    },
-    "agents-are-way-simpler-than-you-think.7cc4495d": {
-      "font-size": "126px"
-    },
-    "agents-are-way-simpler-than-you-think.title_top": {
-      "font-size": "150px",
-      "width": "1496px"
+      "value": "{{footer}}"
     }
   }
 }
