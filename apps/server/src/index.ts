@@ -246,6 +246,9 @@ function contentTypeForFile(filePath: string): string {
       return 'text/javascript; charset=utf-8';
     case '.json':
       return 'application/json; charset=utf-8';
+    case '.yaml':
+    case '.yml':
+      return 'application/yaml; charset=utf-8';
     case '.png':
       return 'image/png';
     case '.jpg':
@@ -283,7 +286,7 @@ async function validateProjectStructure(deckPath: string) {
   const errors: string[] = [];
   const warnings: string[] = [];
   const requiredDirs = ['assets', 'planning', 'rendered-slides', 'slides'];
-  const requiredFiles = ['manifest.json', 'styles.css'];
+  const requiredFiles = ['manifest.yaml', 'styles.css'];
 
   for (const dirName of requiredDirs) {
     try {
@@ -312,7 +315,7 @@ async function validateProjectStructure(deckPath: string) {
     const { manifest } = await readDeckManifest(normalizedDeckPath);
     manifestSlides = manifest.slides;
   } catch (error) {
-    errors.push(`Invalid manifest.json: ${error instanceof Error ? error.message : 'Unknown error.'}`);
+    errors.push(`Invalid manifest.yaml: ${error instanceof Error ? error.message : 'Unknown error.'}`);
   }
 
   const slidesDir = path.join(normalizedDeckPath, 'slides');
@@ -344,7 +347,7 @@ async function validateProjectStructure(deckPath: string) {
     const slideWarnings: string[] = [];
 
     if (!manifestSlides.includes(slideId)) {
-      slideWarnings.push('Slide exists on disk but is not referenced in manifest.json.');
+      slideWarnings.push('Slide exists on disk but is not referenced in manifest.yaml.');
     }
     if (!htmlIds.has(slideId)) {
       slideErrors.push('Missing slides/<id>.html file.');
@@ -420,9 +423,9 @@ app.get('/deck/:deckId/styles.css', async (request, reply) => {
   return sendDeckFile(deckId, 'styles.css', reply, request);
 });
 
-app.get('/deck/:deckId/manifest.json', async (request, reply) => {
+app.get('/deck/:deckId/manifest.yaml', async (request, reply) => {
   const { deckId } = z.object({ deckId: z.string().min(1) }).parse(request.params);
-  return sendDeckFile(deckId, 'manifest.json', reply, request);
+  return sendDeckFile(deckId, 'manifest.yaml', reply, request);
 });
 
 app.get('/slide-runtime.js', async (_request, reply) => {

@@ -1,31 +1,33 @@
 # Manifest format
 
-Decks use `manifest.json` for deck-level metadata and slide ordering, plus one `slides/<id>.json` file per slide for slide-specific content.
+Decks use `manifest.yaml` for deck-level metadata and slide ordering, plus one `slides/<id>.json` file per slide for slide-specific content.
 
 ## Deck-level shape
 
-```json
-{
-  "name": "Deck title",
-  "deckDate": "July 15",
-  "slideSize": { "width": 1920, "height": 1080 },
-  "styles": "styles.css",
-  "assetsDir": "assets",
-  "slides": ["build-your-own-agent", "introducing-agent-skills"]
-}
+```yaml
+name: Deck title
+deckDate: July 15
+slideSize:
+  width: 1920
+  height: 1080
+styles: styles.css
+assetsDir: assets
+slides:
+  - build-your-own-agent
+  - introducing-agent-skills
 ```
 
 A newly scaffolded deck may also start with no slides yet:
 
-```json
-{
-  "name": "New deck",
-  "deckDate": "July 23",
-  "slideSize": { "width": 1920, "height": 1080 },
-  "styles": "styles.css",
-  "assetsDir": "assets",
-  "slides": []
-}
+```yaml
+name: New deck
+deckDate: July 23
+slideSize:
+  width: 1920
+  height: 1080
+styles: styles.css
+assetsDir: assets
+slides: []
 ```
 
 ## Per-slide JSON shape (`slides/<id>.json`)

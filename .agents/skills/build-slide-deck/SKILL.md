@@ -17,7 +17,7 @@ At each stage, ask questions, build a strong mental model of the subject matter,
 
 A deck lives in one directory and follows this pattern:
 
-- `manifest.json` for deck-level metadata and slide ordering
+- `manifest.yaml` for deck-level metadata and slide ordering
 - `styles.css` for deck-level styling
 - `assets/` for deck assets
 - `planning/` for outline and analysis files
@@ -26,7 +26,7 @@ A deck lives in one directory and follows this pattern:
 - `slides/<slide-id>.json` for per-slide content/state
 
 Important modeling rules:
-- Deck-level metadata belongs in `manifest.json`.
+- Deck-level metadata belongs in `manifest.yaml`.
 - Per-slide text belongs in `slides/<id>.json`.
 - Per-slide image paths and alt text belong in `slides/<id>.json`.
 - Slide ids should be human-readable kebab-case mnemonics derived from the slide title, not random hex strings.

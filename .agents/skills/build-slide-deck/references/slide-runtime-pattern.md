@@ -33,9 +33,14 @@ The workbench server injects the slide runtime script when it serves the slide.
 ## JavaScript runtime snippet
 
 ```js
+function deckIdFromLocation() {
+  return window.location.pathname.split('/')[2]
+}
+
 async function loadManifest() {
-  const response = await fetch('manifest.json', { cache: 'no-store' })
-  return response.json()
+  const response = await fetch(`${window.location.origin}/api/decks/${deckIdFromLocation()}`, { cache: 'no-store' })
+  const data = await response.json()
+  return data.manifest
 }
 
 async function loadSlideData(slideId) {
@@ -50,7 +55,7 @@ function renderHtmlShortcut(value) {
 
 The runtime then:
 
-1. loads `manifest.json`
+1. loads parsed `manifest.yaml` through the deck API
 2. checks that the slide id is present in the manifest ordering
 3. loads `slides/<id>.json`
 4. computes magic variables

@@ -40,7 +40,7 @@ test('applyBindings resolves text, html, magic, src, and alt bindings', () => {
   assert.equal(dom.window.document.getElementById('title')?.getAttribute('data-variable-key'), 'title');
 });
 
-test('applyBindings interpolates magic tokens inside variable values', () => {
+test('applyBindings interpolates magic tokens inside text variable values', () => {
   const dom = new JSDOM(`<!DOCTYPE html><html><body>
     <div id="footer" data-bind="text:footer"></div>
   </body></html>`);
@@ -63,4 +63,30 @@ test('applyBindings interpolates magic tokens inside variable values', () => {
   );
 
   assert.equal(dom.window.document.getElementById('footer')?.textContent, 'Arcturus Labs · slide 1 of 3');
+});
+
+test('applyBindings interpolates magic tokens inside html variable values', () => {
+  const dom = new JSDOM(`<!DOCTYPE html><html><body>
+    <div id="artifact" data-bind="html:artifact"></div>
+  </body></html>`);
+
+  (globalThis as any).window = dom.window;
+  (globalThis as any).document = dom.window.document;
+
+  applyBindings(
+    {
+      id: 'intro-slide',
+      variables: {
+        artifact: { type: 'html', value: '<a href="{{code_uri_prefix}}src/1-just-a-model.py">Open code</a>' },
+      },
+    },
+    {
+      name: 'Deck title',
+      slides: ['intro-slide'],
+      globals: { code_uri_prefix: 'https://github.com/arcturus-labs/agents-showcase/blob/main/' },
+    },
+  );
+
+  const link = dom.window.document.querySelector('#artifact a');
+  assert.equal(link?.getAttribute('href'), 'https://github.com/arcturus-labs/agents-showcase/blob/main/src/1-just-a-model.py');
 });

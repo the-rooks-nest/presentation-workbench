@@ -1,7 +1,12 @@
+function deckIdFromLocation() {
+  return window.location.pathname.split('/')[2] ?? '';
+}
+
 export async function loadManifest() {
-  const response = await fetch('manifest.json', { cache: 'no-store' });
-  if (!response.ok) throw new Error('Could not load manifest.json');
-  return response.json();
+  const response = await fetch(`${window.location.origin}/api/decks/${deckIdFromLocation()}`, { cache: 'no-store' });
+  if (!response.ok) throw new Error('Could not load manifest.yaml');
+  const data = await response.json();
+  return data.manifest;
 }
 
 export async function loadSlideData(slideId) {

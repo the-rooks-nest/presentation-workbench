@@ -54,7 +54,6 @@ This repo is a small pnpm monorepo:
 ```text
 apps/web            React control panel
 apps/server         Fastify API + deck file serving + runtime injection + export
-packages/deck-core  shared deck schema/loaders/path helpers
 examples/english-is-ai-software
                     reference deck
 .agents/skills      local agent workflow docs/skills
@@ -76,7 +75,7 @@ A deck looks like this:
 
 ```text
 slide_deck_x/
-  manifest.json
+  manifest.yaml
   styles.css
   assets/
   slides/
@@ -84,7 +83,7 @@ slide_deck_x/
     <slide-id>.json
 ```
 
-### `manifest.json`
+### `manifest.yaml`
 This is **deck-level** data.
 
 It stores things like:
@@ -123,15 +122,15 @@ Images and other deck assets.
 ## Deck manifest model
 At a high level:
 
-```json
-{
-  "title": "Deck title",
-  "slides": ["d88f278667", "ba883703a6"]
-}
+```yaml
+name: Deck title
+slides:
+  - d88f278667
+  - ba883703a6
 ```
 
 Actual validation lives in:
-- `packages/deck-core/src/index.ts`
+- `apps/server/src/deck-core.ts`
 
 ## Per-slide JSON model
 At a high level:
@@ -285,7 +284,8 @@ Main responsibilities:
 - `POST /api/render-deck`
 
 #### Deck/runtime serving
-- `GET /deck/:deckId/manifest.json`
+- `GET /deck/:deckId/manifest.yaml`
+- `GET /api/decks/:deckId` (returns parsed manifest data)
 - `GET /deck/:deckId/styles.css`
 - `GET /deck/:deckId/assets/:assetName`
 - `GET /deck/:deckId/slides/:slideName`
@@ -370,7 +370,7 @@ That is an intentional design choice.
 
 ### Start here
 - `README.md`
-- `packages/deck-core/src/index.ts`
+- `apps/server/src/deck-core.ts`
 - `apps/server/src/index.ts`
 - `apps/server/runtime/slide-runtime.js`
 - `apps/server/runtime/inspector.js`
@@ -378,7 +378,7 @@ That is an intentional design choice.
 - `apps/web/src/App.tsx`
 
 ### If working on deck format
-- `packages/deck-core/src/index.ts`
+- `apps/server/src/deck-core.ts`
 - `examples/english-is-ai-software/`
 
 ### If working on live slide editing

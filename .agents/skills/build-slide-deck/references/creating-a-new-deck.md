@@ -13,7 +13,7 @@ Also use:
 1. **Ask where the deck should live.**
    - Do not assume the destination.
    - Ask for the target directory if it is not already clear.
-   - Confirm the deck title and any deck-level metadata you need for `manifest.json`.
+   - Confirm the deck title and any deck-level metadata you need for `manifest.yaml`.
    - At minimum, collect the deck title.
    - Collect `deckDate` when the user has one.
 
@@ -37,7 +37,7 @@ Also use:
    - `planning/`
    - `rendered-slides/`
    - `slides/`
-   - `manifest.json`
+   - `manifest.yaml`
    - `styles.css`
    - `planning/outline.md`
 

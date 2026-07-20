@@ -3,16 +3,17 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import { mkdtemp, mkdir, writeFile } from 'node:fs/promises';
+import { stringify as stringifyYaml } from 'yaml';
 import { isDeckDirectory, readDeckManifest, readSlideData, resolveDeckFilePath } from './deck-core.js';
 
 async function makeTempDeck() {
   const deckPath = await mkdtemp(path.join(os.tmpdir(), 'pw-deck-core-'));
   await mkdir(path.join(deckPath, 'slides'), { recursive: true });
-  await writeFile(path.join(deckPath, 'manifest.json'), JSON.stringify({
+  await writeFile(path.join(deckPath, 'manifest.yaml'), stringifyYaml({
     name: 'Test deck',
     styles: 'styles.css',
     slides: ['intro-slide'],
-  }, null, 2));
+  }));
   await writeFile(path.join(deckPath, 'slides', 'intro-slide.json'), JSON.stringify({
     id: 'intro-slide',
     variables: {

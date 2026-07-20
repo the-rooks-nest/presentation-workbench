@@ -9,13 +9,12 @@
 - Styling/app shell: **Tailwind CSS v4** + small custom CSS
 - Server: **Fastify + TypeScript**
 - Validation: **Zod**
-- Testing: **Vitest** + **Playwright**
+- Testing: **node:test** + **jsdom**
 
 ## Repo shape
 
 - `apps/web` – UI for browsing/editing decks
-- `apps/server` – filesystem-backed deck loader/saver API
-- `packages/deck-core` – shared deck manifest/types/parser
+- `apps/server` – filesystem-backed deck loader/saver API and deck schema/parser
 - `examples/english-is-ai-software` – canonical example deck
 - `skills` – slide-related agent skills
 
@@ -23,7 +22,7 @@
 
 ```
 slide_deck_X/
-  manifest.json
+  manifest.yaml
   styles.css
   assets/
   slides/
@@ -35,7 +34,7 @@ slide_deck_X/
 ## App behavior
 
 1. Open a directory.
-2. If `manifest.json` exists in the expected shape, load it as a deck.
+2. If `manifest.yaml` exists in the expected shape, load it as a deck.
 3. Otherwise offer to initialize a new deck in that directory.
 4. Render one main slide, with prev/next navigation.
 5. Render a left-rail vertical thumbnail carousel for quick slide selection.

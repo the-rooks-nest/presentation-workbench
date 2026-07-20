@@ -3,16 +3,17 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import { mkdtemp, mkdir, readFile, writeFile } from 'node:fs/promises';
+import { stringify as stringifyYaml } from 'yaml';
 import { hashStructuralCssPath, reconcileGeneratedIdsWithSlideHtml } from './generated-id-reconciliation.js';
 
 async function makeDeckWithSlide(html: string, slideData: object) {
   const deckPath = await mkdtemp(path.join(os.tmpdir(), 'pw-reconcile-'));
   await mkdir(path.join(deckPath, 'slides'), { recursive: true });
-  await writeFile(path.join(deckPath, 'manifest.json'), JSON.stringify({
+  await writeFile(path.join(deckPath, 'manifest.yaml'), stringifyYaml({
     name: 'Test deck',
     styles: 'styles.css',
     slides: ['sample-slide'],
-  }, null, 2));
+  }));
   await writeFile(path.join(deckPath, 'slides', 'sample-slide.html'), html);
   await writeFile(path.join(deckPath, 'slides', 'sample-slide.json'), JSON.stringify(slideData, null, 2));
   return deckPath;

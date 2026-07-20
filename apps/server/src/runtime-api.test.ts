@@ -5,19 +5,20 @@ import { createSlideApi, loadManifest, loadSlideData } from '../runtime/api.js';
 
 test('runtime api loaders fetch manifest and slide json', async () => {
   const calls: Array<{ url: string; options?: any }> = [];
+  globalThis.window = { location: { origin: 'http://localhost:4312', pathname: '/deck/deck-1/slides/intro-slide.html' } } as any;
   globalThis.fetch = (async (url: string, options?: any) => {
     calls.push({ url, options });
     return {
       ok: true,
       async json() {
-        return url === 'manifest.json' ? { name: 'Deck' } : { id: 'intro-slide' };
+        return String(url).includes('/api/decks/deck-1') ? { manifest: { name: 'Deck' } } : { id: 'intro-slide' };
       },
     } as any;
   }) as any;
 
   assert.deepEqual(await loadManifest(), { name: 'Deck' });
   assert.deepEqual(await loadSlideData('intro-slide'), { id: 'intro-slide' });
-  assert.deepEqual(calls.map((entry) => entry.url), ['manifest.json', 'slides/intro-slide.json']);
+  assert.deepEqual(calls.map((entry) => entry.url), ['http://localhost:4312/api/decks/deck-1', 'slides/intro-slide.json']);
 });
 
 test('createSlideApi posts expected payloads and surfaces server errors', async () => {

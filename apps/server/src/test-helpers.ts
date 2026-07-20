@@ -1,6 +1,7 @@
 import os from 'node:os';
 import path from 'node:path';
 import { mkdtemp, mkdir, writeFile } from 'node:fs/promises';
+import { stringify as stringifyYaml } from 'yaml';
 
 export async function makeTestDeck({
   slideHtml,
@@ -22,13 +23,13 @@ export async function makeTestDeck({
   await mkdir(path.join(deckPath, 'slides'), { recursive: true });
   await writeFile(path.join(deckPath, 'styles.css'), 'body { color: white; }\n');
   await writeFile(path.join(deckPath, 'assets', 'logo.txt'), 'asset');
-  await writeFile(path.join(deckPath, 'manifest.json'), JSON.stringify({
+  await writeFile(path.join(deckPath, 'manifest.yaml'), stringifyYaml({
     name: 'Server Test Deck',
     styles: 'styles.css',
     slides: ['intro-slide'],
     globals: { footer: 'Footer text' },
     ...manifestOverrides,
-  }, null, 2));
+  }));
 
   await writeFile(
     path.join(deckPath, 'slides', 'intro-slide.html'),

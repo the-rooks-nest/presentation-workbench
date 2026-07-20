@@ -16,6 +16,7 @@
     "pdf-lib": "^1.17.1",
     "pptxgenjs": "^4.0.1",
     "puppeteer-core": "^24.17.1",
+    "yaml": "^2.8.1",
     "zod": "^4.1.5"
   },
   "devDependencies": {

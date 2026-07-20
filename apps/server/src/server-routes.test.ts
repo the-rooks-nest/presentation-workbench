@@ -285,7 +285,7 @@ test('GET /deck/:deckId/slides/:slideName returns 404 for path traversal attempt
   const app = await buildApp();
   try {
     const { deckId } = await openDeck(app, deckPath);
-    const response = await app.inject({ method: 'GET', url: `/deck/${deckId}/slides/../../manifest.json` });
+    const response = await app.inject({ method: 'GET', url: `/deck/${deckId}/slides/../../manifest.yaml` });
     assert.equal(response.statusCode, 404);
   } finally {
     await app.close();

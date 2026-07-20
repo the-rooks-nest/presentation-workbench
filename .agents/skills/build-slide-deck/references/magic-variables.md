@@ -9,7 +9,7 @@ These values are computed at render time by the slide runtime.
 - `slide_count`
 - `deck_title`
 - `deck_date`
-- any custom `manifest.json.globals` entries
+- any custom `manifest.yaml.globals` entries
 
 ## Direct binding example
 
@@ -32,17 +32,14 @@ Values in `slides/<id>.json` may reference magic variables with token syntax:
 
 At render time, `{{deck_date}}` becomes the deck date.
 
-## Custom globals in `manifest.json`
+## Custom globals in `manifest.yaml`
 
-Decks may also define reusable globals in `manifest.json`:
+Decks may also define reusable globals in `manifest.yaml`:
 
-```json
-{
-  "globals": {
-    "event_line": "Greg Ceccarelli · Lightning Talk · {{deck_date}}",
-    "footer": "https://arcturus-labs.com"
-  }
-}
+```yaml
+globals:
+  event_line: "Greg Ceccarelli · Lightning Talk · {{deck_date}}"
+  footer: https://arcturus-labs.com
 ```
 
 Those values become available anywhere token interpolation runs:

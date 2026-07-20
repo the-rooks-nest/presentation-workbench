@@ -1,5 +1,6 @@
 import path from 'node:path';
 import { promises as fs } from 'node:fs';
+import { parse as parseYaml } from 'yaml';
 import { z } from 'zod';
 
 export const slideIdSchema = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
@@ -51,10 +52,10 @@ export type LoadedDeck = {
 };
 
 export async function readDeckManifest(deckPath: string): Promise<LoadedDeck> {
-  const manifestPath = path.join(deckPath, 'manifest.json');
+  const manifestPath = path.join(deckPath, 'manifest.yaml');
   const manifestText = await fs.readFile(manifestPath, 'utf8');
-  const manifestJson = JSON.parse(manifestText);
-  const manifest = deckManifestSchema.parse(manifestJson);
+  const manifestYaml = parseYaml(manifestText);
+  const manifest = deckManifestSchema.parse(manifestYaml);
   return {
     deckPath: path.resolve(deckPath),
     manifestPath,

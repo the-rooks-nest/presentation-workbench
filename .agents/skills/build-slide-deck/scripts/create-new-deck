@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
 import argparse
-import json
 import os
 import sys
 from pathlib import Path
@@ -82,8 +81,8 @@ OUTLINE_TEMPLATE = """# Brainstorming
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Create a new slide-deck directory scaffold.")
     parser.add_argument("target_dir", help="Directory where the deck should be created")
-    parser.add_argument("--title", required=True, help="Deck title for manifest.json")
-    parser.add_argument("--deck-date", default="", help="Optional deck date for manifest.json")
+    parser.add_argument("--title", required=True, help="Deck title for manifest.yaml")
+    parser.add_argument("--deck-date", default="", help="Optional deck date for manifest.yaml")
     parser.add_argument("--width", type=int, default=DEFAULT_WIDTH, help="Slide width")
     parser.add_argument("--height", type=int, default=DEFAULT_HEIGHT, help="Slide height")
     parser.add_argument("--force", action="store_true", help="Allow writing starter files into an existing directory")
@@ -101,7 +100,7 @@ def ensure_safe_target(target: Path, force: bool) -> None:
 
     if target.exists() and not force:
         existing_items = {child.name for child in target.iterdir()}
-        deck_markers = {"manifest.json", "styles.css", "assets", "planning", "rendered-slides", "slides"}
+        deck_markers = {"manifest.yaml", "styles.css", "assets", "planning", "rendered-slides", "slides"}
         if existing_items:
             fail(
                 "Target directory already exists and is not empty. "
@@ -113,6 +112,23 @@ def write_text_if_missing(path: Path, content: str, force: bool) -> None:
     if path.exists() and not force:
         fail(f"Refusing to overwrite existing file without --force: {path}")
     path.write_text(content, encoding="utf-8")
+
+
+def render_manifest_yaml(title: str, deck_date: str, width: int, height: int) -> str:
+    lines = [
+        f'name: "{title}"',
+    ]
+    if deck_date:
+        lines.append(f'deckDate: "{deck_date}"')
+    lines.extend([
+        'slideSize:',
+        f'  width: {width}',
+        f'  height: {height}',
+        'styles: styles.css',
+        'assetsDir: assets',
+        'slides: []',
+    ])
+    return "\n".join(lines) + "\n"
 
 
 def main() -> None:
@@ -128,18 +144,8 @@ def main() -> None:
     for relative_dir in ["assets", "planning", "rendered-slides", "slides"]:
         (target / relative_dir).mkdir(parents=True, exist_ok=True)
 
-    manifest = {
-        "name": args.title,
-        "slideSize": {"width": args.width, "height": args.height},
-        "styles": "styles.css",
-        "assetsDir": "assets",
-        "slides": [],
-    }
-    if args.deck_date:
-        manifest["deckDate"] = args.deck_date
-
-    manifest_text = json.dumps(manifest, indent=2, ensure_ascii=False) + "\n"
-    write_text_if_missing(target / "manifest.json", manifest_text, args.force)
+    manifest_text = render_manifest_yaml(args.title, args.deck_date, args.width, args.height)
+    write_text_if_missing(target / "manifest.yaml", manifest_text, args.force)
     write_text_if_missing(target / "styles.css", PLACEHOLDER_CSS, args.force)
     write_text_if_missing(target / "planning" / "outline.md", OUTLINE_TEMPLATE, args.force)
 

@@ -32,7 +32,7 @@
     },
     "artifact_1": {
       "type": "html",
-      "value": "<a class=\"link\" href=\"https://github.com/arcturus-labs/agents-showcase/blob/main/src/1-just-a-model.py\">The smallest possible agent script</a>"
+      "value": "<a class=\"link\" href=\"{{code_uri_prefix}}src/1-just-a-model.py\">The smallest possible agent script</a>"
     },
     "command_label": {
       "type": "text",
