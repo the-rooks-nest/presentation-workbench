@@ -332,6 +332,16 @@ End lesson review
     - "That is how this mental model becomes real and sticks."
 ```
 
+
+
+
+
+
+
+
+
+
+
 # Refined Slide Level Outline
 
 ```yaml

@@ -1,0 +1,34 @@
+{
+  "id": "what-we-will-prove-today",
+  "speaker_notes": "- Connect the proof points back to the opportunity.\n- Make the career / marketability point briefly, then move on.",
+  "variables": {
+    "topbar_left": {
+      "type": "text",
+      "value": "What you get"
+    },
+    "topbar_center": {
+      "type": "text",
+      "value": "Three proofs"
+    },
+    "title": {
+      "type": "html",
+      "value": "What we will <b>prove</b> today"
+    },
+    "proof_1": {
+      "type": "html",
+      "value": "Agents are <b>simpler</b> than you think"
+    },
+    "proof_2": {
+      "type": "html",
+      "value": "Agents can do <b>more</b> than coding work"
+    },
+    "proof_3": {
+      "type": "html",
+      "value": "Agents can live <b>far beyond</b> the terminal"
+    },
+    "footnote": {
+      "type": "text",
+      "value": "Understand this early, and you gain a real edge."
+    }
+  }
+}

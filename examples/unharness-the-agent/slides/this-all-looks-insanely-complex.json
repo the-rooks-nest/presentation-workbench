@@ -1,0 +1,74 @@
+{
+  "id": "this-all-looks-insanely-complex",
+  "speaker_notes": "- You can use a real screenshot, a stylized list, or both when we build the actual slide.\n- The point is to surface the intimidation before we dismantle it.",
+  "variables": {
+    "topbar_left": {
+      "type": "text",
+      "value": "What people see"
+    },
+    "topbar_center": {
+      "type": "text",
+      "value": "The intimidating surface"
+    },
+    "title": {
+      "type": "html",
+      "value": "This all looks <b>insanely complex</b>"
+    },
+    "left_panel_title": {
+      "type": "text",
+      "value": "The visible product surface"
+    },
+    "item_1": {
+      "type": "html",
+      "value": "Slash commands"
+    },
+    "item_2": {
+      "type": "html",
+      "value": "Tool calling"
+    },
+    "item_3": {
+      "type": "html",
+      "value": "Context files"
+    },
+    "item_4": {
+      "type": "html",
+      "value": "Compaction"
+    },
+    "item_5": {
+      "type": "html",
+      "value": "Sessions"
+    },
+    "item_6": {
+      "type": "html",
+      "value": "Editor / UI affordances"
+    },
+    "item_7": {
+      "type": "html",
+      "value": "MCP / extensions / integrations"
+    },
+    "right_panel_title": {
+      "type": "text",
+      "value": "What this makes you assume"
+    },
+    "assumption_1": {
+      "type": "html",
+      "value": "This must be <b>wildly complicated</b>"
+    },
+    "assumption_2": {
+      "type": "html",
+      "value": "This must require <b>frontier-lab magic</b>"
+    },
+    "assumption_3": {
+      "type": "html",
+      "value": "I probably <b>cannot build</b> one myself"
+    },
+    "bottom_line": {
+      "type": "html",
+      "value": "So what is the minimal core underneath all of this?"
+    },
+    "footnote": {
+      "type": "text",
+      "value": "We are about to pull the harness apart and look at the core."
+    }
+  }
+}

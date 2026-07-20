@@ -2,7 +2,7 @@ import path from 'node:path';
 import { promises as fs } from 'node:fs';
 import { z } from 'zod';
 
-export const slideIdSchema = z.string().regex(/^[0-9a-f]{10}$/);
+export const slideIdSchema = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
 
 export const slideVariableSchema = z.object({
   type: z.enum(['text', 'html']),

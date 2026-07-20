@@ -10,7 +10,7 @@ import { PDFDocument } from 'pdf-lib';
 import PptxGenJS from 'pptxgenjs';
 import puppeteer from 'puppeteer-core';
 import { z } from 'zod';
-import { isDeckDirectory, readDeckManifest, readSlideData, resolveDeckFilePath } from '@presentation-workbench/deck-core';
+import { isDeckDirectory, readDeckManifest, readSlideData, resolveDeckFilePath, slideIdSchema } from '@presentation-workbench/deck-core';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -18,7 +18,7 @@ const repoRoot = path.resolve(__dirname, '../../..');
 const webDistDir = path.resolve(repoRoot, 'apps/web/dist');
 const runtimeDir = path.resolve(repoRoot, 'apps/server/runtime');
 const slideRuntimePath = path.resolve(runtimeDir, 'slide-runtime.js');
-const exampleDeckPath = path.resolve(repoRoot, 'examples/build-your-own-agent');
+const exampleDeckPath = path.resolve(repoRoot, 'examples/unharness-the-agent');
 
 const defaultPort = Number(process.env.PORT ?? 4312);
 const defaultHost = process.env.HOST ?? '127.0.0.1';
@@ -51,14 +51,14 @@ const renderDeckBodySchema = z.object({
 
 const updateSlideVariableBodySchema = z.object({
   deckId: z.string().min(1),
-  slideId: z.string().regex(/^[0-9a-f]{10}$/),
+  slideId: slideIdSchema,
   variableKey: z.string().min(1),
   value: z.string(),
 });
 
 const updateSlideLayoutBodySchema = z.object({
   deckId: z.string().min(1),
-  slideId: z.string().regex(/^[0-9a-f]{10}$/),
+  slideId: slideIdSchema,
   elementId: z.string().min(1),
   layout: z.object({
     x: z.number(),
@@ -70,26 +70,26 @@ const updateSlideLayoutBodySchema = z.object({
 
 const resetSlideLayoutBodySchema = z.object({
   deckId: z.string().min(1),
-  slideId: z.string().regex(/^[0-9a-f]{10}$/),
+  slideId: slideIdSchema,
   elementId: z.string().min(1),
 });
 
 const updateSlideStyleBodySchema = z.object({
   deckId: z.string().min(1),
-  slideId: z.string().regex(/^[0-9a-f]{10}$/),
+  slideId: slideIdSchema,
   elementId: z.string().min(1),
   styles: z.record(z.string(), z.string()),
 });
 
 const resetSlideStyleBodySchema = z.object({
   deckId: z.string().min(1),
-  slideId: z.string().regex(/^[0-9a-f]{10}$/),
+  slideId: slideIdSchema,
   elementId: z.string().min(1),
 });
 
 const resetAllSlideStylesBodySchema = z.object({
   deckId: z.string().min(1),
-  slideId: z.string().regex(/^[0-9a-f]{10}$/),
+  slideId: slideIdSchema,
 });
 
 const sendAnnotationsToAgentBodySchema = z.object({
@@ -323,7 +323,7 @@ async function validateProjectStructure(deckPath: string) {
       if (!entry.isFile()) continue;
       const ext = path.extname(entry.name);
       const base = path.basename(entry.name, ext);
-      if (!/^[0-9a-f]{10}$/.test(base)) {
+      if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(base)) {
         warnings.push(`Ignoring slide file with unexpected name: ${entry.name}`);
         continue;
       }

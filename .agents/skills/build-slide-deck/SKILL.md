@@ -22,13 +22,15 @@ A deck lives in one directory and follows this pattern:
 - `assets/` for deck assets
 - `planning/` for outline and analysis files
 - `rendered-slides/` for render output
-- `slides/<10-hex-id>.html` for slide templates
-- `slides/<10-hex-id>.json` for per-slide content/state
+- `slides/<slide-id>.html` for slide templates
+- `slides/<slide-id>.json` for per-slide content/state
 
 Important modeling rules:
 - Deck-level metadata belongs in `manifest.json`.
 - Per-slide text belongs in `slides/<id>.json`.
 - Per-slide image paths and alt text belong in `slides/<id>.json`.
+- Slide ids should be human-readable kebab-case mnemonics derived from the slide title, not random hex strings.
+- The same slide id must be used consistently in the file names, JSON `id`, HTML metadata, and bound DOM ids.
 - Slide HTML files should be valid standalone documents.
 - Text- and image-bearing elements should have stable DOM ids.
 - Fit-to-screen behavior is owned by the shared runtime. Do not rely on per-slide custom scaling logic.

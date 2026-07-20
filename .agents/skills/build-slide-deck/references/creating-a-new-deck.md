@@ -138,6 +138,7 @@ Also use:
    - The user may add commentary, corrections, preferences, or pushback about what the slides should look like.
    - If the slide-level outline is in YAML, those comments can live directly in the file with `#` comments.
    - Use that back-and-forth to refine the slide-level outline until each item is the right single-slide unit before moving into actual slide construction.
+   - When actual slides are created, prefer human-readable kebab-case slide ids derived from the slide title instead of opaque random ids.
    - See `references/content-planning.md` for the staging from rough slide outline to refined slide outline.
 
 9. **Stop at the right level unless the user asks for more.**

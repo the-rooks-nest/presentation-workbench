@@ -6,7 +6,7 @@ function escapeHtml(value) {
     .replace(/"/g, '&quot;');
 }
 
-export function createInspector({ onAnnotationFocus, onAnnotationChange, onContentFocus, onContentChange, onResetStyle, onStyleInputFocus, onStyleInputChange, onStyleInputCommit, onStyleWheel, onUndo, onRedo, onToggleAspectLock, onHide }) {
+export function createInspector({ onAnnotationFocus, onAnnotationChange, onContentFocus, onContentChange, onResetStyle, onStyleInputFocus, onStyleInputChange, onStyleInputCommit, onStyleWheel, onUndo, onRedo, onToggleAspectLock, onSubmit, onHide }) {
   const style = document.createElement('style');
   style.textContent = `
     #pw-click-menu {
@@ -195,17 +195,29 @@ export function createInspector({ onAnnotationFocus, onAnnotationChange, onConte
 
   window.addEventListener('resize', clampPosition);
 
+  function submitAndHideFromField(event) {
+    console.debug('[pw inspector] submitAndHideFromField', {
+      key: event.key,
+      keyCode: event.keyCode,
+      targetRole: event.target?.getAttribute?.('data-role') ?? null,
+    });
+    event.preventDefault();
+    event.stopPropagation();
+    onSubmit();
+  }
+
   annotationInput.addEventListener('focus', () => onAnnotationFocus());
   annotationInput.addEventListener('input', () => onAnnotationChange(annotationInput.value));
+  annotationInput.addEventListener('keydown', (event) => {
+    if (event.key !== 'Enter' && event.key !== 'Escape') return;
+    submitAndHideFromField(event);
+  });
 
   contentInput.addEventListener('focus', () => onContentFocus());
   contentInput.addEventListener('input', () => onContentChange(contentInput.value));
   contentInput.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') {
-      event.preventDefault();
-      onHide();
-      return;
-    }
+    if (event.key !== 'Enter' && event.key !== 'Escape') return;
+    submitAndHideFromField(event);
   });
 
   function handleUndoRedoKey(event) {
@@ -217,6 +229,20 @@ export function createInspector({ onAnnotationFocus, onAnnotationChange, onConte
   }
 
   clickMenu.addEventListener('keydown', (event) => {
+    const target = event.target;
+    const isInspectorTextField = target === annotationInput || target === contentInput;
+    const isSubmitKey = event.key === 'Enter' || event.key === 'Escape' || event.keyCode === 13 || event.keyCode === 27;
+    if (isInspectorTextField && isSubmitKey) {
+      console.debug('[pw inspector] clickMenu keydown submit', {
+        key: event.key,
+        keyCode: event.keyCode,
+        targetRole: target?.getAttribute?.('data-role') ?? null,
+      });
+      event.preventDefault();
+      event.stopPropagation();
+      onSubmit();
+      return;
+    }
     handleUndoRedoKey(event);
   }, true);
 
@@ -269,7 +295,7 @@ export function createInspector({ onAnnotationFocus, onAnnotationChange, onConte
         }
         if (event.key === 'Escape') {
           event.preventDefault();
-          onHide();
+          onSubmit();
           return;
         }
         if (event.key !== 'Enter') return;

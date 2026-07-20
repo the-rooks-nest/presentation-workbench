@@ -220,6 +220,10 @@ async function main() {
       const state = styleEditor.getState();
       styleEditor.setPreserveAspectRatio(!state.preserveAspectRatio);
     },
+    onSubmit() {
+      console.debug('[pw runtime] onSubmit');
+      void hideUi();
+    },
     onHide() {
       void hideUi();
     },
@@ -263,24 +267,45 @@ async function main() {
     const contentChanged = Boolean(currentVariableKey) && draftContent !== (slide.variables?.[currentVariableKey]?.value ?? '');
     const annotationToSend = draftAnnotation.trim();
 
+    console.debug('[pw runtime] persistDrafts:start', {
+      elementId: hadElement?.id ?? null,
+      currentVariableKey,
+      draftContent,
+      existingContent: currentVariableKey ? (slide.variables?.[currentVariableKey]?.value ?? '') : null,
+      contentChanged,
+      annotationToSend,
+      reloadAfterSave,
+    });
+
     if (contentChanged && currentVariableKey) {
+      console.debug('[pw runtime] persistDrafts:updateVariable', { currentVariableKey, draftContent });
       await api.updateVariable(currentVariableKey, draftContent);
       if (slide.variables?.[currentVariableKey]) {
         slide.variables[currentVariableKey].value = draftContent;
       }
     }
     if (hadElement && annotationToSend) {
+      console.debug('[pw runtime] persistDrafts:postSelection', { elementId: hadElement.id, annotationToSend });
       postSelection(hadElement.id, annotationToSend);
     }
 
     if (contentChanged && reloadAfterSave) {
+      console.debug('[pw runtime] persistDrafts:reload');
       window.setTimeout(() => window.location.reload(), 80);
     }
   }
 
   async function hideUi({ reloadAfterSave = true } = {}) {
+    console.debug('[pw runtime] hideUi:start', {
+      reloadAfterSave,
+      currentElementId: currentElement?.id ?? null,
+      currentVariableKey,
+      draftContent,
+      draftAnnotation,
+    });
     await persistDrafts({ reloadAfterSave });
 
+    console.debug('[pw runtime] hideUi:afterPersist');
     inspector.hide();
     overlay.hideHover();
     overlay.hideSelection();

@@ -11,7 +11,7 @@ Decks use `manifest.json` for deck-level metadata and slide ordering, plus one `
   "slideSize": { "width": 1920, "height": 1080 },
   "styles": "styles.css",
   "assetsDir": "assets",
-  "slides": ["54fd670ea4", "e12ab4490c"]
+  "slides": ["build-your-own-agent", "introducing-agent-skills"]
 }
 ```
 
@@ -32,7 +32,7 @@ A newly scaffolded deck may also start with no slides yet:
 
 ```json
 {
-  "id": "54fd670ea4",
+  "id": "english-is-the-language-of-ai-software",
   "speaker_notes": "- say the main point\n- mention the edge case\n- remind them where the demo is going next",
   "variables": {
     "title": {
@@ -68,6 +68,7 @@ Expected structure:
 
 Important conventions:
 - the `<id>` in the HTML should match the file name and the JSON `id`
+- use a human-readable kebab-case mnemonic for `<id>`, usually derived from the slide title
 - important text/image elements should have stable DOM ids
 - text should usually be bound with `data-bind`
 - image URLs and alt text should usually be bound with `data-bind-src` and `data-bind-alt`
@@ -75,7 +76,8 @@ Important conventions:
 
 ## Rules
 
-- Slide IDs are exactly **10 lowercase hex characters**.
+- Slide IDs should be **human-readable kebab-case mnemonics**.
+- Prefer short, memorable ids derived from the slide title.
 - There is no `file` key. The slide file paths are always:
   - `slides/<id>.html`
   - `slides/<id>.json`

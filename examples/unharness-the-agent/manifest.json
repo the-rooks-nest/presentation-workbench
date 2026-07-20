@@ -1,10 +1,17 @@
 {
   "name": "Build Your Own Agent – Escaping the Harness",
+  "deckDate": "July 20, 2026",
   "slideSize": {
     "width": 1920,
     "height": 1080
   },
   "styles": "styles.css",
   "assetsDir": "assets",
-  "slides": []
+  "slides": [
+    "build-your-own-agent",
+    "constrained-harness-view",
+    "what-we-will-prove-today",
+    "agents-are-way-simpler-than-you-think",
+    "this-all-looks-insanely-complex"
+  ]
 }

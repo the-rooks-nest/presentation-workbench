@@ -1,0 +1,34 @@
+{
+  "id": "constrained-harness-view",
+  "speaker_notes": "- Start from the familiar frame, AI helping us build traditional software.\n- Explain that the visible harness complexity has distorted how we think about the core idea.",
+  "variables": {
+    "topbar_left": {
+      "type": "text",
+      "value": "The old frame"
+    },
+    "topbar_center": {
+      "type": "text",
+      "value": "The harness trap"
+    },
+    "main_statement": {
+      "type": "html",
+      "value": "We have mistaken the <b>harness</b> for the <b>agent</b>."
+    },
+    "assumption_1": {
+      "type": "html",
+      "value": "Agents only work on <b>code</b>"
+    },
+    "assumption_2": {
+      "type": "html",
+      "value": "Agents only live in <b>terminals</b>"
+    },
+    "assumption_3": {
+      "type": "html",
+      "value": "Agents are too <b>complex</b> for normal builders"
+    },
+    "footnote": {
+      "type": "text",
+      "value": "The visible harness has distorted the mental model."
+    }
+  }
+}
