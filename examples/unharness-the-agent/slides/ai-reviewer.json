@@ -2,20 +2,61 @@
   "id": "ai-reviewer",
   "speaker_notes": "- This one gets a little more polish, but it still works as a practical reference slide.\n- During the talk, I will use it as a navigation and command reference.\n- The key point is that the agent is embedded inside an application and performs a product task.\n- Review the skill file and emphasize that the behavior is written in English.",
   "variables": {
-    "topbar_left": { "type": "text", "value": "Embedded agents" },
-    "topbar_center": { "type": "text", "value": "Inside products" },
-    "kicker": { "type": "text", "value": "Agents can live inside software products" },
-    "title": { "type": "html", "value": "<b>AI reviewer</b>" },
-    "left_label": { "type": "text", "value": "What Matters" },
-    "bullet_1": { "type": "html", "value": "Same basic recipe, <b>model</b>, <b>skills</b>, <b>tools</b>, <b>instructions</b>" },
-    "bullet_2": { "type": "html", "value": "Adds <b>structured output</b>" },
-    "bullet_3": { "type": "html", "value": "Normal application code can <b>call into the agent</b>" },
-    "bullet_4": { "type": "html", "value": "The behavior is written in <b>English</b>" },
-    "right_label": { "type": "text", "value": "Run it" },
-    "artifact_1": { "type": "html", "value": "<a class=\"link\" href=\"https://github.com/arcturus-labs/agents-showcase/blob/main/pydantic-ai-reviewer/src/pydantic_ai_reviewer/ai_reviewer.py\">The AI reviewer agent implementation</a>" },
-    "artifact_2": { "type": "html", "value": "<a class=\"link\" href=\"https://github.com/arcturus-labs/agents-showcase/blob/main/pydantic-ai-reviewer/skills/screen-candidate/SKILL.md\">The screen-candidate skill file</a>" },
-    "command_label": { "type": "text", "value": "Command" },
-    "command": { "type": "text", "value": "cd /Users/johnberryman/projects/github/arcturus-labs/agents-showcase/pydantic-ai-reviewer && uv run python -m pydantic_ai_reviewer" },
-    "footnote": { "type": "text", "value": "Same pattern, new task, embedded inside a product." }
+    "topbar_left": {
+      "type": "text",
+      "value": "Embedded agents"
+    },
+    "topbar_center": {
+      "type": "text",
+      "value": "Inside products"
+    },
+    "kicker": {
+      "type": "text",
+      "value": "Agents can live inside software products"
+    },
+    "title": {
+      "type": "html",
+      "value": "Example: <b>Job application review assistant</b>"
+    },
+    "left_label": {
+      "type": "text",
+      "value": "What Matters"
+    },
+    "bullet_1": {
+      "type": "html",
+      "value": "Same model, skills, tools, instructions – adds <b>structured output</b>"
+    },
+    "bullet_3": {
+      "type": "html",
+      "value": "Traditional application code <b>call the agent</b> to execute a workflow"
+    },
+    "bullet_4": {
+      "type": "html",
+      "value": "Since the program is English, the <b><i>user</i> can read and fix code.</b>"
+    },
+    "right_label": {
+      "type": "text",
+      "value": "Run it"
+    },
+    "artifact_1": {
+      "type": "html",
+      "value": "<a class=\"link\" href=\"https://github.com/arcturus-labs/agents-showcase/blob/main/pydantic-ai-reviewer/src/pydantic_ai_reviewer/ai_reviewer.py\">The AI reviewer agent implementation</a>"
+    },
+    "artifact_2": {
+      "type": "html",
+      "value": "<a class=\"link\" href=\"https://github.com/arcturus-labs/agents-showcase/blob/main/pydantic-ai-reviewer/skills/screen-candidate/SKILL.md\">The screen-candidate skill file</a>"
+    },
+    "command_label": {
+      "type": "text",
+      "value": "Command"
+    },
+    "command": {
+      "type": "text",
+      "value": "cd /Users/johnberryman/projects/github/arcturus-labs/agents-showcase/pydantic-ai-reviewer && uv run python -m pydantic_ai_reviewer"
+    },
+    "footnote": {
+      "type": "text",
+      "value": "Same pattern, new task, embedded inside a product."
+    }
   }
 }

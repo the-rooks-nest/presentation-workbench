@@ -2,9 +2,21 @@
   "id": "now-lets-unharness-the-agent",
   "speaker_notes": "- Very short transition out of the demo ladder.",
   "variables": {
-    "topbar_left": { "type": "text", "value": "The bigger picture" },
-    "topbar_center": { "type": "text", "value": "Where agents can live" },
-    "title": { "type": "html", "value": "Now let’s <b>unharness</b> the agent" },
-    "footnote": { "type": "text", "value": "Now we expand where agents can live and what they can do." }
+    "topbar_left": {
+      "type": "text",
+      "value": "The bigger picture"
+    },
+    "topbar_center": {
+      "type": "text",
+      "value": "let the agents be free"
+    },
+    "title": {
+      "type": "html",
+      "value": "It's time to <b>unharness the agent</b>"
+    },
+    "footnote": {
+      "type": "text",
+      "value": "Now we expand where agents can live and what they can do."
+    }
   }
 }
