@@ -422,6 +422,9 @@ End lesson review
     takeaway: "Prompt + model = useful behavior – EASY"
   speaker_notes:
     - "Keep this visual simple."
+    - "These code-heavy demo slides are mostly practical references, not beauty slides."
+    - "During the talk, I will copy commands from the slide into the terminal and run them."
+    - "Future readers should be able to click through to the code and reproduce the demo."
     - "The point is that the prompt is still part of the program."
 
 - slide: 7
@@ -433,6 +436,9 @@ End lesson review
     prompt: "what is Hacker News saying about John Berryman?"
     takeaway: "A tool lets the model see outside itself – EASY"
   speaker_notes:
+    - "These code-heavy demo slides are mostly practical references, not beauty slides."
+    - "During the talk, I will copy commands from the slide into the terminal and run them."
+    - "Future readers should be able to click through to the code and reproduce the demo."
     - "Stress how little code this actually takes."
     - "It is just a loop, nothing mystical."
 
@@ -445,6 +451,9 @@ End lesson review
     prompt: "what is Hacker News saying about John Berryman?"
     takeaway: "Same core pattern, better ergonomics – EASY"
   speaker_notes:
+    - "These code-heavy demo slides are mostly practical references, not beauty slides."
+    - "During the talk, I will copy commands from the slide into the terminal and run them."
+    - "Future readers should be able to click through to the code and reproduce the demo."
     - "This is where the audience should start seeing standardization."
 
 - slide: 9
@@ -457,22 +466,29 @@ End lesson review
     follow_up: "Review the code and run it."
     takeaway: "With the right tools, the agent becomes quite general – EASY"
   speaker_notes:
-    - "This is the first moment that really feels like a coding agent. Obviouslly you'd want to add more stuff to make it efficient."
+    - "These code-heavy demo slides are mostly practical references, not beauty slides."
+    - "During the talk, I will copy commands from the slide into the terminal and run them."
+    - "Future readers should be able to click through to the code and reproduce the demo."
+    - "This is the first moment that really feels like a coding agent. Obviously you'd want to add more stuff to make it efficient."
 
 - slide: 10
   title: "Demo 5 - introducing agent skills"
   layout: "split between code/tooling on one side and the skill idea on the other"
   visible_content:
-    primary_artifact: "[A skills-enabled research agent](https://github.com/arcturus-labs/agents-showcase/blob/main/agents-from-simple-to-complex/src/5-pydantic-ai-search-skills.py)"
+    primary_artifacts:
+      - "[A skills-enabled research agent](https://github.com/arcturus-labs/agents-showcase/blob/main/agents-from-simple-to-complex/src/5-pydantic-ai-search-skills.py)"
+      - "[The screen-candidate skill file](https://github.com/arcturus-labs/agents-showcase/blob/main/pydantic-ai-reviewer/skills/screen-candidate/SKILL.md)"
     command: "cd /Users/johnberryman/projects/github/arcturus-labs/agents-showcase/agents-from-simple-to-complex && uv run src/5-pydantic-ai-search-skills.py"
     prompt: "Research this: Why did the Roman Republic turn into the Roman Empire?"
-    emphasis_points:
-      - "Show the skill file"
-      - "Show the results"
-      - "The program to be a researcher lives in English"
+    takeaway: "Agent skills are AI programs, and the language is English. – EASY"
   speaker_notes:
-    - "This is where you hint that English is acting like the programming language."
-    - "Tie skills to instructions, tools, and data."
+    - "These code-heavy demo slides are mostly practical references, not beauty slides."
+    - "During the talk, I will copy commands from the slide into the terminal and run them."
+    - "Future readers should be able to click through to the code and reproduce the demo."
+    - "Since the agent can `read`, you can leave it files on disk that contain instructions. That's all agent skills are."
+    - "Show the skill."
+    - "English is acting like the programming language. Skills are the programs. Agents are the runtime."
+    - "Still just a loop around model and tool calling."
 
 - slide: 11
   title: "Demo 6 - sessions, hooks, and compaction"
@@ -486,9 +502,16 @@ End lesson review
       - "Why?"
       - "Why?"
       - "Why? (keep going until compaction happens)"
-    takeaway: "Add sessions, hooks, and deterministic controls"
+    takeaways: 
+      - "User input is just another loop – EASY"
+      - "Hooks – EASY"
   speaker_notes:
-    - "Again, the point is not magic, it is another simple loop plus hooks."
+    - "These code-heavy demo slides are mostly practical references, not beauty slides."
+    - "During the talk, I will copy commands from the slide into the terminal and run them."
+    - "Future readers should be able to click through to the code and reproduce the demo."
+    - "User hooks just require a loop outside of the tool-calling agent."
+    - "Hooks are just functions called at a different place in the agent lifecycle."
+    - "These are not hard ideas."
 
 - slide: 12
   title: "The ecosystem is standardizing"
