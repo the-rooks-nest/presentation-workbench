@@ -341,3 +341,212 @@ End lesson review
 ```
 
 # Refined Slide Level Outline
+
+```yaml
+- slide: 1
+  title: "Build Your Own Agent – Escaping the Harness"
+  layout: "clean title slide, keep only the main text for now"
+  visible_content:
+    hero_title: "Build Your Own Agent"
+    hero_subtitle: "Escaping the Harness"
+    supporting_line: "Agents are simpler than they look, and they can live almost anywhere."
+  speaker_notes:
+    - "Open with energy, frame the talk as practical and forward-looking."
+    - "Say we are going to demystify agents by building them and then expand the frame."
+
+- slide: 2
+  title: "The constrained harness view"
+  layout: "editorial statement slide with one dominant claim and three constrained assumptions"
+  visible_content:
+    main_statement: "We have mistaken the harness for the agent."
+    supporting_bullets:
+      - "Agents only work on code"
+      - "Agents only live in terminals"
+      - "Agents are too complex for normal builders"
+  speaker_notes:
+    - "Start from the familiar frame, AI helping us build traditional software."
+    - "Explain that the visible harness complexity has distorted how we think about the core idea."
+
+- slide: 3
+  title: "What we will prove today"
+  layout: "three-part proof slide"
+  visible_content:
+    proof_points:
+      - "Agents are simpler than you think"
+      - "Agents can do more than coding work"
+      - "Agents can live far beyond the terminal"
+  speaker_notes:
+    - "Connect the proof points back to the opportunity."
+    - "Make the career / marketability point briefly, then move on."
+
+- slide: 4
+  title: "Agents are WAY simpler than you think"
+  layout: "terse transition slide"
+  visible_content:
+    main_statement: "Let’s strip the harness down to its core, and then build it back up."
+  speaker_notes:
+    - "Very short transition."
+    - "This is the doorway into the demo ladder."
+
+- slide: 5
+  title: "This all looks insanely complex"
+  layout: "two-column reveal, command/capability density on one side and complexity labels on the other"
+  visible_content:
+    left_panel:
+      title: "The visible product surface"
+      items:
+        - "Slash commands"
+        - "Tool calling"
+        - "Context files"
+        - "Compaction"
+        - "Sessions"
+        - "Editor / UI affordances"
+        - "MCP / extensions / integrations"
+    right_panel:
+      title: "What this makes you assume"
+      items:
+        - "This must be wildly complicated"
+        - "This must require frontier-lab magic"
+        - "I probably cannot build one myself"
+  speaker_notes:
+    - "You can use a real screenshot, a stylized list, or both when we build the actual slide."
+    - "The point is to surface the intimidation before we dismantle it."
+
+- slide: 6
+  title: "Demo 1 - just a prompt and a model"
+  layout: "large terminal screenshot or code-plus-terminal slide"
+  visible_content:
+    primary_artifact: "[The smallest possible agent script](https://github.com/arcturus-labs/agents-showcase/blob/main/agents-from-simple-to-complex/src/1-just-a-model.py)"
+    command: "cd /Users/johnberryman/projects/github/arcturus-labs/agents-showcase/agents-from-simple-to-complex && uv run src/1-just-a-model.py"
+    prompt: "tell me a joke"
+    takeaway: "Prompt + model = useful behavior – EASY"
+  speaker_notes:
+    - "Keep this visual simple."
+    - "The point is that the prompt is still part of the program."
+
+- slide: 7
+  title: "Demo 2 - introduce the tool loop"
+  layout: "same overall composition as slide 6, but now emphasize the tool call / loop"
+  visible_content:
+    primary_artifact: "[A manual tool loop example](https://github.com/arcturus-labs/agents-showcase/blob/main/agents-from-simple-to-complex/src/2-tool-loop.py)"
+    command: "cd /Users/johnberryman/projects/github/arcturus-labs/agents-showcase/agents-from-simple-to-complex && uv run src/2-tool-loop.py"
+    prompt: "what is Hacker News saying about John Berryman?"
+    takeaway: "A tool lets the model see outside itself – EASY"
+  speaker_notes:
+    - "Stress how little code this actually takes."
+    - "It is just a loop, nothing mystical."
+
+- slide: 8
+  title: "Demo 3 - standardizing tool usage"
+  layout: "code-centric slide, simpler and cleaner than slide 7"
+  visible_content:
+    primary_artifact: "[A PydanticAI version of the same pattern](https://github.com/arcturus-labs/agents-showcase/blob/main/agents-from-simple-to-complex/src/3-pydantic-ai.py)"
+    command: "cd /Users/johnberryman/projects/github/arcturus-labs/agents-showcase/agents-from-simple-to-complex && uv run src/3-pydantic-ai.py"
+    prompt: "what is Hacker News saying about John Berryman?"
+    takeaway: "Same core pattern, better ergonomics – EASY"
+  speaker_notes:
+    - "This is where the audience should start seeing standardization."
+
+- slide: 9
+  title: "Demo 4 - add 3 tools for a coding agent"
+  layout: "code + terminal + maybe output summary"
+  visible_content:
+    primary_artifact: "[A read/write/shell agent](https://github.com/arcturus-labs/agents-showcase/blob/main/agents-from-simple-to-complex/src/4-pydantic-ai-read-write-edit.py)"
+    command: "cd /Users/johnberryman/projects/github/arcturus-labs/agents-showcase/agents-from-simple-to-complex && uv run src/4-pydantic-ai-read-write-edit.py"
+    prompt: "In /Users/johnberryman/projects/github/arcturus-labs/agents-showcase/scratch_space, create a cli tool in rust that generates the first N primes (N provided as argument), make standard rust package, build it, tell me how to run it as a one-liner (use absolute paths)."
+    follow_up: "Review the code and run it."
+    takeaway: "With the right tools, the agent becomes quite general – EASY"
+  speaker_notes:
+    - "This is the first moment that really feels like a coding agent. Obviouslly you'd want to add more stuff to make it efficient."
+
+- slide: 10
+  title: "Demo 5 - introducing agent skills"
+  layout: "split between code/tooling on one side and the skill idea on the other"
+  visible_content:
+    primary_artifact: "[A skills-enabled research agent](https://github.com/arcturus-labs/agents-showcase/blob/main/agents-from-simple-to-complex/src/5-pydantic-ai-search-skills.py)"
+    command: "cd /Users/johnberryman/projects/github/arcturus-labs/agents-showcase/agents-from-simple-to-complex && uv run src/5-pydantic-ai-search-skills.py"
+    prompt: "Research this: Why did the Roman Republic turn into the Roman Empire?"
+    emphasis_points:
+      - "Show the skill file"
+      - "Show the results"
+      - "The program to be a researcher lives in English"
+  speaker_notes:
+    - "This is where you hint that English is acting like the programming language."
+    - "Tie skills to instructions, tools, and data."
+
+- slide: 11
+  title: "Demo 6 - sessions, hooks, and compaction"
+  layout: "terminal-focused slide with a simple progression of prompts"
+  visible_content:
+    primary_artifact: "[An assistant with history compaction](https://github.com/arcturus-labs/agents-showcase/blob/main/agents-from-simple-to-complex/src/6-pydantic-ai-assistant-w-compaction.py)"
+    command: "cd /Users/johnberryman/projects/github/arcturus-labs/agents-showcase/agents-from-simple-to-complex && uv run src/6-pydantic-ai-assistant-w-compaction.py"
+    prompt_flow:
+      - "Tell me a joke"
+      - "Explain the joke"
+      - "Why?"
+      - "Why?"
+      - "Why? (keep going until compaction happens)"
+    takeaway: "Add sessions, hooks, and deterministic controls"
+  speaker_notes:
+    - "Again, the point is not magic, it is another simple loop plus hooks."
+
+- slide: 12
+  title: "The ecosystem is standardizing"
+  layout: "two-column slide, Pi on the left and Flue on the right, with staged reveals"
+  visible_content:
+    left_side:
+      label: "Pi"
+      code_example: "minimal extension snippet as eye candy"
+      revealed_list:
+        - "tools"
+        - "skills"
+        - "instructions"
+        - "event hooks"
+        - "context files"
+        - "compaction"
+        - "sessions"
+        - "models/providers"
+        - "commands"
+    right_side:
+      label: "Flue"
+      code_example: |
+        // Give agents the autonomy to solve complex tasks:
+        const instructions = `
+        Triage a bug report end-to-end: reproduce the bug,
+        diagnose the root cause, verify whether the behavior is
+        intentional, and attempt a fix.`;
+
+        // Compose the context your agent needs to do real work,
+        // complete with virtual, local, or remote container sandbox.
+        export default defineAgent(() => ({
+          model:   'anthropic/claude-sonnet-4-6',
+          tools:   [replyToIssue],
+          skills:  [triage, verify],
+          sandbox: local(),
+          instructions,
+        }));
+      revealed_list:
+        - "Agents"
+        - "Workflows"
+        - "Models"
+        - "Instructions"
+        - "Tools"
+        - "Skills"
+        - "Actions"
+        - "Sandboxes"
+        - "Sessions"
+        - "Agent IDs / instances"
+        - "Channels"
+        - "Subagents"
+        - "Durable execution"
+        - "Database / persistence"
+        - "Runs"
+        - "Routing / HTTP exposure"
+        - "SDK / client"
+        - "Observability"
+        - "Attachments / image inputs"
+  speaker_notes:
+    - "This should feel like the Lego-block reveal."
+    - "The point is not framework tribalism."
+    - "Soon people will assemble their own harnesses a la carte."
+```
