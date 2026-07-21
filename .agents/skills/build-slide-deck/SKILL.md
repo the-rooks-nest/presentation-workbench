@@ -21,7 +21,7 @@ A deck lives in one directory and follows this pattern:
 - `styles.css` for deck-level styling
 - `assets/` for deck assets
 - `planning/` for outline and analysis files
-- `rendered-slides/` for render output
+- sibling `../rendered-slides/` directory for render output
 - `slides/<slide-id>.html` for slide templates
 - `slides/<slide-id>.json` for per-slide content/state
 

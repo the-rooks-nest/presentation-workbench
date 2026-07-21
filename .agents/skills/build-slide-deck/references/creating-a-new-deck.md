@@ -35,11 +35,13 @@ Also use:
    The scaffold should include:
    - `assets/`
    - `planning/`
-   - `rendered-slides/`
    - `slides/`
    - `manifest.yaml`
    - `styles.css`
    - `planning/outline.md`
+
+   It should also create a sibling render output directory:
+   - `../rendered-slides/`
 
    Notes:
    - `planning/outline.md` should usually exist from the start as a working document.

@@ -38,6 +38,10 @@ const renderDeckBodySchema = z.object({
   format: z.enum(['html', 'pdf', 'pptx', 'all']).default('all'),
 });
 
+function renderedSlidesDirForDeck(deckPath: string) {
+  return path.join(path.dirname(path.resolve(deckPath)), 'rendered-slides');
+}
+
 const updateSlideVariableBodySchema = z.object({
   deckId: z.string().min(1),
   slideId: slideIdSchema,
@@ -286,7 +290,7 @@ async function validateProjectStructure(deckPath: string) {
   const normalizedDeckPath = path.resolve(deckPath);
   const errors: string[] = [];
   const warnings: string[] = [];
-  const requiredDirs = ['assets', 'planning', 'rendered-slides', 'slides'];
+  const requiredDirs = ['assets', 'planning', 'slides'];
   const requiredFiles = ['manifest.yaml', 'styles.css'];
 
   for (const dirName of requiredDirs) {
@@ -775,7 +779,7 @@ app.post('/api/render-deck', async (request, reply) => {
 </html>
 `;
 
-    const renderedSlidesDir = path.join(deckPath, 'rendered-slides');
+    const renderedSlidesDir = renderedSlidesDirForDeck(deckPath);
     await fs.mkdir(renderedSlidesDir, { recursive: true });
     await fs.copyFile(path.join(deckPath, 'styles.css'), path.join(renderedSlidesDir, 'styles.css'));
 

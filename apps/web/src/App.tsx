@@ -186,8 +186,8 @@ function App() {
       });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || `Could not render ${format}.`);
-      const outputFile = format === 'html' ? 'slides.html' : format === 'pdf' ? 'slides.pdf' : 'slides.pptx';
-      setRenderStatus(`Rendered ${outputFile} in ${deck.deckPath}/rendered-slides`);
+      const outputPath = typeof data.outputPath === 'string' ? data.outputPath : '';
+      setRenderStatus(`Rendered ${outputPath}`);
     } catch (err) {
       setError(err instanceof Error ? err.message : `Could not render ${format}.`);
     } finally {

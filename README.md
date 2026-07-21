@@ -74,13 +74,20 @@ A good way to think about it is in **4 layers**:
 A deck looks like this:
 
 ```text
-slide_deck_x/
-  manifest.yaml
-  styles.css
-  assets/
-  slides/
-    <slide-id>.html
-    <slide-id>.json
+slides-workdir/
+  slide_deck_x/
+    manifest.yaml
+    styles.css
+    assets/
+    slides/
+      <slide-id>.html
+      <slide-id>.json
+  rendered-slides/
+    slides.html
+    slides.pdf
+    slides.pptx
+    styles.css
+    assets/
 ```
 
 ### `manifest.yaml`
@@ -353,12 +360,12 @@ When `POST /api/render-deck` runs, the server:
 4. resolves bindings into static HTML
 5. applies saved style overrides server-side
 6. removes runtime-only bits
-7. writes `rendered-slides/slides.html`
-8. copies shared `styles.css` and `assets/` into `rendered-slides/`
+7. writes `../rendered-slides/slides.html`
+8. copies shared `styles.css` and `assets/` into sibling `../rendered-slides/`
 9. screenshots slides in headless Chrome
 10. assembles:
-    - `rendered-slides/slides.pdf`
-    - `rendered-slides/slides.pptx`
+    - `../rendered-slides/slides.pdf`
+    - `../rendered-slides/slides.pptx`
 
 This means PPTX export is **screenshot-based**, not semantic PowerPoint reconstruction.
 
@@ -386,7 +393,7 @@ That is an intentional design choice.
 
 ### If working on export
 - `apps/server/src/index.ts`
-- `examples/english-is-ai-software/rendered-slides/` after a render
+- `examples/rendered-slides/` after a render
 
 ---
 
@@ -405,10 +412,10 @@ Use it to understand:
 - stable id conventions
 - export output
 
-Rendered outputs are written to:
+Rendered outputs are written to the sibling render directory, for example:
 
 ```text
-examples/english-is-ai-software/rendered-slides/
+examples/rendered-slides/
 ```
 
 ---

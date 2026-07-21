@@ -19,7 +19,7 @@ export async function makeTestDeck({
   const deckPath = parentDir ? path.join(parentDir, deckDirName) : await mkdtemp(path.join(os.tmpdir(), 'pw-server-test-'));
   await mkdir(path.join(deckPath, 'assets'), { recursive: true });
   await mkdir(path.join(deckPath, 'planning'), { recursive: true });
-  await mkdir(path.join(deckPath, 'rendered-slides'), { recursive: true });
+  await mkdir(path.join(path.dirname(deckPath), 'rendered-slides'), { recursive: true });
   await mkdir(path.join(deckPath, 'slides'), { recursive: true });
   await writeFile(path.join(deckPath, 'styles.css'), 'body { color: white; }\n');
   await writeFile(path.join(deckPath, 'assets', 'logo.txt'), 'asset');

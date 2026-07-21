@@ -100,7 +100,7 @@ def ensure_safe_target(target: Path, force: bool) -> None:
 
     if target.exists() and not force:
         existing_items = {child.name for child in target.iterdir()}
-        deck_markers = {"manifest.yaml", "styles.css", "assets", "planning", "rendered-slides", "slides"}
+        deck_markers = {"manifest.yaml", "styles.css", "assets", "planning", "slides"}
         if existing_items:
             fail(
                 "Target directory already exists and is not empty. "
@@ -141,8 +141,10 @@ def main() -> None:
     ensure_safe_target(target, args.force)
     target.mkdir(parents=True, exist_ok=True)
 
-    for relative_dir in ["assets", "planning", "rendered-slides", "slides"]:
+    for relative_dir in ["assets", "planning", "slides"]:
         (target / relative_dir).mkdir(parents=True, exist_ok=True)
+
+    (target.parent / "rendered-slides").mkdir(parents=True, exist_ok=True)
 
     manifest_text = render_manifest_yaml(args.title, args.deck_date, args.width, args.height)
     write_text_if_missing(target / "manifest.yaml", manifest_text, args.force)
